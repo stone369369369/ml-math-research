@@ -1,0 +1,45 @@
+# ML Mathematical Foundations: Five Reproducible Projects
+
+A study portfolio connecting calculus, scientific Python, deep learning and research methodology. Intended as preparation for graduate-level ML research, not a claim of novel research or an official UT Austin admissions qualification.
+
+| Project | Mathematical focus | Report | Figure |
+|---|---|---|---|
+| Linear Regression from Scratch | Partial derivatives | [Report](reports/regression.md) | [PNG](results/regression.png) |
+| Optimization Benchmark | Gradient descent | [Report](reports/optimizers.md) | [PNG](results/optimizers.png) |
+| Automatic Differentiation Engine | Chain rule | [Report](reports/autodiff.md) | [PNG](results/autodiff.png) |
+| Deep Network Gradient Analysis | Jacobian | [Report](reports/jacobian.md) | [PNG](results/jacobian.png) |
+| Neural Network Loss Landscape | Hessian | [Report](reports/hessian.md) | [PNG](results/hessian.png) |
+
+## Quick start
+
+Python 3.11 or newer; CPU is sufficient. From the repository root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+python run_all.py
+python -m unittest discover -s tests -v
+python torch_checks.py
+```
+
+All data are synthetic and generated locally with fixed seeds. `run_all.py` regenerates five figures, JSON metrics, and English reports; `torch_checks.py` provides independent PyTorch validations. No dataset download or GPU is required. Results may differ slightly across numerical-library versions.
+
+## Four levels to master
+
+1. Understand the concept and assumptions behind each derivative.
+2. Re-derive each algorithm using the reports, without looking at the implementation.
+3. Reimplement the modules and pass numerical checks.
+4. Extend the experiments with new hypotheses, additional seeds, ablations and a critical report.
+
+## Research integrity
+
+These are starter experiments, not peer-reviewed findings. Before presenting this portfolio in an application, reproduce and independently extend the work, explain all mathematical steps, and disclose AI assistance as appropriate. Report negative results and avoid claiming authorship of work you cannot explain.
+
+## Suggested reading
+
+- Goodfellow, Bengio and Courville, *Deep Learning*, chapters 4, 6 and 8 (2016).
+- Boyd and Vandenberghe, *Convex Optimization* (2004).
+- Kingma and Ba, *Adam: A Method for Stochastic Optimization* (2015), arXiv:1412.6980.
+- Baydin et al., *Automatic Differentiation in Machine Learning: a Survey* (2018).
+- He et al., *Deep Residual Learning for Image Recognition* (2016).
