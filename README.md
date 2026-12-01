@@ -27,6 +27,8 @@ All data are synthetic and generated locally with fixed seeds. `run_all.py` rege
 
 ## Four levels to master
 
+**Focused research:** [Joint Jacobian–Hessian training stability study](research/stability/README.md).
+
 **Research extension:** [Chinese code-to-math guide](research/code_math_zh.md) · [Controlled studies](research/README.md) · [English extension report](research/technical_report.md) · [Comparison figure](research/comparison.png). Run `python research/experiments.py` to reproduce the extension studies.
 
 1. Understand the concept and assumptions behind each derivative.
@@ -36,7 +38,7 @@ All data are synthetic and generated locally with fixed seeds. `run_all.py` rege
 
 ## Research integrity
 
-These are starter experiments, not peer-reviewed findings. Before presenting this portfolio in an application, reproduce and independently extend the work, explain all mathematical steps, and disclose AI assistance as appropriate. Report negative results and avoid claiming authorship of work you cannot explain.
+These are pilot experiments, not peer-reviewed findings. Reproduce and independently extend the work, explain every mathematical step, report negative results, and distinguish verified results from proposed hypotheses.
 
 ## Suggested reading
 
