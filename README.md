@@ -27,6 +27,8 @@ All data are synthetic and generated locally with fixed seeds. `run_all.py` rege
 
 ## Four levels to master
 
+**Research extension:** [Chinese code-to-math guide](research/code_math_zh.md) · [Controlled studies](research/README.md) · [English extension report](research/technical_report.md) · [Comparison figure](research/comparison.png). Run `python research/experiments.py` to reproduce the extension studies.
+
 1. Understand the concept and assumptions behind each derivative.
 2. Re-derive each algorithm using the reports, without looking at the implementation.
 3. Reimplement the modules and pass numerical checks.

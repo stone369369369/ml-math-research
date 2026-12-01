@@ -12,3 +12,4 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python run_all.py
       - run: python torch_checks.py
+      - run: python research/experiments.py
