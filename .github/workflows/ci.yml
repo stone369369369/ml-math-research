@@ -14,3 +14,4 @@ jobs:
       - run: python torch_checks.py
       - run: python research/experiments.py
       - run: python research/stability/study.py
+      - run: python -m probability.experiments

@@ -2,6 +2,15 @@
 
 A study portfolio connecting calculus, scientific Python, deep learning and research methodology. Intended as preparation for graduate-level ML research, not a claim of novel research or an official UT Austin admissions qualification.
 
+## Probability and probabilistic learning — five additional studies
+
+The [probability research notebook](probability/README.md) develops Bayes classification, logistic regression, a small causal Transformer, a Gaussian VAE and REINFORCE/PPO from their mathematical objectives. Each has manual NumPy computation, matching PyTorch autograd implementation, counterfactual experiments and numerical tests. See the [derivations](probability/derivations.md), [pilot report](probability/report.md) and [comparison figure](probability/results/comparison.svg).
+
+```bash
+python -m probability.experiments
+python -m unittest discover -s tests -v
+```
+
 | Project | Mathematical focus | Report | Figure |
 |---|---|---|---|
 | Linear Regression from Scratch | Partial derivatives | [Report](reports/regression.md) | [PNG](results/regression.png) |
