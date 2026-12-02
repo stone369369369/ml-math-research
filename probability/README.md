@@ -1,5 +1,7 @@
 # Probability to Learning Algorithms
 
+**Uncertainty-aware curvature study:** [Probe count, Ritz residuals and adaptive optimization on MNIST and Fashion-MNIST](uncertainty_curvature/README.md).
+
 **Matrix-free spectral extension:** [HVP, Lanczos and multi-head Transformer training dynamics on handwritten digits](lanczos_transformer/README.md).
 
 **Transformer extension:** [Feature Redundancy, Predictive Calibration, and Hessian Spectra in Transformer Models](transformer_geometry/README.md) — controlled token and readout duplication, attention diagnostics, temperature scaling and exact full-network Hessians.
