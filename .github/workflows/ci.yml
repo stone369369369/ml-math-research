@@ -15,3 +15,4 @@ jobs:
       - run: python research/experiments.py
       - run: python research/stability/study.py
       - run: python -m probability.experiments
+      - run: python -m probability.dependence.study
