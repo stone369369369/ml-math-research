@@ -1,5 +1,7 @@
 # Probability to Learning Algorithms
 
+**Matrix-free spectral extension:** [HVP, Lanczos and multi-head Transformer training dynamics on handwritten digits](lanczos_transformer/README.md).
+
 **Transformer extension:** [Feature Redundancy, Predictive Calibration, and Hessian Spectra in Transformer Models](transformer_geometry/README.md) — controlled token and readout duplication, attention diagnostics, temperature scaling and exact full-network Hessians.
 
 **Extended study:** [Feature Dependence, Predictive Calibration, and Hessian Geometry in Bernoulli Naive Bayes](dependence/README.md) — five controlled experiments with 20 paired seeds, small-sample bias/variance, temperature scaling, learned evidence weights and Hessian spectra.

@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Probability and probabilistic learning — five additional studies
 
+**Matrix-free curvature research:** [Hessian-vector products, Lanczos spectral estimation and training dynamics in multi-head Transformers](probability/lanczos_transformer/README.md).
+
 **Transformer research extension:** [Feature redundancy, predictive calibration and Hessian spectra](probability/transformer_geometry/README.md).
 
 **New research extension:** [Feature dependence, calibration and Hessian geometry](probability/dependence/README.md).
