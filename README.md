@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Probability and probabilistic learning — five additional studies
 
+**Diagnostic trust-region research:** [Curvature scheduling and complete-epoch Transformer optimization](probability/diagnostic_trust/README.md).
+
 **Adaptive Krylov and line search:** [Budgeted curvature diagnostics and AdamW-direction Armijo optimization](probability/adaptive_krylov/README.md).
 
 **Uncertainty-aware optimization:** [Residual and probe-aware curvature-adaptive Transformer optimization on MNIST and Fashion-MNIST](probability/uncertainty_curvature/README.md).
