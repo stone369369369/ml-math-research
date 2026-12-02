@@ -16,3 +16,4 @@ jobs:
       - run: python research/stability/study.py
       - run: python -m probability.experiments
       - run: python -m probability.dependence.study
+      - run: python -m probability.transformer_geometry.study

@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Probability and probabilistic learning — five additional studies
 
+**Transformer research extension:** [Feature redundancy, predictive calibration and Hessian spectra](probability/transformer_geometry/README.md).
+
 **New research extension:** [Feature dependence, calibration and Hessian geometry](probability/dependence/README.md).
 
 The [probability research notebook](probability/README.md) develops Bayes classification, logistic regression, a small causal Transformer, a Gaussian VAE and REINFORCE/PPO from their mathematical objectives. Each has manual NumPy computation, matching PyTorch autograd implementation, counterfactual experiments and numerical tests. See the [derivations](probability/derivations.md), [pilot report](probability/report.md) and [comparison figure](probability/results/comparison.svg).

@@ -1,5 +1,7 @@
 # Probability to Learning Algorithms
 
+**Transformer extension:** [Feature Redundancy, Predictive Calibration, and Hessian Spectra in Transformer Models](transformer_geometry/README.md) — controlled token and readout duplication, attention diagnostics, temperature scaling and exact full-network Hessians.
+
 **Extended study:** [Feature Dependence, Predictive Calibration, and Hessian Geometry in Bernoulli Naive Bayes](dependence/README.md) — five controlled experiments with 20 paired seeds, small-sample bias/variance, temperature scaling, learned evidence weights and Hessian spectra.
 
 This study begins with probability distributions and ends with gradient-based learning. The emphasis is on being able to derive the objective and differentiate it by hand before using automatic differentiation. All experiments use locally generated data; no GPU or external dataset is required.
