@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Probability and probabilistic learning — five additional studies
 
+**Adaptive Krylov and line search:** [Budgeted curvature diagnostics and AdamW-direction Armijo optimization](probability/adaptive_krylov/README.md).
+
 **Uncertainty-aware optimization:** [Residual and probe-aware curvature-adaptive Transformer optimization on MNIST and Fashion-MNIST](probability/uncertainty_curvature/README.md).
 
 **Matrix-free curvature research:** [Hessian-vector products, Lanczos spectral estimation and training dynamics in multi-head Transformers](probability/lanczos_transformer/README.md).

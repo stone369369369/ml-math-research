@@ -1,5 +1,7 @@
 # Probability to Learning Algorithms
 
+**Adaptive Krylov extension:** [Adaptive Krylov Budget and Curvature-Aware Line Search](adaptive_krylov/README.md) — exact budget verification, preconditioned Hessians, stochastic Armijo and shallow/deep vision Transformers.
+
 **Uncertainty-aware curvature study:** [Probe count, Ritz residuals and adaptive optimization on MNIST and Fashion-MNIST](uncertainty_curvature/README.md).
 
 **Matrix-free spectral extension:** [HVP, Lanczos and multi-head Transformer training dynamics on handwritten digits](lanczos_transformer/README.md).
