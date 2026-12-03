@@ -1,0 +1,18 @@
+# Related work and novelty assessment (2026-12-03)
+
+This is a targeted literature search, not an exhaustive prior-art review. The study is an independent empirical extension of an existing mathematical approach; it does not establish priority or publishability.
+
+| Work | Established contribution | Relationship to this project |
+|---|---|---|
+| [Ritter, Botev & Barber, A Scalable Laplace Approximation for Neural Networks, ICLR 2018](https://openreview.net/pdf?id=Skdvd2xAZ) | Kronecker-factorized posterior precision in neural networks | K-FAC-style last-layer baseline; implementation uses dense solve, not their optimized algorithm |
+| [Daxberger et al., Bayesian Deep Learning via Subnetwork Inference, ICML 2021](https://proceedings.mlr.press/v139/daxberger21a.html) | Bayesian inference on selected weight subsets while freezing the rest | Last-layer inference itself is established; our feature extractor is frozen |
+| [Daxberger et al., Laplace Redux, NeurIPS 2021](https://papers.neurips.cc/paper/2021/hash/a7c9585703d275249f30a088cebba0ad-Abstract.html) | Systematic treatment of scalable Laplace variants | Full, diagonal, low-rank structures and predictive integration are not novel |
+| [Deng, Zhou & Zhu, Accelerated Linearized Laplace Approximation, NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/12143893d9d37c3569dda800b95cabd9-Abstract-Conference.html) | ELLA uses Nyström kernel approximation, including large architectures | Strong matrix-free/function-space competitor needed before scalability claims |
+| [Ortega, Rodriguez Santana & Hernández-Lobato, Variational Linearized Laplace Approximation, ICML 2024](https://proceedings.mlr.press/v235/ortega24a.html) | Variational sparse-GP approximation to linearized Laplace | Different scalable function-space approach; not reproduced in this pilot |
+| [Faller & Martin, Low Rank Based Subspace Inference for the Laplace Approximation of Bayesian Neural Networks, AISTATS 2026](https://proceedings.mlr.press/v300/faller26a.html) | Optimal predictive-covariance subspace and scalable approximation; [Theorem 1 / Eq. 18](https://openreview.net/pdf/f79a8d1138ccaf2ee8061315f6f3151d3545b52c.pdf) | Closest conceptual neighbor. We implement the dense validation-set subspace formula as an oracle-style baseline, not their entire method. |
+
+## Candidate research question, not a priority claim
+
+Can a full-rank covariance represented by leading curvature modes and a single calibrated residual variance preserve held-out contrast-logit uncertainty better per stored parameter than prior-tail truncation or rank-restricted subspace approximation, particularly when the input distribution changes? The experimental distinction is a scalar tail fit on independent matrix-free variance queries, followed by rank selection on separate inputs. This is different from projecting exclusively onto a rank-restricted subspace; it is not inherently superior.
+
+Searches covered low-rank Laplace, posterior covariance tails, predictive covariance matching, subspace inference, Nyström, Lanczos, and CG uncertainty. No claim is made that this exact construction is unreported elsewhere. Next steps: systematic citation-chain search including stochastic trace/diagonal estimators, spectral shrinkage and randomized inverse approximations; reproduce ELLA and the scalable Faller-Martin variant under matched budgets; include additional datasets and model architectures, calibration shift, incremental eigensolver stopping, and end-to-end memory profiling. A credible novelty argument requires these comparisons, not just naming a method.
