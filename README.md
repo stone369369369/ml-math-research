@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Statistical learning
 
+**Posterior uncertainty:** [Laplace approximation, Hessian geometry, numerical posterior fidelity and predictive risk](statistics/posterior_uncertainty/README.md).
+
 **Maximum a posteriori estimation:** [Prior sensitivity, regularization, finite-sample risk and held-out generalization](statistics/map_estimation/README.md).
 
 **Maximum likelihood estimation:** [Bernoulli and Gaussian MLE, BCE, gradient, Hessian, numerical validation and Monte Carlo experiments](statistics/mle/README.md).
