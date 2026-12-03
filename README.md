@@ -2,6 +2,10 @@
 
 A study portfolio connecting calculus, scientific Python, deep learning and research methodology. Intended as preparation for graduate-level ML research, not a claim of novel research or an official UT Austin admissions qualification.
 
+## Statistical learning
+
+**Maximum likelihood estimation:** [Bernoulli and Gaussian MLE, BCE, gradient, Hessian, numerical validation and Monte Carlo experiments](statistics/mle/README.md).
+
 ## Probability and probabilistic learning — five additional studies
 
 **Diagnostic trust-region research:** [Curvature scheduling and complete-epoch Transformer optimization](probability/diagnostic_trust/README.md).
