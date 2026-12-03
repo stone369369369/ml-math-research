@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Statistical learning
 
+**Scalable posterior uncertainty:** [Matrix-free low-rank Laplace, CG-calibrated covariance tails and rank selection](statistics/low_rank_posterior/README.md).
+
 **Posterior uncertainty:** [Laplace approximation, Hessian geometry, numerical posterior fidelity and predictive risk](statistics/posterior_uncertainty/README.md).
 
 **Maximum a posteriori estimation:** [Prior sensitivity, regularization, finite-sample risk and held-out generalization](statistics/map_estimation/README.md).
