@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Statistical learning
 
+**Transformer Bayesian inference:** [Adaptive Krylov stopping, matrix-free dual diagnostics, MNIST/Fashion-MNIST/CIFAR-10 and English manuscript](statistics/transformer_bayes/README.md).
+
 **Neural Laplace research:** [Query-calibrated spectral tails, joint covariance diagnostics, real handwritten images and related-work baselines](statistics/neural_laplace/README.md).
 
 **Scalable posterior uncertainty:** [Matrix-free low-rank Laplace, CG-calibrated covariance tails and rank selection](statistics/low_rank_posterior/README.md).
