@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Statistical learning
 
+**Joint Hessian and gradient covariance research:** [Uncertainty-aware adaptive regularization for Transformers](statistics/joint_hessian_gradient/README.md) · [Detailed mathematical derivations](statistics/joint_hessian_gradient/DERIVATIONS.md) · [Experimental protocol and statistical analysis](statistics/joint_hessian_gradient/EXPERIMENTS.md).
+
 **Transformer Bayesian inference:** [Adaptive Krylov stopping, matrix-free dual diagnostics, MNIST/Fashion-MNIST/CIFAR-10 and English manuscript](statistics/transformer_bayes/README.md).
 
 **Neural Laplace research:** [Query-calibrated spectral tails, joint covariance diagnostics, real handwritten images and related-work baselines](statistics/neural_laplace/README.md).
