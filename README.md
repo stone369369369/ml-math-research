@@ -14,7 +14,7 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 **Maximum a posteriori estimation:** [Prior sensitivity, regularization, finite-sample risk and held-out generalization](statistics/map_estimation/README.md).
 
-**Maximum likelihood estimation:** [Bernoulli and Gaussian MLE, BCE, gradient, Hessian, numerical validation and Monte Carlo experiments](statistics/mle/README.md).
+**Maximum likelihood estimation:** [Bernoulli and Gaussian MLE, BCE, gradient, Hessian, numerical validation and Monte Carlo experiments](statistics/mle/README.md). · [Problem set: 12 classic problems, four levels](statistics/mle/exercises/README.md)
 
 ## Probability and probabilistic learning — five additional studies
 
