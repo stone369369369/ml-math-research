@@ -69,3 +69,8 @@ Only 12 independent fits per setting; the 400 test points within each fit share 
 ## Bernoulli confidence interval benchmark
 
 [Comparative analysis of Fisher information, Hessian geometry and bootstrap resampling](confidence_interval_benchmark/README.md): 30 scenarios, 10,000 repetitions each, exact binomial coverage, detailed mathematical derivations and numerical tests.
+
+
+## Next research stages
+
+[Seven-stage roadmap: multivariate logistic regression to Transformer uncertainty](RESEARCH_ROADMAP.md).
