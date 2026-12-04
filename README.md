@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Statistical learning
 
+**Finite-sample coverage and curvature uncertainty:** [Research report](statistics/finite_sample_curvature/README.md) · [Mathematical derivations](statistics/finite_sample_curvature/DERIVATIONS.md) · [Reproducible experiment](statistics/finite_sample_curvature/study.py).
+
 **Joint Hessian and gradient covariance research:** [Uncertainty-aware adaptive regularization for Transformers](statistics/joint_hessian_gradient/README.md) · [Detailed mathematical derivations](statistics/joint_hessian_gradient/DERIVATIONS.md) · [Experimental protocol and statistical analysis](statistics/joint_hessian_gradient/EXPERIMENTS.md).
 
 **Transformer Bayesian inference:** [Adaptive Krylov stopping, matrix-free dual diagnostics, MNIST/Fashion-MNIST/CIFAR-10 and English manuscript](statistics/transformer_bayes/README.md).
