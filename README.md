@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Statistical learning
 
+**Fisher-based parameter estimation:** [Matrix-free Transformer optimization, certified predictive variance, measured three-seed pilot and English manuscript](statistics/fisher_parameter_estimation/README.md).
+
 **Transformer Bayesian inference:** [Adaptive Krylov stopping, matrix-free dual diagnostics, MNIST/Fashion-MNIST/CIFAR-10 and English manuscript](statistics/transformer_bayes/README.md).
 
 **Neural Laplace research:** [Query-calibrated spectral tails, joint covariance diagnostics, real handwritten images and related-work baselines](statistics/neural_laplace/README.md).

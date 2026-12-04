@@ -1,0 +1,6 @@
+posterior,inference_products_total,variance_rel_error,certificate_met
+certified,259.8,9.6364873e-06,1
+dense_reference,0,0,
+fixed4,294.26667,1.4879034e-06,0.99895833
+fixed8,356.06667,5.5723879e-13,1
+map,0,,
