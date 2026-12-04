@@ -110,3 +110,10 @@ Train end-to-end small Transformers and MLP controls at widths/depths spanning m
 - Ghorbani et al. (2019), An Investigation into Neural Net Optimization via Hessian Eigenvalue Density. https://proceedings.mlr.press/v97/ghorbani19b.html
 - Loshchilov and Hutter (2019), Decoupled Weight Decay Regularization. https://arxiv.org/abs/1711.05101
 - Vaswani et al. (2017), Attention Is All You Need. https://arxiv.org/abs/1706.03762
+
+
+## Phase II continuation (2026-12-04)
+
+[Phase II research report](phase2/README.md) | [Executable experiments](phase2/end_to_end.py) | [Measured results](phase2/measured_summary.json)
+
+Completed exploratory end-to-end training (90 runs), single-head ablation, full-network HVP/Lanczos diagnostics (15 models), paired statistical tests and a preliminary novelty audit. Adaptive regularization did not significantly outperform L2. Publication-level novelty and external validity remain unverified.
