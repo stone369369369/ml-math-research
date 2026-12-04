@@ -1,0 +1,2 @@
+# Fisher information
+For interior Bernoulli $p$, score $s=x/p-(1-x)/(1-p)$. Its expectation is zero. Its squared expectation is $p/p^2+(1-p)/(1-p)^2=1/[p(1-p)]$. The expected negative Hessian agrees. Independent scores add, giving $I_n=n/[p(1-p)]$. For an unbiased estimator T, differentiating $E[T]=p$ gives $\mathrm{Cov}(T,S)=1$; Cauchy-Schwarz yields $\mathrm{Var}(T)\ge1/I_n$. Sample proportion attains this bound. In logit coordinates $z$, $dp/dz=p(1-p)$ and information is $np(1-p)$. These are model-based quantities, not arbitrary empirical neural Hessians.
