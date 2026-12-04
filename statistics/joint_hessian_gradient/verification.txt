@@ -1,0 +1,10 @@
+Analytic covariance:
+[[ 0.25  0.3 ]
+ [ 0.3  16.  ]]
+Empirical covariance:
+[[ 0.24889868  0.29723483]
+ [ 0.29723483 15.9762086 ]]
+Relative Frobenius error: 0.001508
+Quadratic HVP max error: 0
+Lanczos max eigenvalue error: 8.88e-16
+Full Transformer HVP relative FD error: 1.32e-10
