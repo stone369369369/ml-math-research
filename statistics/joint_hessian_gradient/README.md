@@ -3,6 +3,11 @@
 ## Status
 Exploratory pilot, not a validated novel method or publication-ready result. All results in `results.csv` were produced by `experiment.py` on CPU using PyTorch 2.10.0 and NumPy. The study uses synthetic data and five paired seeds. No hyperparameter search or external test benchmark was performed.
 
+## Research materials
+- [Detailed mathematical derivations](DERIVATIONS.md): cross-entropy Hessian, sandwich covariance, matrix-free HVP, Lanczos, gradient covariance, adaptive penalty, SGD covariance and complexity.
+- [Full experimental protocol and statistical analysis](EXPERIMENTS.md): all hyperparameters, random seeds, architecture, metric equations and paired comparisons.
+- [Experiment source](experiment.py) · [All 25 raw results](results.csv) · [Numerical verification](verification.txt) · [Dependencies](requirements.txt).
+
 ## Run
 ```bash
 python -m pip install -r requirements.txt
