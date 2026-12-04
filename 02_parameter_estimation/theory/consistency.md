@@ -1,0 +1,2 @@
+# Consistency
+For iid observations with finite variance, $E[\bar X]=\mu$ and $\mathrm{Var}(\bar X)=\sigma^2/n$. Chebyshev implies $P(|\bar X-\mu|\ge\epsilon)\le\sigma^2/(n\epsilon^2)\to0$. Thus sample mean converges in probability. Fixed finite shrinkage also converges for Bernoulli data since $\lambda/(n+\lambda)\to0$. This need not hold for arbitrary growing strengths.
