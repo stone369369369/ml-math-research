@@ -1,0 +1,305 @@
+{
+  "R1": {
+    "0.0": {
+      "final_norm_mean": 21.191477033280332,
+      "final_angle_gap_mean": 4.86314164948709e-05,
+      "angle_gap_at_t~1000_mean": 0.0002415430173881683
+    },
+    "0.0001": {
+      "final_norm_mean": 9.735749495161215,
+      "final_angle_gap_mean": 0.00016900428040056426,
+      "angle_gap_at_t~1000_mean": 0.00025455219369252546
+    },
+    "0.001": {
+      "final_norm_mean": 5.765240145322637,
+      "final_angle_gap_mean": 0.0003410463076067849,
+      "angle_gap_at_t~1000_mean": 0.00034337643101978177
+    },
+    "0.01": {
+      "final_norm_mean": 3.065474232291596,
+      "final_angle_gap_mean": 0.0005268552237385205,
+      "angle_gap_at_t~1000_mean": 0.0005268552237384539
+    },
+    "norm_vs_log_t_slope_lambda0": {
+      "mean": 2.6961927109374657,
+      "sd": 0.17811180677727378
+    },
+    "svm_norm_mean": 2.96182754124674
+  },
+  "R2": [
+    {
+      "distribution": "uniform",
+      "kurtosis": 1.8,
+      "n": 5,
+      "D_theory": 5.04,
+      "D_monte_carlo_mean": 5.040631383923964,
+      "D_monte_carlo_sd": 0.0011863455630317834,
+      "mse_n-1": 0.2600063145437489,
+      "mse_n": 0.20633845553492902,
+      "mse_n+1": 0.22657838177906853,
+      "mse_D*": 0.2062860529494266
+    },
+    {
+      "distribution": "uniform",
+      "kurtosis": 1.8,
+      "n": 10,
+      "D_theory": 9.92,
+      "D_monte_carlo_mean": 9.917667109866333,
+      "D_monte_carlo_sd": 0.004281729087378309,
+      "mse_n-1": 0.10207935152957952,
+      "mse_n": 0.09270757949776567,
+      "mse_n+1": 0.101430482856671,
+      "mse_D*": 0.09264612374506248
+    },
+    {
+      "distribution": "uniform",
+      "kurtosis": 1.8,
+      "n": 30,
+      "D_theory": 29.84,
+      "D_monte_carlo_mean": 29.84003876612677,
+      "D_monte_carlo_sd": 0.00694910337968686,
+      "mse_n-1": 0.028950485737665704,
+      "mse_n": 0.028162642486658257,
+      "mse_n+1": 0.02949573149907181,
+      "mse_D*": 0.028135012156853913
+    },
+    {
+      "distribution": "gaussian",
+      "kurtosis": 3.0,
+      "n": 5,
+      "D_theory": 6.0,
+      "D_monte_carlo_mean": 5.996739529164403,
+      "D_monte_carlo_sd": 0.008453745099897981,
+      "mse_n-1": 0.4997135536139513,
+      "mse_n": 0.36015422539394526,
+      "mse_n+1": 0.3336748447742789,
+      "mse_D*": 0.3336748447742789
+    },
+    {
+      "distribution": "gaussian",
+      "kurtosis": 3.0,
+      "n": 10,
+      "D_theory": 11.0,
+      "D_monte_carlo_mean": 10.992820023403185,
+      "D_monte_carlo_sd": 0.009084564744593576,
+      "mse_n-1": 0.22204835910017495,
+      "mse_n": 0.19000331979669677,
+      "mse_n+1": 0.18194005679524947,
+      "mse_D*": 0.18194005679524947
+    },
+    {
+      "distribution": "gaussian",
+      "kurtosis": 3.0,
+      "n": 30,
+      "D_theory": 31.0,
+      "D_monte_carlo_mean": 30.988156976447804,
+      "D_monte_carlo_sd": 0.013153675843955794,
+      "mse_n-1": 0.06899804452810895,
+      "mse_n": 0.06561644628200738,
+      "mse_n+1": 0.0646017147341037,
+      "mse_D*": 0.0646017147341037
+    },
+    {
+      "distribution": "student_t10",
+      "kurtosis": 4.0,
+      "n": 5,
+      "D_theory": 6.8,
+      "D_monte_carlo_mean": 6.804716226915571,
+      "D_monte_carlo_sd": 0.022641683151379124,
+      "mse_n-1": 0.7010836361718631,
+      "mse_n": 0.4885901153028403,
+      "mse_n+1": 0.4225602107331167,
+      "mse_D*": 0.41198311741888316
+    },
+    {
+      "distribution": "student_t10",
+      "kurtosis": 4.0,
+      "n": 10,
+      "D_theory": 11.9,
+      "D_monte_carlo_mean": 11.889974242905286,
+      "D_monte_carlo_sd": 0.011649968396608212,
+      "mse_n-1": 0.32133106076687823,
+      "mse_n": 0.2703370783909762,
+      "mse_n+1": 0.2482611550089099,
+      "mse_D*": 0.2433083996988951
+    },
+    {
+      "distribution": "student_t10",
+      "kurtosis": 4.0,
+      "n": 30,
+      "D_theory": 31.966666666666665,
+      "D_monte_carlo_mean": 31.95340301904215,
+      "D_monte_carlo_sd": 0.011414507063089345,
+      "mse_n-1": 0.10202330038396615,
+      "mse_n": 0.09645925652894922,
+      "mse_n+1": 0.09347041220519574,
+      "mse_D*": 0.09261229620542832
+    },
+    {
+      "distribution": "laplace",
+      "kurtosis": 6.0,
+      "n": 5,
+      "D_theory": 8.4,
+      "D_monte_carlo_mean": 8.393059748016363,
+      "D_monte_carlo_sd": 0.01768490649586136,
+      "mse_n-1": 1.0982465363090537,
+      "mse_n": 0.7429504755496789,
+      "mse_n+1": 0.5993216443483079,
+      "mse_D*": 0.52352523717761
+    },
+    {
+      "distribution": "laplace",
+      "kurtosis": 6.0,
+      "n": 10,
+      "D_theory": 13.7,
+      "D_monte_carlo_mean": 13.682815994835465,
+      "D_monte_carlo_sd": 0.01656193042160348,
+      "mse_n-1": 0.5206986356379976,
+      "mse_n": 0.4319102777867667,
+      "mse_n+1": 0.38186335595599613,
+      "mse_D*": 0.34276972379494086
+    },
+    {
+      "distribution": "laplace",
+      "kurtosis": 6.0,
+      "n": 30,
+      "D_theory": 33.9,
+      "D_monte_carlo_mean": 33.89723937551487,
+      "D_monte_carlo_sd": 0.038340233958817124,
+      "mse_n-1": 0.1689938184173259,
+      "mse_n": 0.15903595619724198,
+      "mse_n+1": 0.15207171682212745,
+      "mse_D*": 0.14459997894453575
+    }
+  ],
+  "R3": [
+    {
+      "gamma_shape_k": 0.5,
+      "correctly_specified": false,
+      "n": 20,
+      "coverage_naive": 0.8457800000000001,
+      "coverage_naive_sd": 0.0017365914890957906,
+      "coverage_sandwich": 0.92215,
+      "coverage_sandwich_sd": 0.0019342311133885095,
+      "naive_asymptotic_theory": 0.834223727104296
+    },
+    {
+      "gamma_shape_k": 0.5,
+      "correctly_specified": false,
+      "n": 100,
+      "coverage_naive": 0.8376300000000001,
+      "coverage_naive_sd": 0.0022960836221705837,
+      "coverage_sandwich": 0.9427099999999999,
+      "coverage_sandwich_sd": 0.0007900949310051178,
+      "naive_asymptotic_theory": 0.834223727104296
+    },
+    {
+      "gamma_shape_k": 0.5,
+      "correctly_specified": false,
+      "n": 1000,
+      "coverage_naive": 0.8351099999999999,
+      "coverage_naive_sd": 0.0013826604789317978,
+      "coverage_sandwich": 0.9499400000000001,
+      "coverage_sandwich_sd": 0.0010905273953459628,
+      "naive_asymptotic_theory": 0.834223727104296
+    },
+    {
+      "gamma_shape_k": 1.0,
+      "correctly_specified": true,
+      "n": 20,
+      "coverage_naive": 0.9519,
+      "coverage_naive_sd": 0.0011141139977578728,
+      "coverage_sandwich": 0.9259299999999999,
+      "coverage_sandwich_sd": 0.0014960782065119647,
+      "naive_asymptotic_theory": 0.95
+    },
+    {
+      "gamma_shape_k": 1.0,
+      "correctly_specified": true,
+      "n": 100,
+      "coverage_naive": 0.94991,
+      "coverage_naive_sd": 0.002453161225847189,
+      "coverage_sandwich": 0.9443400000000001,
+      "coverage_sandwich_sd": 0.002112877185261837,
+      "naive_asymptotic_theory": 0.95
+    },
+    {
+      "gamma_shape_k": 1.0,
+      "correctly_specified": true,
+      "n": 1000,
+      "coverage_naive": 0.9497599999999998,
+      "coverage_naive_sd": 0.0010346496991735818,
+      "coverage_sandwich": 0.94919,
+      "coverage_sandwich_sd": 0.0011293803610829829,
+      "naive_asymptotic_theory": 0.95
+    },
+    {
+      "gamma_shape_k": 2.0,
+      "correctly_specified": false,
+      "n": 20,
+      "coverage_naive": 0.99339,
+      "coverage_naive_sd": 0.0006338375186118191,
+      "coverage_sandwich": 0.9319799999999999,
+      "coverage_sandwich_sd": 0.0015192925985471166,
+      "naive_asymptotic_theory": 0.9944254033192157
+    },
+    {
+      "gamma_shape_k": 2.0,
+      "correctly_specified": false,
+      "n": 100,
+      "coverage_naive": 0.9939,
+      "coverage_naive_sd": 0.0002850438562747531,
+      "coverage_sandwich": 0.9451799999999999,
+      "coverage_sandwich_sd": 0.002308300240436672,
+      "naive_asymptotic_theory": 0.9944254033192157
+    },
+    {
+      "gamma_shape_k": 2.0,
+      "correctly_specified": false,
+      "n": 1000,
+      "coverage_naive": 0.99476,
+      "coverage_naive_sd": 0.0005152669211195282,
+      "coverage_sandwich": 0.95021,
+      "coverage_sandwich_sd": 0.0020467657413587768,
+      "naive_asymptotic_theory": 0.9944254033192157
+    },
+    {
+      "gamma_shape_k": 4.0,
+      "correctly_specified": false,
+      "n": 20,
+      "coverage_naive": 0.9998100000000001,
+      "coverage_naive_sd": 8.944271909998174e-05,
+      "coverage_sandwich": 0.9335699999999999,
+      "coverage_sandwich_sd": 0.0015888675212238413,
+      "naive_asymptotic_theory": 0.9999114245616787
+    },
+    {
+      "gamma_shape_k": 4.0,
+      "correctly_specified": false,
+      "n": 100,
+      "coverage_naive": 0.9998699999999999,
+      "coverage_naive_sd": 4.472135954999087e-05,
+      "coverage_sandwich": 0.94618,
+      "coverage_sandwich_sd": 0.0022501666604942635,
+      "naive_asymptotic_theory": 0.9999114245616787
+    },
+    {
+      "gamma_shape_k": 4.0,
+      "correctly_specified": false,
+      "n": 1000,
+      "coverage_naive": 0.9998800000000001,
+      "coverage_naive_sd": 5.700877125495062e-05,
+      "coverage_sandwich": 0.9504300000000001,
+      "coverage_sandwich_sd": 0.0010825894882179725,
+      "naive_asymptotic_theory": 0.9999114245616787
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "numpy": "2.5.3"
+}
