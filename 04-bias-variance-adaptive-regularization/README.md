@@ -1,3 +1,5 @@
+> **Updated executed study:** See [full-study/README.md](full-study/README.md) for verified experimental results, raw data, PyTorch checks, MLP/Transformer experiments, ablations and figures. Its executed results supersede the preliminary numerical table and execution-status statements below.
+
 # Bias–Variance Decomposition and Prior-Sensitive Adaptive Regularization for Statistical Learning
 
 ## Abstract
