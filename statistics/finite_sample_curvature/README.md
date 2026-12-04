@@ -64,3 +64,8 @@ Only 12 independent fits per setting; the 400 test points within each fit share 
 
 - Brown, Cai & DasGupta (2001), *Interval Estimation for a Binomial Proportion*, https://doi.org/10.1214/ss/1009213286.
 - Guo et al. (2017), *On Calibration of Modern Neural Networks*, https://proceedings.mlr.press/v70/guo17a.html.
+
+
+## Bernoulli confidence interval benchmark
+
+[Comparative analysis of Fisher information, Hessian geometry and bootstrap resampling](confidence_interval_benchmark/README.md): 30 scenarios, 10,000 repetitions each, exact binomial coverage, detailed mathematical derivations and numerical tests.
