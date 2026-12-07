@@ -1,8 +1,18 @@
-// Node.js, no dependencies. Synthetic SPD operators, not trained Transformers.
+/**
+ * Experiment 06: certified quadratic-form approximation under iteration budgets.
+ * Reproduce: node run.js > reproduced.csv
+ * Synthetic SPD operator H = D + vv^T; no trained neural network.
+ * All solver HVP counts include one final independently recomputed residual.
+ * The analytic oracle is used for evaluation only.
+ * Original arithmetic and RNG sequence retained for reproducibility.
+ */
 let seed=7;
 function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+.5)/4294967296}
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const add=(a,b,t)=>a.map((x,i)=>x+t*b[i]);
+// PCG recurrence: diagonal = ones for ordinary CG, diag(H) for Jacobi PCG.
+// The provisional stopping rule uses the recursive residual; the reported
+// certificate uses the recomputed residual, not the provisional one.
 function solve(mv,g,diag,cap,tol,alpha){
  let u=g.map(()=>0),r=g.slice(),z=r.map((x,i)=>x/diag[i]),p=z.slice(),rz=dot(r,z),calls=0;
  for(let j=0;j<cap;j++){
@@ -16,6 +26,8 @@ function solve(mv,g,diag,cap,tol,alpha){
  let lower=2*dot(g,u)-dot(u,hu),upper=lower+dot(r,r)/alpha;
  return {lower,upper,calls,cert:lower>0&&(upper-lower)<=tol*lower};
 }
+// Paired factorial design: each method and cap sees identical queries.
+// Report means over 32 queries within each seed/dimension/spectral-ratio cell.
 function run(){
  let rows=[];
  for(let s of [7,17,27,37,47])for(let d of [64,256])for(let cond of [100,10000]){
