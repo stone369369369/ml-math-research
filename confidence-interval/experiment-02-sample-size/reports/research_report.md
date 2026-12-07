@@ -1,22 +1,217 @@
-# Sample size, coverage and information geometry
+# Experiment 02 — Sample Size, Finite-Sample Coverage and Fisher Information Geometry
 
 ## Abstract
-We compare nominal 95% Wald and Wilson intervals for Bernoulli probabilities across seven sample sizes and three true probabilities. Exact binomial enumeration and 20,000 Monte Carlo replicates per setting quantify finite-sample coverage and expected width. Results show extreme Wald undercoverage for rare events and nonmonotonic coverage for both methods.
 
-## Design
-n=10,20,50,100,200,500,1000; p=.02,.1,.5; 21 settings, 420,000 sampled binomial counts, paired interval evaluations. Both intervals clipped to [0,1]. Seed 20261207; inverse CDF with 32-bit LCG. Exact enumeration is the primary result; Monte Carlo is a secondary numerical check. The LCG is a simple reproducibility device, not a high-quality independent replication.
+We investigate the effect of sample size on the finite-sample coverage and expected width of nominal 95% Wald and Wilson confidence intervals for a Bernoulli probability. The archived experiment comprises 21 configurations (seven sample sizes and three probabilities), 420,000 pseudorandom binomial counts and 42 method/configuration results. Exact binomial enumeration is the primary benchmark. The equally weighted mean absolute coverage error across the grid is 0.116535 for Wald and 0.012137 for Wilson; mean expected widths are 0.140009 and 0.164790 respectively. Wilson substantially reduces rare-event undercoverage but neither method guarantees nominal coverage nor monotonic improvement with sample size. We relate these findings to the inverse Fisher information and distinguish absolute from relative precision. The study is a classical statistical replication, not a new estimator.
 
-## Findings
-At p=.02,n=10, exact Wald coverage=.1828967, Wilson=.9838224, expected widths=.05503 and .29854. At n=100, coverage=.8664485 and .9491696; at n=1000, .9497474 and .9466773. Thus Wilson is not uniformly closer to nominal. At p=.5,n=20, both cover .9586105; n=50 both cover .9350914, disproving monotonic improvement. At p=.02,n=10, Monte Carlo coverage=.18435 and .9821. All 42 interval-setting rows are archived.
-The rare-event zero-count probability explains the Wald failure. Width reduction is not evidence of calibration. Information grows linearly with n for fixed p, but relative precision depends on np.
+## 1. Introduction and research questions
 
-## Proposed next experiment
-Simulate logistic regression with n=100,300,1000 and d=2,10,50, Gaussian correlated features with rho=0,.5,.95, fixed beta scaled to maintain moderate logits. Across 1000 independent datasets compare observed-information intervals, parametric bootstrap, and ridge/Laplace intervals (distinguish posterior from frequentist interpretation). Report marginal and simultaneous coverage, interval widths, Hessian minimum eigenvalues, condition numbers, convergence/separation rates, and Monte Carlo uncertainty. Report failures unconditionally as well as conditional on convergence; do not silently discard them. For Transformer extension use fixed parameter directions or identifiable predictive functionals, HVP/Lanczos, calibration and held-out NLL; compare against diagonal and low-rank baselines. These experiments have not yet been run.
+Experiment 01 established the failure of plug-in Wald intervals for rare events. Here the sample-size grid is expanded to assess the relationship between sample size, variance, coverage and information geometry. Unlike Experiment 01, both intervals are clipped to [0,1]; therefore raw Wald expected widths should not be compared directly across experiments.
 
-## Limitations
-Only three fixed probabilities and seven sample sizes; no claim of universal dominance. Exact coverage is discrete. Fixed-dimensional regularity does not imply valid neural-network asymptotics. The Python and PyTorch scripts are supplied but not executed here. This is a replication/pilot, not a novel or peer-reviewed finding.
+- RQ1: Does increasing n reduce standard error at the theoretical inverse-square-root rate?
+- RQ2: Does larger n guarantee monotonic improvement in finite-sample coverage?
+- RQ3: How does Wilson trade expected interval width against coverage error?
+- RQ4: Why can a rare-event probability have large absolute Fisher information but poor relative precision?
 
-## Reading
-Wilson (1927), Probable Inference, the Law of Succession, and Statistical Inference, JASA.
-Brown, Cai and DasGupta (2001), Interval Estimation for a Binomial Proportion, Statistical Science.
-van der Vaart (1998), Asymptotic Statistics.
+Hypotheses: standard error scales as n^(-1/2) for fixed p; Wald undercovers severely when np is small; Wilson reduces average coverage error on this grid but may not dominate in every cell; exact coverage can oscillate due to discreteness. These hypotheses are descriptive/theoretical rather than universal claims.
+
+## 2. Mathematical methodology
+
+See the [complete step-by-step mathematical derivations](../theory/detailed_derivation.md) for the Bernoulli likelihood, MLE, bias–variance decomposition, LLN, CLT, Slutsky theorem, Cramer–Rao inequality, Wilson quadratic inversion, rare-event scaling, logistic Hessian and Laplace approximation.
+
+For independent Bernoulli variables, let $K=\sum_i X_i$ and $q=K/n$. The score equation is
+
+$$
+\ell'(p)=\frac{K-np}{p(1-p)}=0,
+$$
+
+giving the interior MLE $q$. Independence yields
+
+$$
+E[q]=p,\qquad \operatorname{Var}(q)=\frac{p(1-p)}n.
+$$
+
+The expected negative Hessian gives
+
+$$
+I_n(p)=\frac n{p(1-p)},\qquad I_n(p)^{-1}=\frac{p(1-p)}n.
+$$
+
+The Wald method uses the plug-in variance, whereas Wilson inverts the score statistic. Before clipping, their endpoints are
+
+$$
+L_W,U_W=q\pm z\sqrt{\frac{q(1-q)}n},
+$$
+
+$$
+L_S,U_S=\frac{q+z^2/(2n)\pm z\sqrt{q(1-q)/n+z^2/(4n^2)}}{1+z^2/n}.
+$$
+
+Exact coverage and expected width for method m are finite binomial sums:
+
+$$
+C_m(n,p)=\sum_{k=0}^n\binom nk p^k(1-p)^{n-k}\mathbf1\{L_m(k)\le p\le U_m(k)\},
+$$
+
+$$
+W_m(n,p)=\sum_{k=0}^n\binom nk p^k(1-p)^{n-k}[U_m(k)-L_m(k)].
+$$
+
+The coverage error is $|C_m-0.95|$; the nominal confidence level describes repeated-sampling coverage, not a posterior probability that a fixed parameter lies inside a realized interval.
+
+## 3. Experimental protocol
+
+| Setting | Value |
+|---|---|
+| Sample sizes | 10, 20, 50, 100, 200, 500, 1000 |
+| True probabilities | 0.02, 0.10, 0.50 |
+| Nominal confidence | 0.95 |
+| Replicates per configuration | 20,000 |
+| Configurations | 21 |
+| Method/configuration rows | 42 |
+| Random seed | 20261207 |
+| Sampling | Inverse binomial CDF with 32-bit LCG |
+| Comparison | Shared counts between methods |
+| Endpoint policy | Both clipped to [0,1] |
+
+Exact enumeration is independent of the pseudorandom generator. The archived Monte Carlo results are a secondary check. Under ideal iid simulation, estimated MCSE is $\sqrt{\hat C(1-\hat C)/R}$; the deterministic LCG does not guarantee iid draws and this formula is a reference diagnostic. All aggregated results below were recalculated from the existing CSV, not generated by a new simulation.
+
+## 4. Results
+
+[Original archived numerical data](../results/coverage.csv)
+
+| n | p | Method | Exact coverage | MC coverage | MCSE | Expected width |
+|---:|---:|---|---:|---:|---:|---:|
+| 10 | 0.02 | Wald | 0.182897 | 0.18435 | 0.002742 | 0.055031 |
+| 10 | 0.02 | Wilson | 0.983822 | 0.98210 | 0.000938 | 0.298544 |
+| 10 | 0.1 | Wald | 0.649687 | 0.64715 | 0.003379 | 0.237937 |
+| 10 | 0.1 | Wilson | 0.929809 | 0.93170 | 0.001784 | 0.369290 |
+| 10 | 0.5 | Wald | 0.890625 | 0.89300 | 0.002186 | 0.579694 |
+| 10 | 0.5 | Wilson | 0.978516 | 0.98035 | 0.000981 | 0.506608 |
+| 20 | 0.02 | Wald | 0.331792 | 0.32330 | 0.003307 | 0.054075 |
+| 20 | 0.02 | Wilson | 0.940101 | 0.94185 | 0.001655 | 0.186119 |
+| 20 | 0.1 | Wald | 0.876037 | 0.87655 | 0.002326 | 0.211754 |
+| 20 | 0.1 | Wilson | 0.956826 | 0.95625 | 0.001446 | 0.263189 |
+| 20 | 0.5 | Wald | 0.958611 | 0.95855 | 0.001409 | 0.426821 |
+| 20 | 0.5 | Wilson | 0.958611 | 0.95855 | 0.001409 | 0.392699 |
+| 50 | 0.02 | Wald | 0.635352 | 0.63390 | 0.003406 | 0.049739 |
+| 50 | 0.02 | Wilson | 0.921572 | 0.92135 | 0.001903 | 0.098049 |
+| 50 | 0.1 | Wald | 0.878917 | 0.88080 | 0.002291 | 0.158604 |
+| 50 | 0.1 | Wilson | 0.970308 | 0.97160 | 0.001175 | 0.166497 |
+| 50 | 0.5 | Wald | 0.935091 | 0.93450 | 0.001749 | 0.274366 |
+| 50 | 0.5 | Wilson | 0.935091 | 0.93450 | 0.001749 | 0.264593 |
+| 100 | 0.02 | Wald | 0.866449 | 0.86535 | 0.002414 | 0.043944 |
+| 100 | 0.02 | Wilson | 0.949170 | 0.94590 | 0.001600 | 0.062532 |
+| 100 | 0.1 | Wald | 0.932416 | 0.93330 | 0.001764 | 0.115855 |
+| 100 | 0.1 | Wilson | 0.936398 | 0.93945 | 0.001686 | 0.117689 |
+| 100 | 0.5 | Wald | 0.943112 | 0.94230 | 0.001649 | 0.195009 |
+| 100 | 0.5 | Wilson | 0.943112 | 0.94230 | 0.001649 | 0.191404 |
+| 200 | 0.02 | Wald | 0.908094 | 0.90505 | 0.002073 | 0.036015 |
+| 200 | 0.02 | Wilson | 0.933077 | 0.93025 | 0.001801 | 0.041543 |
+| 200 | 0.1 | Wald | 0.927111 | 0.92555 | 0.001856 | 0.082565 |
+| 200 | 0.1 | Wilson | 0.956118 | 0.95480 | 0.001469 | 0.083192 |
+| 200 | 0.5 | Wald | 0.944034 | 0.94580 | 0.001601 | 0.138243 |
+| 200 | 0.5 | Wilson | 0.944034 | 0.94580 | 0.001601 | 0.136940 |
+| 500 | 0.02 | Wald | 0.928180 | 0.92560 | 0.001856 | 0.024204 |
+| 500 | 0.02 | Wilson | 0.964446 | 0.96590 | 0.001283 | 0.025239 |
+| 500 | 0.1 | Wald | 0.942689 | 0.94245 | 0.001647 | 0.052444 |
+| 500 | 0.1 | Wilson | 0.956314 | 0.95370 | 0.001486 | 0.052602 |
+| 500 | 0.5 | Wald | 0.945631 | 0.94415 | 0.001624 | 0.087564 |
+| 500 | 0.5 | Wilson | 0.945631 | 0.94415 | 0.001624 | 0.087231 |
+| 1000 | 0.02 | Wald | 0.949747 | 0.94990 | 0.001543 | 0.017241 |
+| 1000 | 0.02 | Wilson | 0.946677 | 0.94850 | 0.001563 | 0.017601 |
+| 1000 | 0.1 | Wald | 0.952816 | 0.95275 | 0.001500 | 0.037136 |
+| 1000 | 0.1 | Wilson | 0.949098 | 0.94810 | 0.001569 | 0.037191 |
+| 1000 | 0.5 | Wald | 0.946322 | 0.94695 | 0.001585 | 0.061948 |
+| 1000 | 0.5 | Wilson | 0.946322 | 0.94695 | 0.001585 | 0.061830 |
+
+### 4.1 Grid-level descriptive summary
+
+| Metric (21 cells per method) | Wald | Wilson |
+|---|---:|---:|
+| Mean absolute coverage error | 0.116535 | 0.012137 |
+| Mean expected width | 0.140009 | 0.164790 |
+| Minimum exact coverage | 0.182897 | 0.921572 |
+| Cells below nominal | 19/21 | 13/21 |
+| Largest absolute MC-minus-exact discrepancy in estimated MCSE units | 2.568 | 2.044 |
+
+Wilson reduces mean absolute coverage error by approximately 89.6%, at a mean width increase of 17.7%, on this equally weighted grid. These summaries depend on the selected configurations and are not a universal ranking.
+
+### 4.2 Exact coverage figures
+
+![Rare-event coverage](../figures/exact_coverage_0.02.svg)
+
+At p=0.02, n=10, Wald covers only 0.1828967 because zero successes occur with probability $0.98^{10}=0.8170728$. Wilson covers 0.9838224. By n=1000 the methods yield 0.9497474 and 0.9466773 respectively; Wald is closer to nominal in this cell.
+
+![Moderate-probability coverage](../figures/exact_coverage_0.1.svg)
+
+At p=0.10, Wilson has coverage 0.9298092 at n=10 and 0.9703083 at n=50. Both methods exhibit deviations from nominal coverage.
+
+![Balanced-probability coverage](../figures/exact_coverage_0.5.svg)
+
+At p=0.50, both methods cover 0.9586105 at n=20 but only 0.9350914 at n=50. For Wilson the accepted counts are 6–14 and 19–31 respectively. Summing their binomial probabilities gives these exact values and explains the nonmonotonicity.
+
+### 4.3 Expected width figures
+
+![Rare-event expected width](../figures/expected_width_0.02.svg)
+
+At p=0.02, Wald and Wilson expected widths at n=10 are 0.0550314 and 0.2985437; at n=1000 they are 0.0172410 and 0.0176013. The small Wald width at low n is partly attributable to collapsed intervals and clipping.
+
+![Moderate-probability expected width](../figures/expected_width_0.1.svg)
+
+![Balanced-probability expected width](../figures/expected_width_0.5.svg)
+
+At p=0.50, Wilson is narrower than Wald across the archived grid. Expected width alone is insufficient to establish interval quality. The figures use a logarithmic sample-size axis and the exact archived values; connecting lines guide the eye, not interpolated coverage guarantees.
+
+### 4.4 Fisher information and standard error
+
+For p=0.02:
+
+| n | Fisher information | Exact variance / CRLB | Standard error |
+|---:|---:|---:|---:|
+| 10 | 510.204082 | 0.0019600 | 0.044272 |
+| 100 | 5102.040816 | 0.0001960 | 0.014000 |
+| 1000 | 51020.408163 | 0.0000196 | 0.004427 |
+
+A tenfold increase in n multiplies information by ten and reduces SE by the square root of ten. Relative SE at n=100 is 0.014/0.02=0.7. Large absolute Fisher information in the probability parameterization does not imply precise relative rare-event estimation.
+
+### 4.5 Monte Carlo diagnostics
+
+At n=10,p=0.02, Wald MC coverage is 0.18435 and Wilson MC coverage is 0.98210. The largest absolute standardized discrepancy for Wald occurs at n=20,p=0.02: (0.32330-0.33179235)/0.00330739 is approximately -2.568. This is not in itself evidence of a simulation defect across 42 comparisons. Because the same counts are used for the two intervals, uncertainty in their coverage difference must use paired indicators, not independent variance addition. No formal joint test is claimed.
+
+## 5. Discussion and limitations
+
+The data support the predicted reduction in parameter variance with n but refute monotonic coverage improvement. For small expected counts np, the Wald plug-in variance is often zero or poorly estimated. Wilson's score inversion mitigates this issue, without guaranteeing 95% coverage. Exact binomial acceptance sets change discretely as n changes, so coverage can oscillate even while variance falls.
+
+The study uses three probabilities, seven sample sizes, independent Bernoulli observations and one pseudorandom stream. Both methods are established; no original estimator or executed neural-network experiment is claimed. The LCG is retained for reproducibility, not recommended as the sole random generator for future scientific work. The present revision preserves the archived CSV, recalculates descriptive summaries, and creates six SVG figures directly from the CSV. The original Python and PyTorch scripts were not independently rerun during this revision.
+
+## 6. Connection to subsequent multivariate research
+
+For a correctly specified logistic regression model, the summed negative log likelihood has Hessian $H=X^T\operatorname{diag}(\pi_i(1-\pi_i))X$. Under regular fixed-dimensional asymptotics and invertibility, $H^{-1}$ estimates the sampling covariance. The theory document derives the gradient, Hessian, eigenvalues, directional uncertainty, joint confidence region and local Laplace approximation. Posterior covariance must not be conflated with frequentist coverage.
+
+Proposed next experiment: compare observed-information intervals, parametric bootstrap and separately interpreted ridge/Laplace intervals at n=100,300,1000, d=2,10,50, and feature correlation 0,0.5,0.95, using 1000 independently generated datasets. Report marginal/simultaneous coverage, width, Hessian minimum eigenvalue, condition number, separation and convergence failures. Report unconditional failure rates and conditional coverage separately. A future Transformer extension should target identifiable predictive functionals, HVP/Lanczos and held-out NLL/calibration. These studies have not been performed here.
+
+## 7. Reproducibility
+
+From the experiment directory:
+
+
+```bash
+pip install numpy matplotlib torch
+python run_experiment.py > results/reproduced.csv
+python torch_verify.py
+python plot_results.py
+```
+
+
+The six committed SVG figures are based on the archived CSV; the existing Python plotting script independently provides PNG outputs from that CSV when run. Dependency versions are not pinned. The original archived data are not overwritten by the commands above.
+
+## 8. Conclusion
+
+Sample size controls statistical precision, but does not alone determine finite-sample interval reliability. Wilson substantially reduces average coverage error on this grid while sometimes increasing width. Exact binomial enumeration provides a rigorous benchmark and a foundation for investigating finite-sample multivariate curvature and predictive uncertainty.
+
+## References
+
+1. Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. JASA, 22, 209–212.
+2. Brown, L. D., Cai, T. T., and DasGupta, A. (2001). Interval estimation for a binomial proportion. Statistical Science, 16, 101–133.
+3. van der Vaart, A. W. (1998). Asymptotic Statistics. Cambridge University Press.
