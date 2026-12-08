@@ -10,6 +10,7 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - run: python -m unittest discover -s statistics/taylor_finite_difference/code -v
       - run: python run_all.py
       - run: python torch_checks.py
       - run: python research/experiments.py

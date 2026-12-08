@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Statistical learning
 
+**Taylor expansion, finite differences and local approximation error (Lecture 6):** [Research report (Chinese, 10-part standard)](statistics/taylor_finite_difference/README.md) · [English manuscript](statistics/taylor_finite_difference/paper.md) · [Implementation](statistics/taylor_finite_difference/code/taylor_fd.py) · [Unit tests](statistics/taylor_finite_difference/code/test_study.py). Gradient checking, truncation–rounding trade-off, quadratic-model prediction error and trust-region ratios.
+
 **Finite-sample coverage and curvature uncertainty:** [Research report](statistics/finite_sample_curvature/README.md) · [Mathematical derivations](statistics/finite_sample_curvature/DERIVATIONS.md) · [Reproducible experiment](statistics/finite_sample_curvature/study.py).
 
 **Joint Hessian and gradient covariance research:** [Uncertainty-aware adaptive regularization for Transformers](statistics/joint_hessian_gradient/README.md) · [Detailed mathematical derivations](statistics/joint_hessian_gradient/DERIVATIONS.md) · [Experimental protocol and statistical analysis](statistics/joint_hessian_gradient/EXPERIMENTS.md).

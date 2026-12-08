@@ -1,0 +1,34 @@
+V1  Taylor coefficients and finite-difference error constants
+[PASS] e^x derivatives at 0 are all 1 (k=0..4)                        err = 0.000e+00  (tol 1e-15)
+[PASS] h=1e-02: (D+ - f')/h      vs f''/2    (rel)                    err = 5.116e-04  (tol 5e-03)
+[PASS] h=1e-02: (D0 - f')/h^2    vs f'''/6   (rel)                    err = 1.168e-04  (tol 1e-02)
+[PASS] h=1e-02: (D2 - f'')/h^2   vs f''''/12 (rel)                    err = 7.974e-06  (tol 2e-03)
+[PASS] h=1e-03: (D+ - f')/h      vs f''/2    (rel)                    err = 5.243e-05  (tol 5e-04)
+[PASS] h=1e-03: (D0 - f')/h^2    vs f'''/6   (rel)                    err = 9.095e-07  (tol 1e-04)
+[PASS] h=1e-03: (D2 - f'')/h^2   vs f''''/12 (rel)                    err = 1.642e-04  (tol 1e-02)
+
+V2  Logistic regression: gradient (Eq. 4.7) and Hessian (Eq. 4.8)
+[PASS] loss: NumPy vs torch                                           err = 0.000e+00  (tol 1e-14)
+[PASS] grad: NumPy analytic vs autograd (rel)                         err = 1.178e-16  (tol 1e-14)
+[PASS] Hessian: NumPy analytic vs autograd (rel)                      err = 3.627e-16  (tol 1e-14)
+[PASS] grad: central difference vs autograd (rel)                     err = 2.224e-11  (tol 1e-08)
+
+V3  Two-layer MLP: manual backprop (Eq. 4.13) vs autograd, torch.gradcheck
+[PASS] [tanh] loss: NumPy vs torch                                    err = 2.220e-16  (tol 1e-14)
+[PASS] [tanh] grad: manual backprop vs autograd (rel)                 err = 9.938e-17  (tol 1e-14)
+[PASS] [tanh] torch.autograd.gradcheck (eps=1e-6) returns True        err = 0.000e+00  (tol 0e+00)
+[PASS] [relu] loss: NumPy vs torch                                    err = 0.000e+00  (tol 1e-14)
+[PASS] [relu] grad: manual backprop vs autograd (rel)                 err = 2.658e-17  (tol 1e-14)
+[PASS] [relu] torch.autograd.gradcheck (eps=1e-6) returns True        err = 0.000e+00  (tol 0e+00)
+
+V4  Rosenbrock: gradient, Hessian, and the remainder identity (Eq. 5.10)
+[PASS] grad: NumPy analytic vs autograd (rel)                         err = 6.103e-17  (tol 1e-15)
+[PASS] Hessian: NumPy analytic vs autograd (rel)                      err = 0.000e+00  (tol 1e-15)
+[PASS] ||p||=0.01: f(x+p)-m2(p) == integral remainder (rel)           err = 1.665e-10  (tol 6e-09)
+[PASS] ||p||=0.1: f(x+p)-m2(p) == integral remainder (rel)            err = 7.623e-14  (tol 6e-12)
+[PASS] ||p||=0.5: f(x+p)-m2(p) == integral remainder (rel)            err = 1.974e-15  (tol 5e-14)
+
+V5  Single tanh neuron (Eq. 4.11)
+[PASS] dL/dw analytic vs autograd                                     err = 0.000e+00  (tol 1e-15)
+
+23/23 checks passed
