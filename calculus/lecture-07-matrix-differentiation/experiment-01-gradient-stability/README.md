@@ -2,6 +2,8 @@
 
 Lecture 07: Matrix Differentiation, Trace Techniques and Matrix Backpropagation
 
+**[Detailed Mathematical Calculations and Derivations (English)](MATHEMATICAL_DERIVATIONS.md)** — complete intermediate algebra, proofs, matrix calculations and worked numerical examples.
+
 ## Abstract
 This controlled numerical study examines truncation, cancellation and finite-precision error in coordinate-wise matrix gradient estimation. Across 20 deterministic random seeds, two models, two dtypes, two difference schemes and 16 step sizes, 2,560 relative Frobenius error measurements were executed in NumPy 2.3.5 and PyTorch 2.10.0 CPU. Analytic and automatic gradients agreed to a maximum absolute discrepancy of 8.88e-16. For the tanh network, central differences attained median relative errors of 7.48e-5 (float32, h=0.01) and 7.96e-11 (float64, h=1e-5). Smaller steps eventually degraded accuracy. A quadratic control separates rounding effects from nonlinear truncation. This is a reproducible educational numerical study, not a claim of a novel published algorithm.
 
@@ -125,7 +127,7 @@ $$
 L'=a(1-a^2),\quad L''=(1-3a^2)(1-a^2),\quad
 L'''=(-8a+12a^3)(1-a^2).
 $$
-The final line follows by expanding $L''=1-4a^2+3a^4$ and differentiating. At $w=0.5$, $a\approx0.462117$, $L'\approx0.363431$, $L'''\approx-1.9752$ (rounded). The leading central error is $h^2L'''/6$, so reducing $h$ tenfold reduces this leading error by a factor of 100 before rounding dominates.
+The final line follows by expanding $L''=1-4a^2+3a^4$ and differentiating. At $w=0.5$, $a\approx0.462117$, $L'\approx0.363431$, $L'''\approx-1.976110$ (rounded). The leading central error is $h^2L'''/6$, so reducing $h$ tenfold reduces this leading error by a factor of 100 before rounding dominates.
 
 ## 6. NumPy implementation and code correspondence
 In experiment.py, z = X @ W implements $Z=XW$; a = np.tanh(z) implements $A$; r = a @ v - y implements residuals; mean(r*r)/2 is $L$; delta = r[:,None]*v[None,:]/N forms the outer product; delta *= (1-a*a) applies the activation derivative; X.T @ delta is $G$. Coordinate perturbations copy W to avoid mutation and add/subtract h at ij. The finite-difference quotient implements section 3. The loss function currently also computes the analytic gradient when evaluating perturbed losses; this is redundant and no runtime-efficiency claims are made.
