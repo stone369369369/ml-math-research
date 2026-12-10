@@ -1,5 +1,9 @@
 # Matrix Differentiation, Trace Techniques and Numerical Stability in Large-Scale Neural Networks
 
+## Detailed derivations and worked examples
+
+**[Read the full mathematical derivation and calculation appendix](MATHEMATICAL_DERIVATIONS.md).** The appendix includes complete Taylor expansions, every intermediate matrix of the deterministic tanh example, coordinate-wise finite differences, measured NumPy/PyTorch comparison, numerical error calculations and derivations for the million-parameter model. See [worked_calculations.py](worked_calculations.py), [worked-results.csv](worked-results.csv) and [worked-error-curves.svg](worked-error-curves.svg) for the independent small-model reproduction.
+
 ## Abstract
 This controlled numerical study extends elementary trace differentiation and single-layer backpropagation to three-layer tanh networks with up to 2,113,536 trainable weights. Manual NumPy gradients are compared with PyTorch automatic differentiation and directional forward/central differences at ten step sizes, using two precisions and three random seeds. The 960 directional records and 24 full-gradient comparisons reveal a precision- and direction-dependent optimum. The maximum relative discrepancy between manual and automatic gradients was 6.35e-7 in float32 and 1.57e-15 in float64. These are reproducible synthetic gradient-checking results, not evidence of training performance or a novel optimizer.
 
