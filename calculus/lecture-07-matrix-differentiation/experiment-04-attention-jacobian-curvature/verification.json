@@ -1,0 +1,38 @@
+{
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cu132",
+  "dtype": "float64",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "max_abs_error": {
+    "softmax_jacobian": 3.469446951953614e-17,
+    "attention_input_jacobian": 2.831068712794149e-15,
+    "attention_param_grads": 1.3322676295501878e-15,
+    "classifier_grad": 2.220446049250313e-16,
+    "softmax_regression_grad": 1.1102230246251565e-16,
+    "softmax_regression_hvp": 2.220446049250313e-16,
+    "softmax_regression_hessian": 1.6653345369377348e-16,
+    "classifier_hvp_vs_fd": 1.4100714231021088e-10,
+    "lanczos_top_eig": 4.884981308350689e-15
+  },
+  "bound_slack_min": {
+    "jacobian_bound_slack_min": 17.059625623813517,
+    "kron_bound_slack_min": 0.27031280708412536
+  },
+  "notes": {
+    "classifier_hvp_vs_fd": "relative Euclidean error, NumPy central difference of manual gradient with h=1e-5",
+    "lanczos_top_eig": "absolute error of the largest Ritz value after 40 Lanczos steps (parameter dimension 108)",
+    "jacobian_bound_slack_min": "min over seeds of (Proposition 3 bound - exact spectral norm); must be >= 0",
+    "kron_bound_slack_min": "min over seeds of (lambda_max(X^T X/N)/2 + lam - lambda_max(H)); must be >= 0"
+  }
+}

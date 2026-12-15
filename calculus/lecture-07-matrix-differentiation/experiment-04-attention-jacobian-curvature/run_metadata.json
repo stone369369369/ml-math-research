@@ -1,0 +1,7 @@
+{
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cu132",
+  "threads": 1,
+  "dtype": "float64",
+  "runtime_seconds": 121.5
+}
