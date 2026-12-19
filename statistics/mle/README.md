@@ -26,6 +26,7 @@ NumPy is required; PyTorch is required to run the independent autograd test. All
 - [Mathematical derivations](derivations.md)
 - [Implementation](study.py) and [numerical tests](test_study.py)
 - [Experiment data](results.json)
+- **[Lecture 1 problem set: 12 classic problems across the four levels (English · 中文)](exercises/README.md)**
 
 ## Research question and protocol
 
