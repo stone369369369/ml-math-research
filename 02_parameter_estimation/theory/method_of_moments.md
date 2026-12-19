@@ -1,0 +1,2 @@
+# Method of moments
+Match sample moments $m_j=n^{-1}\sum_i x_i^j$ to population moments. For a Gaussian, $E[X]=\mu$ and $E[X^2]=v+\mu^2$. Thus $\hat\mu=m_1,\hat v=m_2-m_1^2$. Algebraically this equals Gaussian MLE variance, but centered computation is numerically safer. For Bernoulli, the first moment directly gives $k/n$.
