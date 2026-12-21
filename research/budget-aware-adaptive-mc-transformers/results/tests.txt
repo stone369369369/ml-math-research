@@ -1,0 +1,10 @@
+test_gaussian_projection (test_study.TestStudy.test_gaussian_projection) ... ok
+test_integer_optimum (test_study.TestStudy.test_integer_optimum) ... ok
+test_probability_and_attention (test_study.TestStudy.test_probability_and_attention) ... ok
+test_toy_expected_risk (test_study.TestStudy.test_toy_expected_risk) ... ok
+test_uniform_and_validation (test_study.TestStudy.test_uniform_and_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.136s
+
+OK

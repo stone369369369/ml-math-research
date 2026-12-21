@@ -1,0 +1,28 @@
+{
+  "train_n": 1347,
+  "queries": 180,
+  "reference_draws_per_query": 32768,
+  "repeats": 30,
+  "fit": {
+    "success": true,
+    "iterations": 80,
+    "gradient_max": 0.00020855990827535476,
+    "objective": 1566.5134562401427
+  },
+  "reference_metrics": {
+    "accuracy": 0.9111111111111111,
+    "nll": 0.8435602984495192,
+    "brier": 0.36649209111935604,
+    "ece": 0.43998394250321154
+  },
+  "variance_trace_quantiles": [
+    0.018679939146514002,
+    0.04338781778994218,
+    0.05979189067167155,
+    0.06716379203432898,
+    0.07390439462523594
+  ],
+  "reference_expected_mse": 1.7542432048123479e-06,
+  "python": "3.12.16",
+  "numpy": "2.3.5"
+}
