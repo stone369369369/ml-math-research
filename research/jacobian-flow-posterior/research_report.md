@@ -93,6 +93,96 @@ Equality for measurable $A$ yields
 
 $$q_y(f(z))=q_z(z)|\det J_f(z)|^{-1}.$$
 
+#### 3.1.1 Detailed scalar derivation from a cumulative distribution
+
+Let $Z$ have density $q_0$ and let $Y=f(Z)$, where $f$ is a differentiable bijection with nonzero derivative and differentiable inverse $g=f^{-1}$.
+
+**Case I: increasing $f$.** The event $f(Z)\le y$ is equivalent to $Z\le g(y)$. Therefore,
+
+$\begin{aligned}
+F_Y(y)
+&=\Pr(Y\le y)\\
+&=\Pr(f(Z)\le y)\\
+&=\Pr(Z\le g(y))\\
+&=\int_{-\infty}^{g(y)}q_0(u)\,du.
+\end{aligned}$
+
+Apply the fundamental theorem of calculus and the chain rule:
+
+$\begin{aligned}
+q_Y(y)
+&=\frac{d}{dy}F_Y(y)\\
+&=\frac{d}{dg(y)}\left[\int_{-\infty}^{g(y)}q_0(u)\,du\right]\frac{dg(y)}{dy}\\
+&=q_0(g(y))g'(y).
+\end{aligned}$
+
+To calculate the inverse derivative, differentiate $f(g(y))=y$:
+
+$f'(g(y))g'(y)=1
+\quad\Longrightarrow\quad
+g'(y)=\frac1{f'(g(y))}.$
+
+For a decreasing $f$, the event becomes $Z\ge g(y)$, and differentiation of $\int_{g(y)}^\infty q_0(u)du$ instead gives $-q_0(g(y))g'(y)$. Since $g'(y)<0$ in this case, the density is again nonnegative. Combining the two cases yields
+
+$\boxed{q_Y(y)=q_0(g(y))|g'(y)|
+=\frac{q_0(z)}{|f'(z)|},\qquad z=g(y).}$
+
+The formula holds almost everywhere (a density is only determined up to null sets); if the densities are continuous, it can be read pointwise. The absolute value is necessary because a derivative may reverse orientation, whereas probability mass and volume are nonnegative.
+
+中文：从累计分布函数开始求导，先使用微积分基本定理，再使用链式法则和反函数求导，得到一维变量代换公式。
+
+#### 3.1.2 Detailed multivariate derivation: local volume and probability conservation
+
+Write $z=(z_1,\ldots,z_d)^T$, $y=f(z)=(f_1(z),\ldots,f_d(z))^T$, and $g=f^{-1}$. Here the subscripts on components denote coordinates, not flow-layer indices.
+
+The first-order multivariate Taylor expansion is
+
+$f(z+\Delta z)=f(z)+J_f(z)\Delta z+o(\|\Delta z\|),$
+
+where
+
+$J_f(z)=\begin{bmatrix}
+\partial f_1/\partial z_1&\cdots&\partial f_1/\partial z_d\\
+\vdots&\ddots&\vdots\\
+\partial f_d/\partial z_1&\cdots&\partial f_d/\partial z_d
+\end{bmatrix}\in\mathbb R^{d\times d}.$
+
+For a small rectangular volume of side lengths $h_1,\ldots,h_d$, the original volume is $\prod_{i=1}^d h_i$. The linearized transformation maps its edge-vector matrix $\operatorname{diag}(h_1,\ldots,h_d)$ to $J_f(z)\operatorname{diag}(h_1,\ldots,h_d)$. Its transformed parallelepiped has volume
+
+$\left|\det\left(J_f(z)\operatorname{diag}(h_1,\ldots,h_d)\right)\right|
+=|\det J_f(z)|\prod_{i=1}^d h_i.$
+
+The exact integral identity for a $C^1$ diffeomorphism follows from the multivariate change-of-variables theorem, rather than from a finite-size linear approximation. For every measurable set $A$,
+
+$\begin{aligned}
+\Pr(Z\in A)&=\int_Aq_0(z)\,dz,\\
+\Pr(Y\in f(A))&=\int_{f(A)}q_1(y)\,dy\\
+&=\int_A q_1(f(z))|\det J_f(z)|\,dz.
+\end{aligned}$
+
+These first two probabilities are equal because $Y=f(Z)$ is bijective. Subtracting the integrals gives
+
+$\int_A[q_0(z)-q_1(f(z))|\det J_f(z)|]\,dz=0.$
+
+As this holds for every measurable $A$, the integrand vanishes almost everywhere. Rearranging yields
+
+$q_1(f(z))=\frac{q_0(z)}{|\det J_f(z)|}.$
+
+Equivalently, differentiation of $g(f(z))=z$ gives
+
+$J_g(f(z))J_f(z)=I_d,\qquad J_g(f(z))=J_f(z)^{-1}.$
+
+Take determinants and absolute values:
+
+$|\det J_g(f(z))|\,|\det J_f(z)|=1.$
+
+Therefore both forward and inverse expressions agree:
+
+$\boxed{q_1(y)=q_0(g(y))|\det J_g(y)|
+=\frac{q_0(z)}{|\det J_f(z)|}.}$
+
+A flow with a large local volume expansion has lower density at the transformed point, and a contraction increases density there; the mass of corresponding regions is preserved. This result assumes invertibility and nonzero Jacobian determinants, not merely differentiability.
+
 ### 3.2 Composition: why determinants become a sum
 
 The chain rule yields
@@ -104,6 +194,88 @@ By multiplicativity of determinants,
 $$|\det J_F|=\prod_{k=1}^K|\det J_{f_k}|.$$
 
 Taking logarithms and subtracting from $\log q_0$ gives the boxed log-density in §1.2. Log space avoids explicitly multiplying many potentially large or small determinants.
+
+#### 3.2.1 Density recurrence: from one layer to K layers
+
+Let $f_k$ be the $k$th diffeomorphism, $z_k=f_k(z_{k-1})$, and define
+
+$D_k=|\det J_{f_k}(z_{k-1})|>0,\qquad a_k=\log D_k.$
+
+**First transformation:**
+
+$q_1(z_1)=q_0(z_0)D_1^{-1}=\frac{q_0(z_0)}{D_1}.$
+
+**Second transformation:**
+
+$\begin{aligned}
+q_2(z_2)&=\frac{q_1(z_1)}{D_2}\\
+&=\frac{q_0(z_0)/D_1}{D_2}\\
+&=\frac{q_0(z_0)}{D_1D_2}.
+\end{aligned}$
+
+**Third transformation:**
+
+$\begin{aligned}
+q_3(z_3)&=\frac{q_2(z_2)}{D_3}\\
+&=\frac{q_0(z_0)/(D_1D_2)}{D_3}\\
+&=\frac{q_0(z_0)}{D_1D_2D_3}.
+\end{aligned}$
+
+For general $k$, the one-layer change of variables gives $q_k(z_k)=q_{k-1}(z_{k-1})/D_k$. Repeated substitution gives
+
+$q_K(z_K)=q_0(z_0)\prod_{k=1}^K D_k^{-1}
+=\frac{q_0(z_0)}{\prod_{k=1}^K D_k}.$
+
+Now take logarithms at points with positive base density. Each flow in this study starts from a Gaussian, so its base density is positive everywhere.
+
+$\begin{aligned}
+\log q_K(z_K)
+&=\log\left(\frac{q_0(z_0)}{\prod_{k=1}^K D_k}\right)\\
+&=\log q_0(z_0)-\log\left(\prod_{k=1}^K D_k\right)\\
+&=\log q_0(z_0)-\log(D_1D_2\cdots D_K)\\
+&=\log q_0(z_0)-(\log D_1+\log D_2+\cdots+\log D_K)\\
+&=\log q_0(z_0)-\sum_{k=1}^K\log D_k\\
+&=\boxed{\log q_0(z_0)-\sum_{k=1}^K
+\log|\det J_{f_k}(z_{k-1})|}.
+\end{aligned}$
+
+The inner determinant is a scalar representing the volume change of one layer; the outer summation runs over the $K$ sequential layers. The negative sign arises from division by the volume, not an arbitrary modeling convention.
+
+#### 3.2.2 Alternative derivation from the multivariable chain rule
+
+For a two-layer composition $F=f_2\circ f_1$, differentiate its $i$th output with respect to its $j$th input:
+
+$\frac{\partial (z_2)_i}{\partial(z_0)_j}
+=\sum_{r=1}^d
+\underbrace{\frac{\partial(z_2)_i}{\partial(z_1)_r}}_{(J_{f_2})_{ir}}
+\underbrace{\frac{\partial(z_1)_r}{\partial(z_0)_j}}_{(J_{f_1})_{rj}}.$
+
+By the definition of matrix multiplication, this equals the $(i,j)$ entry of $J_{f_2}(z_1)J_{f_1}(z_0)$. With three layers, the complete intermediate-index calculation is
+
+$\frac{\partial(z_3)_i}{\partial(z_0)_j}
+=\sum_{r=1}^d\sum_{s=1}^d
+\frac{\partial(z_3)_i}{\partial(z_2)_r}
+\frac{\partial(z_2)_r}{\partial(z_1)_s}
+\frac{\partial(z_1)_s}{\partial(z_0)_j}.$
+
+Consequently
+
+$J_F(z_0)=J_{f_K}(z_{K-1})\cdots J_{f_2}(z_1)J_{f_1}(z_0).$
+
+The order matters for the matrices themselves: the rightmost Jacobian acts on the input perturbation first. The determinant property $\det(AB)=\det(A)\det(B)$ nevertheless allows scalar multiplication:
+
+$\begin{aligned}
+\det J_F(z_0)&=\prod_{k=1}^K\det J_{f_k}(z_{k-1}),\\
+|\det J_F(z_0)|&=\prod_{k=1}^K|\det J_{f_k}(z_{k-1})|,\\
+\log|\det J_F(z_0)|&=\sum_{k=1}^K\log|\det J_{f_k}(z_{k-1})|.
+\end{aligned}$
+
+Substitute into the single composite change-of-variables formula
+$\log q_K(z_K)=\log q_0(z_0)-\log|\det J_F(z_0)|$ to recover the same result independently.
+
+**Induction check.** The recurrence holds for $K=1$ by the change-of-variables theorem. Assume $\log q_m=\log q_0-\sum_{k=1}^m a_k$. The next layer satisfies $\log q_{m+1}=\log q_m-a_{m+1}=\log q_0-\sum_{k=1}^{m+1}a_k$. Therefore it holds for every positive integer $K$.
+
+中文：这里有两种等价推导。第一种逐层递推概率密度，第二种通过多元链式法则求整个复合变换的 Jacobian，然后利用行列式乘法性质。两种方法最终都将乘积转换为对数求和。
 
 ### 3.3 Coupling Jacobian and complexity
 
@@ -120,6 +292,66 @@ $$J_f=\begin{bmatrix}I&0\\C&\operatorname{diag}(e^s)\end{bmatrix},\qquad
 \det J_f=\prod_{i\in B}e^{s_i},\qquad \boxed{\log|\det J_f|=\sum_{i\in B}s_i.}$$
 
 No dense determinant or inverse matrix is constructed. The determinant reduction costs $O(|B|)$ once scales are computed, versus $O(d^3)$ for generic dense LU determinant decomposition plus the cost of forming the Jacobian. Network evaluation and backpropagation are additional costs; the complete flow is not generically $O(d)$.
+
+#### 3.3.1 Component-by-component derivation of the affine coupling determinant
+
+In two dimensions consider $f(u,v)=(y_1,y_2)$, where
+
+$y_1=u,\qquad y_2=v\exp(s(u))+t(u).$
+
+Compute all four partial derivatives separately:
+
+$\begin{aligned}
+\frac{\partial y_1}{\partial u}&=\frac{\partial u}{\partial u}=1,\\
+\frac{\partial y_1}{\partial v}&=\frac{\partial u}{\partial v}=0,\\
+\frac{\partial y_2}{\partial u}
+&=v\frac{d\exp(s(u))}{du}+\frac{dt(u)}{du}\\
+&=v\exp(s(u))s'(u)+t'(u),\\
+\frac{\partial y_2}{\partial v}
+&=\frac{\partial v}{\partial v}\exp(s(u))
++v\underbrace{\frac{\partial\exp(s(u))}{\partial v}}_{0}
++\underbrace{\frac{\partial t(u)}{\partial v}}_{0}\\
+&=\exp(s(u)).
+\end{aligned}$
+
+Assemble the Jacobian:
+
+$J_f=\begin{bmatrix}
+1&0\\
+v e^{s(u)}s'(u)+t'(u)&e^{s(u)}
+\end{bmatrix}.$
+
+Use the ordinary two-by-two determinant formula $ad-bc$:
+
+$\begin{aligned}
+\det J_f
+&=1\cdot e^{s(u)}-0\cdot(ve^{s(u)}s'(u)+t'(u))\\
+&=e^{s(u)}>0,\\
+\log|\det J_f|&=\log(e^{s(u)})=s(u).
+\end{aligned}$
+
+For $d_A$ unchanged coordinates and $d_B$ transformed coordinates, let $C=\partial y_B/\partial z_A$ and $D=\operatorname{diag}(e^{s_1},\ldots,e^{s_{d_B}})$. The entire block derivative is triangular, even though $C$ can be dense. Multiply on the left by a block lower-triangular elimination matrix:
+
+$\underbrace{\begin{bmatrix}I&0\\-C&I\end{bmatrix}}_{E}
+\underbrace{\begin{bmatrix}I&0\\C&D\end{bmatrix}}_{J_f}
+=\begin{bmatrix}I&0\\0&D\end{bmatrix}.$
+
+Since $\det E=1$, this implies
+
+$\det J_f=\det I\,\det D=\prod_{i=1}^{d_B}e^{s_i}
+=\exp\left(\sum_{i=1}^{d_B}s_i\right).$
+
+Thus
+
+$\boxed{\log|\det J_f|=\sum_{i=1}^{d_B}s_i}.$
+
+Substitute this into the full $K$-layer flow density:
+
+$\boxed{\log q_K(z_K)=\log q_0(z_0)-
+\sum_{k=1}^K\sum_{i=1}^{d_{B_k}}
+s_{k,i}((z_{k-1})_{A_k}).}$
+
+The **outer sum** runs over flow layers; the **inner sum** runs over transformed coordinates within layer $k$. In the two-dimensional experiment one coordinate is transformed per layer, so each inner sum contains one entry. This double summation is the direct mathematical basis of the accumulated scalar log-determinant in the PyTorch implementation.
 
 ### 3.4 Derive the ELBO and its reparameterized estimator
 
@@ -147,6 +379,110 @@ $$\nabla_\phi\mathcal L=\mathbb E_\epsilon\left[J_{F_\phi,\phi}(\epsilon)^T\nabl
 
 Here the derivative of total $\ell$ includes dependence of every intermediate state on $\phi$. The minus sign in the density becomes a plus sign in the ELBO. The benchmark minimizes Monte Carlo reverse KL because its target $p(z)$ is normalized; in ordinary VI, one substitutes the unnormalized joint in the objective, which differs only by a constant for fixed model parameters.
 
+#### 3.4.1 Expand reverse KL from the integral definition
+
+Assume $0<p_\theta(x)<\infty$, and that the relevant expectations and KL are finite. With $q=q_K(\cdot\mid x)$,
+
+$\begin{aligned}
+D_{\rm KL}(q\|p_\theta(\cdot\mid x))
+&=\int q(z)\log\left(\frac{q(z)}{p_\theta(z\mid x)}\right)dz\\
+&=\int q(z)[\log q(z)-\log p_\theta(z\mid x)]\,dz\\
+&=\int q(z)[\log q(z)-\log p_\theta(x,z)+\log p_\theta(x)]\,dz\\
+&=\int q(z)\log q(z)\,dz-\int q(z)\log p_\theta(x,z)\,dz\\
+&\qquad+\log p_\theta(x)\underbrace{\int q(z)dz}_{1}\\
+&=\log p_\theta(x)-\int q(z)[\log p_\theta(x,z)-\log q(z)]\,dz.
+\end{aligned}$
+
+Define the integral on the last line as $\mathcal L(\theta,\phi)$; this gives the exact identity
+$\log p_\theta(x)=\mathcal L(\theta,\phi)+D_{\rm KL}(q\|p_\theta(\cdot\mid x))$.
+
+As $p_\theta(x,z)=p_\theta(x\mid z)p_\theta(z)$, the ELBO can also be decomposed as
+
+$\begin{aligned}
+\mathcal L
+&=\mathbb E_q[\log p_\theta(x\mid z)+\log p_\theta(z)-\log q(z)]\\
+&=\mathbb E_q[\log p_\theta(x\mid z)]
+-\mathbb E_q\left[\log\frac{q(z)}{p_\theta(z)}\right]\\
+&=\underbrace{\mathbb E_q[\log p_\theta(x\mid z)]}_{\text{expected reconstruction log-likelihood}}
+-\underbrace{D_{\rm KL}(q\|p_\theta(z))}_{\text{prior regularization}}.
+\end{aligned}$
+
+#### 3.4.2 Insert the Jacobian correction into the ELBO
+
+Let $F=f_K\circ\cdots\circ f_1$. Start from the integral over $z_K$:
+
+$\mathcal L=\int q_K(z_K)[\log p_\theta(x,z_K)-\log q_K(z_K)]\,dz_K.$
+
+Apply the variable substitution $z_K=F(z_0)$ with $dz_K=|\det J_F(z_0)|dz_0$:
+
+$\begin{aligned}
+\mathcal L
+&=\int q_K(F(z_0))|\det J_F(z_0)|\\
+&\qquad \times[\log p_\theta(x,F(z_0))-\log q_K(F(z_0))]\,dz_0\\
+&=\int q_0(z_0)[\log p_\theta(x,F(z_0))-\log q_K(F(z_0))]\,dz_0.
+\end{aligned}$
+
+Use the log-density formula derived in §3.2.1:
+
+$\begin{aligned}
+\mathcal L
+&=\int q_0(z_0)\bigg[\log p_\theta(x,F(z_0))\\
+&\qquad-\left(\log q_0(z_0)-\sum_{k=1}^K\log|\det J_{f_k}(z_{k-1})|\right)\bigg]dz_0\\
+&=\boxed{\mathbb E_{q_0}\left[
+\log p_\theta(x,z_K)-\log q_0(z_0)
++\sum_{k=1}^K\log|\det J_{f_k}(z_{k-1})|
+\right]}.
+\end{aligned}$
+
+The minus sign of the density correction becomes a plus sign in the maximization objective because the ELBO subtracts the transformed log density.
+
+An equivalent entropy relation, when both sides are finite, is
+$H(q_K)=H(q_0)+\mathbb E_{q_0}[\sum_k\log|\det J_{f_k}|]$.
+It explains how flow geometry changes entropy, but a larger determinant alone cannot guarantee a larger ELBO: the expected log joint also changes.
+
+#### 3.4.3 Reparameterized differentiation through every flow layer
+
+For a diagonal Gaussian base, $z_0=\mu+\sigma\odot\epsilon$ and $\epsilon\sim\mathcal N(0,I_d)$, with $\sigma_i>0$. Its density evaluated on a sampled point is
+
+$\begin{aligned}
+\log q_0(z_0)
+&=-\frac d2\log(2\pi)-\sum_{i=1}^d\log\sigma_i
+-\frac12\sum_{i=1}^d\left(\frac{(z_0)_i-\mu_i}{\sigma_i}\right)^2\\
+&=-\frac d2\log(2\pi)-\sum_{i=1}^d\log\sigma_i-\frac12\|\epsilon\|^2\\
+&=\log\mathcal N(\epsilon;0,I_d)-\sum_{i=1}^d\log\sigma_i.
+\end{aligned}$
+
+Let $\ell_k=\log|\det J_{f_k}(z_{k-1})|$ for the coupling layers. Including the base affine contribution $\ell_0=\sum_i\log\sigma_i$, one sample contributes
+
+$h_\phi(\epsilon)=\log p_\theta(x,z_K)-\log\mathcal N(\epsilon;0,I_d)+\ell_0+\sum_{k=1}^{K}\ell_k.$
+
+For a variational parameter $\phi_j$, hold the sampled $\epsilon$ fixed and define the state sensitivity $v_{k,j}=d z_k/d\phi_j\in\mathbb R^d$. The chain rule gives
+
+$\begin{aligned}
+v_{0,j}&=\frac{\partial\mu}{\partial\phi_j}
++\frac{\partial\sigma}{\partial\phi_j}\odot\epsilon,\\
+v_{k,j}&=J_{f_k}(z_{k-1})v_{k-1,j}
++\left.\frac{\partial f_k(z_{k-1};\phi)}{\partial\phi_j}\right|_{z_{k-1}\ \mathrm{fixed}}.
+\end{aligned}$
+
+The total derivative of each log-determinant is
+
+$\frac{d\ell_k}{d\phi_j}
+=(\nabla_{z_{k-1}}\ell_k)^Tv_{k-1,j}
++\left.\frac{\partial\ell_k}{\partial\phi_j}\right|_{z_{k-1}\ \mathrm{fixed}}.$
+
+Consequently, for fixed $\theta$ and independent variational parameters,
+
+$\frac{\partial h_\phi}{\partial\phi_j}
+=(\nabla_{z_K}\log p_\theta(x,z_K))^Tv_{K,j}+
+\frac{\partial\ell_0}{\partial\phi_j}+
+\sum_{k=1}^K\frac{d\ell_k}{d\phi_j}.$
+
+Take the expectation over fixed-distribution noise to obtain $\partial\mathcal L/\partial\phi_j$, provided derivative-expectation interchange is justified. Replace the expectation by the mean of $M$ IID samples for the Monte Carlo pathwise gradient. This formula makes clear that autodiff must backpropagate through both the transformed latent state and its log-density correction; differentiating only the likelihood is incomplete.
+
+For a generic nonsingular matrix $J(\phi)$ of constant determinant sign locally, the additional identity
+$\frac{d}{d\phi_j}\log|\det J|=\operatorname{tr}(J^{-1}\frac{dJ}{d\phi_j})$ follows from Jacobi's determinant derivative. RealNVP avoids forming this dense inverse: its triangular log-determinant is the sum of the log-scale outputs, whose derivatives are computed directly.
+
 ## 4. Intermediate Calculations — 中间计算过程
 
 Consider a scalar conditioner and two latent coordinates:
@@ -173,30 +509,313 @@ Inverse check: $v=(z_{1,2}-0.5)e^{-0.22847825}=2$. See the exact numerical outpu
 
 ELBO sign check: if $\log p(x,z_1)=-6$, this sample contributes $-6-(-4.56635532)=-1.43364468$; omitting the Jacobian would incorrectly give $-1.66212293$.
 
+### 4.1 Complete two-layer numerical derivation: Jacobian, product and log-sum agreement
+
+This independent worked example validates the exact algebra of the central formula with two alternating affine coupling layers. It is a hand-checkable calculation, not an additional training experiment.
+
+Let $z_0=(u,v)^T=(1,2)^T$ and $q_0=\mathcal N(0,I_2)$.
+
+**Layer 1, update the second coordinate.** Choose $s_1(u)=\log 2$ and $t_1(u)=u$:
+
+$f_1(u,v)=\begin{bmatrix}u\\v\exp(\log2)+u\end{bmatrix}
+=\begin{bmatrix}u\\2v+u\end{bmatrix}.$
+
+Substitute the sample:
+
+$z_1=\begin{bmatrix}1\\2(2)+1\end{bmatrix}
+=\begin{bmatrix}1\\5\end{bmatrix}.$
+
+Differentiate each coordinate:
+
+$J_{f_1}=\begin{bmatrix}
+\partial u/\partial u & \partial u/\partial v\\
+\partial(2v+u)/\partial u & \partial(2v+u)/\partial v
+\end{bmatrix}
+=\begin{bmatrix}1&0\\1&2\end{bmatrix}.$
+
+Compute the determinant:
+
+$\det J_{f_1}=1(2)-0(1)=2,\qquad a_1=\log2\approx0.69314718.$
+
+**Layer 2, update the first coordinate.** Write $z_1=(a,b)^T$ and use $s_2(b)=\log3$ and $t_2(b)=b$:
+
+$f_2(a,b)=\begin{bmatrix}3a+b\\b\end{bmatrix},\qquad
+z_2=\begin{bmatrix}3(1)+5\\5\end{bmatrix}=\begin{bmatrix}8\\5\end{bmatrix}.$
+
+The partial derivatives are
+
+$J_{f_2}=\begin{bmatrix}3&1\\0&1\end{bmatrix},\quad
+\det J_{f_2}=3(1)-1(0)=3,\quad a_2=\log3\approx1.09861229.$
+
+**Step 3, form the complete Jacobian in the correct order.**
+
+$\begin{aligned}
+J_F&=J_{f_2}J_{f_1}\\
+&=\begin{bmatrix}3&1\\0&1\end{bmatrix}
+\begin{bmatrix}1&0\\1&2\end{bmatrix}\\
+&=\begin{bmatrix}
+3(1)+1(1)&3(0)+1(2)\\
+0(1)+1(1)&0(0)+1(2)
+\end{bmatrix}\\
+&=\begin{bmatrix}4&2\\1&2\end{bmatrix}.
+\end{aligned}$
+
+Its determinant is $4(2)-2(1)=6$. The direct determinant and the product of individual determinants agree:
+$\det J_F=6=3\cdot2$.
+
+**Step 4, calculate the original and transformed densities.**
+
+$\begin{aligned}
+q_0(1,2)&=\frac{1}{2\pi}\exp\left(-\frac12(1^2+2^2)\right)\\
+&=\frac{e^{-2.5}}{2\pi}\approx0.0130642333,\\
+\log q_0(1,2)&=-\log(2\pi)-2.5\approx-4.3378770664.
+\end{aligned}$
+
+First layer: $q_1(1,5)=q_0(1,2)/2$:
+
+$\log q_1(1,5)=-4.3378770664-0.6931471806
+=-5.0310242470.$
+
+Second layer: $q_2(8,5)=q_1(1,5)/3$:
+
+$\begin{aligned}
+\log q_2(8,5)
+&=-5.0310242470-1.0986122887\\
+&=\boxed{-6.1296365356}.
+\end{aligned}$
+
+Evaluate the same density with the flow formula:
+
+$\begin{aligned}
+\log q_2(z_2)
+&=\log q_0(z_0)-\sum_{k=1}^2 a_k\\
+&=-4.3378770664-(0.6931471806+1.0986122887)\\
+&=-4.3378770664-\log6\\
+&=-6.1296365356.
+\end{aligned}$
+
+Finally $q_2(z_2)=e^{-6.1296365356}\approx0.0021773722$. Both methods agree because $q_2=q_0/6$: the composite map expanded local area sixfold.
+
+| Quantity | Result |
+|---|---|
+| Base sample | $(1,2)^T$ |
+| Layer 1 sample | $(1,5)^T$ |
+| Layer 2 sample | $(8,5)^T$ |
+| Layer 1 determinant | $2$ |
+| Layer 2 determinant | $3$ |
+| Composite determinant | $6$ |
+| Sum of log-determinants | $1.7917594692$ |
+| Final log-density | $-6.1296365356$ |
+
+**Step 5, reverse the flow.** First invert the last layer: $b=5$, $a=(8-5)/3=1$. Then invert the first layer: $u=a=1$, $v=(b-u)/2=(5-1)/2=2$. Thus the original sample is recovered exactly.
+
+**Step 6, independent Gaussian sanity check.** Because this particular composite map is linear, its pushforward is $\mathcal N(0,AA^T)$ for $A=J_F$. Direct matrix multiplication gives
+
+$AA^T=\begin{bmatrix}4&2\\1&2\end{bmatrix}
+\begin{bmatrix}4&1\\2&2\end{bmatrix}
+=\begin{bmatrix}20&8\\8&5\end{bmatrix},$
+
+whose determinant is $20(5)-8^2=36$. Its inverse is $\frac1{36}\begin{bmatrix}5&-8\\-8&20\end{bmatrix}$. Evaluate the Mahalanobis term at $(8,5)^T$:
+
+$\begin{aligned}
+z_2^T(AA^T)^{-1}z_2
+&=\frac1{36}[8,5]\begin{bmatrix}40-40\\-64+100\end{bmatrix}\\
+&=\frac{180}{36}=5.
+\end{aligned}$
+
+The direct bivariate Gaussian log-density is
+
+$-\log(2\pi)-\tfrac12\log36-\tfrac12(5)
+=-6.1296365356,$
+
+providing a third independent derivation of the same value.
+
+### 4.2 Worked ELBO arithmetic and sign check for the two-layer example
+
+Suppose the illustrative joint log-density at the final state is $\log p_\theta(x,z_2)=-9$. This is a chosen arithmetic value, not an experimental measurement.
+
+Using the final transformed density,
+
+$\begin{aligned}
+\widehat{\mathcal L}_1
+&=\log p_\theta(x,z_2)-\log q_2(z_2)\\
+&=-9-(-6.1296365356)\\
+&=-2.8703634644.
+\end{aligned}$
+
+Using the base density plus Jacobian terms,
+
+$\begin{aligned}
+\widehat{\mathcal L}_1
+&=-9-(-4.3378770664)+0.6931471806+1.0986122887\\
+&=-2.8703634644.
+\end{aligned}$
+
+Omitting both log-determinants would instead produce $-9+4.3378770664=-4.6621229336$, which differs from the correct sample contribution by $\log6=1.7917594692$. This establishes the importance of the correction for the objective used in variational learning.
+
 ## 5. Mathematical Proof — 数学证明
 
-**Proposition 1 (normalization).** If $q_0$ is a probability density and $F$ is a continuously differentiable bijection with continuously differentiable inverse, then $q_K(y)=q_0(F^{-1}(y))|\det J_{F^{-1}}(y)|$ integrates to 1.
+The five propositions below formalize the mathematical prerequisites and limits of the method. They are properties of established flow variational inference, not claims of new theorems.
 
-*Proof.* Substitute $y=F(z)$:
+### 5.1 Proposition 1 — Density normalization (probability conservation)
 
-$$\int q_K(y)dy=\int q_0(z)|\det J_F(z)|^{-1}|\det J_F(z)|dz=\int q_0(z)dz=1.\quad\square$$
+**Statement.** If $q_0$ is a probability density on $\mathbb R^d$ and $F=f_K\circ\cdots\circ f_1$ is a $C^1$ diffeomorphism of $\mathbb R^d$ onto itself, then $q_K(y)=q_0(F^{-1}(y))|\det J_{F^{-1}}(y)|$ is a probability density.
 
-**Proposition 2 (coupling is invertible).** For finite $s,t$, each affine coupling has explicit inverse:
+**Proof.**
 
-$$z_A=y_A,\qquad z_B=(y_B-t(y_A))\odot e^{-s(y_A)}.$$
+1. $q_0(F^{-1}(y))\ge0$ and $|\det J_{F^{-1}}(y)|>0$, so $q_K(y)\ge0$.
+2. Substitute $y=F(z)$, $dy=|\det J_F(z)|dz$.
+3. Differentiating the identity $F^{-1}(F(z))=z$ gives $J_{F^{-1}}(F(z))J_F(z)=I_d$.
+4. Taking determinants and absolute values yields $|\det J_{F^{-1}}(F(z))|=1/|\det J_F(z)|$.
 
-*Proof.* First block uniquely fixes $z_A$. Since $e^{s_i}>0$, each second-block equation uniquely fixes one $z_{B,i}$. If $s,t$ are continuously differentiable, both forward and inverse are differentiable, with nonzero Jacobian determinant. Composition preserves these properties. $\square$
+Thus
 
-**Proposition 3 (bounded volume change).** With $s_i=c\tanh(\tilde s_i)$, $|s_i|\le c$. Thus
+$$\begin{aligned}
+\int_{\mathbb R^d} q_K(y)\,dy
+&=\int_{\mathbb R^d}q_0(F^{-1}(F(z)))|\det J_{F^{-1}}(F(z))|\,|\det J_F(z)|dz\\
+&=\int_{\mathbb R^d}q_0(z)\frac{|\det J_F(z)|}{|\det J_F(z)|}dz\\
+&=\int_{\mathbb R^d}q_0(z)dz\\
+&=1.
+\end{aligned}$$
 
-$$|\log|\det J_{f_k}||\le c|B_k|,\qquad
-\left|\sum_{k=1}^K\log|\det J_{f_k}|\right|\le c\sum_{k=1}^K|B_k|.$$
+Nonnegativity and unit integral prove that $q_K$ is a probability density. $\square$
 
-*Proof.* Apply the triangle inequality to the sum of $s_i$. This bound excludes the separate learned Gaussian base log-determinant. It bounds volume change but not the spectral condition number: even a shear $\begin{bmatrix}1&0\\a&1\end{bmatrix}$ has determinant one while its condition number grows unboundedly with $|a|$. $\square$
+中文：密度的修正因子恰好抵消积分中的体积变化，因此概率归一化没有被破坏。
 
-**Proposition 4 (ELBO lower bound).** Since $D_{KL}(q\|p)\ge0$ (Gibbs' inequality), $\log p(x)-\mathcal L=D_{KL}\ge0$; equality holds exactly when the densities coincide almost everywhere, assuming finiteness. Gibbs follows from $-\log u\ge1-u$ with $u=p/q$ integrated under $q$.
+### 5.2 Proposition 2 — Invertibility of affine coupling
 
-**Proposition 5 (expressivity is not a training guarantee).** For this architecture at fixed cap and width, an added pair of alternating layers can be made exactly identity by setting output weights/biases to zero. Hence the infimum of reverse KL for depth $K+2$ is no greater than at $K$. This is a statement about globally optimal expressivity, not achieved finite-update loss. Approximate optimization, sampling noise and higher computational cost can reverse observed rankings.
+**Statement.** If $s,t:\mathbb R^{d_A}\rightarrow\mathbb R^{d_B}$ are finite-valued continuously differentiable functions, then
+
+$$f(z_A,z_B)=(z_A,\;z_B\odot e^{s(z_A)}+t(z_A))$$
+
+is a diffeomorphism.
+
+**Proof: explicit solution.** From $y_A=z_A$ obtain $z_A=y_A$. Then
+
+$$\begin{aligned}
+y_B&=z_B\odot e^{s(y_A)}+t(y_A),\\
+y_B-t(y_A)&=z_B\odot e^{s(y_A)},\\
+(y_B-t(y_A))\odot e^{-s(y_A)}&=z_B.
+\end{aligned}$$
+
+Because every exponential is strictly positive, division is well-defined and the solution is unique for every $y\in\mathbb R^d$. Define
+
+$$g(y_A,y_B)=\left(y_A,(y_B-t(y_A))\odot e^{-s(y_A)}\right).$$
+
+Check both compositions (elementwise operations):
+
+$$\begin{aligned}
+g(f(z))_B
+&=[z_B\odot e^{s(z_A)}+t(z_A)-t(z_A)]\odot e^{-s(z_A)}\\
+&=z_B\odot e^0=z_B;\\
+f(g(y))_B
+&=[(y_B-t(y_A))\odot e^{-s(y_A)}]\odot e^{s(y_A)}+t(y_A)\\
+&=y_B-t(y_A)+t(y_A)=y_B.
+\end{aligned}$$
+
+The first blocks are unchanged. Therefore $g\circ f=I$ and $f\circ g=I$, proving bijectivity and $g=f^{-1}$. Both maps are continuously differentiable; also $\det J_f=e^{\sum_i s_i}>0$. A composition is invertible, with inverse applied in reverse order:
+
+$$F^{-1}=f_1^{-1}\circ f_2^{-1}\circ\cdots\circ f_K^{-1}.$$
+
+This proves the validity of all coupling transformations used in the study. The mathematical argument concerns exact real arithmetic; floating-point overflow or underflow is a numerical limitation. $\square$
+
+### 5.3 Proposition 3 — Bounded log-volume change and its limitation
+
+**Statement.** For bounded log-scale $s_{k,i}=c\tanh(\widetilde s_{k,i})$ with $c>0$,
+
+$$-c\sum_{k=1}^K d_{B_k}\le\sum_{k=1}^K\log|\det J_{f_k}|
+\le c\sum_{k=1}^K d_{B_k}.$$
+
+**Proof.**
+
+$$-1\le \tanh(\widetilde s_{k,i})\le1
+\quad\Longrightarrow\quad -c\le s_{k,i}\le c.$$
+
+Sum over the $d_{B_k}$ transformed coordinates:
+
+$$-cd_{B_k}\le\sum_{i=1}^{d_{B_k}} s_{k,i}\le cd_{B_k}.$$
+
+Because $\log|\det J_{f_k}|=\sum_i s_{k,i}$, summing across layers produces the claimed bound. Exponentiating yields
+
+$$e^{-c\sum_k d_{B_k}}\le|\det J_F|\le e^{c\sum_k d_{B_k}}.$$
+
+This excludes the separate learned Gaussian base transformation. It does not bound all singular values.
+
+**Counterexample: determinant control does not prove good conditioning.** For the shear
+
+$$J=\begin{bmatrix}1&0\\a&1\end{bmatrix},\qquad\det J=1,$$
+
+$$J^TJ=\begin{bmatrix}1+a^2&a\\a&1\end{bmatrix}.$$
+
+Its eigenvalues are roots of
+
+$$\lambda^2-(2+a^2)\lambda+1=0,$$
+
+so
+
+$$\lambda_\pm=\frac{2+a^2\pm\sqrt{a^4+4a^2}}{2}.$$
+
+Their product is 1. For $|a|\rightarrow\infty$, $\lambda_+\rightarrow\infty$ and $\lambda_-=1/\lambda_+\rightarrow0$. The spectral condition number is $\kappa_2(J)=\sqrt{\lambda_+/\lambda_-}=\lambda_+$, which diverges. Thus even unit determinant can coexist with severe ill-conditioning. The scale cap is a useful volume diagnostic, not a proof of general numerical stability. $\square$
+
+### 5.4 Proposition 4 — ELBO lower bound and equality
+
+**Statement.** For a proper posterior $p_\theta(z\mid x)$ and variational density $q_K$ with finite relevant KL and expectations, $\mathcal L(\theta,\phi)\le\log p_\theta(x)$, with equality exactly when $q_K=p_\theta(\cdot\mid x)$ almost everywhere.
+
+**Proof via Gibbs' inequality.** Let $p=p_\theta(\cdot\mid x)$ and $q=q_K$. For $r>0$, define $u(r)=r-1-\log r$. Since $u'(r)=1-1/r$ vanishes at $1$ and $u''(r)=1/r^2>0$, the global minimum is $u(1)=0$. Hence $-\log r\ge1-r$ with equality only at $r=1$.
+
+On the set $\{q>0\}$, put $r=p/q$ (finite KL rules out positive $q$ with zero $p$ on a set of positive $q$ mass). Integrate:
+
+$$\begin{aligned}
+D_{\rm KL}(q\|p)
+&=\int_{\{q>0\}}q\left[-\log\left(\frac{p}{q}\right)\right]dz\\
+&\ge\int_{\{q>0\}}q\left(1-\frac pq\right)dz\\
+&=1-\int_{\{q>0\}}p(z)dz\\
+&\ge0.
+\end{aligned}$$
+
+Equality holds only if $p/q=1$ almost everywhere under $q$ and $p$ places no mass outside the support of $q$, i.e. the two densities agree almost everywhere. The exact identity proved in §3.4.1 now yields
+
+$$\log p_\theta(x)-\mathcal L(\theta,\phi)
+=D_{\rm KL}(q_K\|p_\theta(\cdot\mid x))\ge0.$$
+
+Therefore the ELBO is a lower bound on the log evidence, and maximizing it with fixed $\theta$ is equivalent to minimizing reverse KL. $\square$
+
+**Independent Jensen argument.** Because the flow starts from a positive Gaussian and is a diffeomorphism, $q_K>0$ everywhere. Under the integrability assumptions,
+
+$$\begin{aligned}
+\log p_\theta(x)
+&=\log\int q_K(z)\frac{p_\theta(x,z)}{q_K(z)}\,dz\\
+&=\log \mathbb E_{q_K}\left[\frac{p_\theta(x,z)}{q_K(z)}\right]\\
+&\ge\mathbb E_{q_K}\left[\log\frac{p_\theta(x,z)}{q_K(z)}\right]\\
+&=\mathcal L(\theta,\phi).
+\end{aligned}$$
+
+Here Jensen's inequality applies because $\log$ is concave. If the ratio is constant almost surely, integrating it under $q_K$ shows that the constant must be $p_\theta(x)$, which implies $q_K(z)=p_\theta(z\mid x)$ almost everywhere.
+
+### 5.5 Proposition 5 — Expressivity versus achieved optimization accuracy
+
+**Statement.** For the experiment's alternating affine coupling architecture with fixed hidden width and fixed scale cap, the best possible reverse KL at depth $K+2$ cannot exceed the best possible reverse KL at depth $K$.
+
+**Proof.** Let $\mathcal Q_K$ be the family of densities obtained from all allowed depth-$K$ parameters and let a particular $q\in\mathcal Q_K$ be produced by $F_K$.
+
+For each of two added layers, set the network output weights and biases to zero, so $s=0$ and $t=0$. This makes $y_A=z_A$ and
+
+$$y_B=z_B\odot e^0+0=z_B.$$
+
+The layer is the identity on all input coordinates, regardless of mask. Its Jacobian is $I_d$ and log-determinant is $\log1=0$. Therefore
+
+$$F_{K+2}=I\circ I\circ F_K=F_K,$$
+
+and
+
+$$\log q_{K+2}(z)=\log q_K(z)-0-0=\log q_K(z).$$
+
+This constructs a depth-$(K+2)$ representation of every density in $\mathcal Q_K$; hence $\mathcal Q_K\subseteq\mathcal Q_{K+2}$. Minimization over a superset gives
+
+$$\inf_{q\in\mathcal Q_{K+2}}D_{\rm KL}(q\|p)
+\le\inf_{q\in\mathcal Q_K}D_{\rm KL}(q\|p).$$
+
+However, an optimizer run for a finite number of updates need not attain either infimum. The proposition also does not assert a strict improvement or equal computation cost. It is compatible with the empirical finding that some deeper models obtain worse results than shallower flows at the tested budget. $\square$
 
 ## 6. Worked Numerical Examples — 机器学习与深度学习数值例题
 
