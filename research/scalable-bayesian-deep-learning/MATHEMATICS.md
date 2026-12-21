@@ -228,7 +228,7 @@ Differentiate each block:
 J_f=
 \begin{bmatrix}
 I_r & 0\\
-\operatorname{diag}(u_B\odot e^{s(u_A)})J_s+J_t & \operatorname{diag}(e^{s(u_A)})
+\mathrm{diag}(u_B\odot e^{s(u_A)})J_s+J_t & \mathrm{diag}(e^{s(u_A)})
 \end{bmatrix}.
 ```
 
@@ -280,7 +280,7 @@ Take the base density independent of $\phi$; any base location/scale parameters 
 The Monte Carlo estimate is $\widehat{\nabla_\phi\mathcal{L}}=M^{-1}\sum_{j=1}^M\nabla_\phi F(\phi,u_j)$. For minimization set $g=-\nabla_\phi F$. For i.i.d. draws with finite covariance $C$,
 
 ```math
-\operatorname{Cov}\left(\frac1M\sum_{j=1}^M g_j\right)=\frac{C}{M}.
+\mathrm{Cov}\left(\frac1M\sum_{j=1}^M g_j\right)=\frac{C}{M}.
 ```
 
 For comparison, the score-function identity (assuming fixed support and legitimate differentiation under the integral) is
@@ -343,16 +343,16 @@ Expand the variance:
 ```math
 \begin{aligned}
 V(\lambda)&=\mathbb{E}[(g-\mathbb{E}[g]-\lambda c)^2]\\
-&=\operatorname{Var}(g)-2\lambda\operatorname{Cov}(g,c)+\lambda^2\operatorname{Var}(c),\\
-V'(\lambda)&=-2\operatorname{Cov}(g,c)+2\lambda\operatorname{Var}(c).
+&=\mathrm{Var}(g)-2\lambda\mathrm{Cov}(g,c)+\lambda^2\mathrm{Var}(c),\\
+V'(\lambda)&=-2\mathrm{Cov}(g,c)+2\lambda\mathrm{Var}(c).
 \end{aligned}
 ```
 
-If $\operatorname{Var}(c)>0$, set $V'(\lambda)=0$:
+If $\mathrm{Var}(c)>0$, set $V'(\lambda)=0$:
 
 ```math
-\lambda^*=\frac{\operatorname{Cov}(g,c)}{\operatorname{Var}(c)},\qquad
-V(\lambda^*)=\operatorname{Var}(g)-\frac{\operatorname{Cov}(g,c)^2}{\operatorname{Var}(c)}.
+\lambda^*=\frac{\mathrm{Cov}(g,c)}{\mathrm{Var}(c)},\qquad
+V(\lambda^*)=\mathrm{Var}(g)-\frac{\mathrm{Cov}(g,c)^2}{\mathrm{Var}(c)}.
 ```
 
 Estimate $\widehat\lambda$ from an independent pilot of $P$ draws; use regularization and clipping for numerical stability. The actual update uses a fresh set of $M=B_{\mathrm{MC}}-P$ draws:
@@ -362,18 +362,18 @@ Estimate $\widehat\lambda$ from an independent pilot of $P$ draws; use regulariz
 \phi_{t+1}=\phi_t-\eta_t\widehat g_{\mathrm{CV}}.
 ```
 
-This is not guaranteed more efficient than using all $B_{\mathrm{MC}}$ draws without a pilot. In a vector model, a matrix control coefficient $A^*=\operatorname{Cov}(g,c)\operatorname{Cov}(c,c)^{-1}$ (when invertible) generalizes the scalar formula; dense covariance costs motivate diagonal/block/low-rank estimates.
+This is not guaranteed more efficient than using all $B_{\mathrm{MC}}$ draws without a pilot. In a vector model, a matrix control coefficient $A^*=\mathrm{Cov}(g,c)\mathrm{Cov}(c,c)^{-1}$ (when invertible) generalizes the scalar formula; dense covariance costs motivate diagonal/block/low-rank estimates.
 
 #### Expanded calculation: variance minimization by completing the square
 
-Let $\sigma_g^2=\operatorname{Var}(g)$, $\sigma_c^2=\operatorname{Var}(c)>0$, and $\gamma=\operatorname{Cov}(g,c)$. For a fixed coefficient,
+Let $\sigma_g^2=\mathrm{Var}(g)$, $\sigma_c^2=\mathrm{Var}(c)>0$, and $\gamma=\mathrm{Cov}(g,c)$. For a fixed coefficient,
 
 ```math
 \begin{aligned}
 \mathbb{E}[\widetilde g]
 &=\mathbb{E}[g-\lambda c]
 =\mathbb{E}[g]-\lambda\mathbb{E}[c]=\mathbb{E}[g],\\
-\operatorname{Var}(\widetilde g)
+\mathrm{Var}(\widetilde g)
 &=\mathbb{E}\left[(g-\mathbb{E}[g]-\lambda c)^2\right]\\
 &=\sigma_g^2-2\lambda\gamma+\lambda^2\sigma_c^2\\
 &=\sigma_c^2\left(\lambda-\frac{\gamma}{\sigma_c^2}\right)^2
@@ -401,7 +401,7 @@ Let $h_i(\theta)=p(y_i=1\mid x_i,\theta)$ and $\mu_i=\mathbb{E}_q h_i(\theta)$. 
 
 ```math
 \mathbb{E}_q\widehat\mu_i=\mu_i,\qquad
-\operatorname{MSE}(\widehat\mu_i)=\frac{\sigma_i^2}{N_i}.
+\mathrm{MSE}(\widehat\mu_i)=\frac{\sigma_i^2}{N_i}.
 ```
 
 Optimize a weighted sum under budget $B$ of *main* samples (pilot excluded from this symbol), constant cost per evaluation:
@@ -442,10 +442,10 @@ The variance of the average of $N_i$ independent draws follows by expanding ever
 
 ```math
 \begin{aligned}
-\operatorname{Var}(\widehat\mu_i)
-&=\operatorname{Var}\left(\frac1{N_i}\sum_{r=1}^{N_i}h_i(\theta_{ir})\right)\\
+\mathrm{Var}(\widehat\mu_i)
+&=\mathrm{Var}\left(\frac1{N_i}\sum_{r=1}^{N_i}h_i(\theta_{ir})\right)\\
 &=\frac1{N_i^2}\sum_{r=1}^{N_i}\sum_{s=1}^{N_i}
-\operatorname{Cov}\left(h_i(\theta_{ir}),h_i(\theta_{is})\right)\\
+\mathrm{Cov}\left(h_i(\theta_{ir}),h_i(\theta_{is})\right)\\
 &=\frac1{N_i^2}\left(\sum_{r=1}^{N_i}\sigma_i^2+0\right)\\
 &=\frac{\sigma_i^2}{N_i}.
 \end{aligned}
@@ -514,7 +514,7 @@ Thus the research program has the following unifying identity:
 
 ```math
 \boxed{
-\operatorname{MSE}_{p}(\widehat\mu)=
+\mathrm{MSE}_{p}(\widehat\mu)=
 \underbrace{(\mu^{(q)}-\mu^{(p)})^2}_{\text{posterior approximation bias squared}}
 +\underbrace{\mathbb{E}_{\mathcal{P}}[\sigma_q^2/N(\mathcal{P})]}_{\text{Monte Carlo variance}}
 }
@@ -605,16 +605,16 @@ The gradient contribution and control are
 g=(a-b)h^2+Vh,\qquad c=Vh.
 ```
 
-Independence gives $\operatorname{Cov}(h^2,c)=0$ and $\operatorname{Var}(c)=2$. Also,
+Independence gives $\mathrm{Cov}(h^2,c)=0$ and $\mathrm{Var}(c)=2$. Also,
 
 ```math
 \mathbb{E}h^4=105-4(15)+6(3)-4(1)+1=60,
 ```
 
-so $\operatorname{Var}(h^2)=60-4=56$. Therefore
+so $\mathrm{Var}(h^2)=60-4=56$. Therefore
 
 ```math
-\operatorname{Var}(g)=56(a-b)^2+2,\quad \operatorname{Cov}(g,c)=2,\quad \lambda^*=1.
+\mathrm{Var}(g)=56(a-b)^2+2,\quad \mathrm{Cov}(g,c)=2,\quad \lambda^*=1.
 ```
 
 For $a=0.7,b=1.2,$ exact gradient $=-1$; the fixed 64-draw estimator has theoretical variance $16/64=0.25$. An oracle control with 48 main samples gives $14/48\approx0.2917$, already larger because of pilot overhead; estimating the coefficient can further increase variance. Near $a=b$, the oracle removes all variance, explaining why convergence can improve even when a pointwise comparison farther from optimum does not.
@@ -750,7 +750,7 @@ The boundary term vanishes because Gaussian decay dominates any polynomial. Star
 \end{aligned}
 ```
 
-Expand the centered quadratic and its fourth power:
+Expand the centered quadratic and its fourth power. Throughout this section, $\mathrm{Var}$ denotes variance and $\mathrm{Cov}$ denotes covariance:
 
 ```math
 \begin{aligned}
@@ -759,7 +759,7 @@ Expand the centered quadratic and its fourth power:
 &=3-2+1=2,\\
 \mathbb{E}[h^4]&=\mathbb{E}[U^8-4U^6+6U^4-4U^2+1]\\
 &=105-60+18-4+1=60,\\
-\operatorname{Var}(h^2)&=\mathbb{E}[h^4]-(\mathbb{E}[h^2])^2\\
+\mathrm{Var}(h^2)&=\mathbb{E}[h^4]-(\mathbb{E}[h^2])^2\\
 &=60-2^2=56.
 \end{aligned}
 ```
@@ -769,8 +769,8 @@ Let $c=Vh$, so independence and $\mathbb{E}[V]=0$ give
 ```math
 \begin{aligned}
 \mathbb{E}[c]&=\mathbb{E}[V]\mathbb{E}[h]=0,\\
-\operatorname{Var}(c)&=\mathbb{E}[V^2]\mathbb{E}[h^2]-0^2=1(2)=2,\\
-\operatorname{Cov}(h^2,c)
+\mathrm{Var}(c)&=\mathbb{E}[V^2]\mathbb{E}[h^2]-0^2=1(2)=2,\\
+\mathrm{Cov}(h^2,c)
 &=\mathbb{E}[Vh^3]-\mathbb{E}[h^2]\mathbb{E}[c]\\
 &=\mathbb{E}[V]\mathbb{E}[h^3]-2(0)=0.
 \end{aligned}
@@ -781,10 +781,10 @@ Set $\delta=a-b$. The one-sample pathwise gradient in Section 4.2 is $g=\delta h
 ```math
 \begin{aligned}
 \mathbb{E}[g]&=\delta\mathbb{E}[h^2]+\mathbb{E}[c]=2\delta,\\
-\operatorname{Var}(g)&=\delta^2\operatorname{Var}(h^2)
-+2\delta\operatorname{Cov}(h^2,c)+\operatorname{Var}(c)\\
+\mathrm{Var}(g)&=\delta^2\mathrm{Var}(h^2)
++2\delta\mathrm{Cov}(h^2,c)+\mathrm{Var}(c)\\
 &=56\delta^2+0+2,\\
-\operatorname{Cov}(g,c)&=\delta\operatorname{Cov}(h^2,c)+\operatorname{Var}(c)=2,\\
+\mathrm{Cov}(g,c)&=\delta\mathrm{Cov}(h^2,c)+\mathrm{Var}(c)=2,\\
 \lambda^*&=\frac{2}{2}=1.
 \end{aligned}
 ```
@@ -793,25 +793,30 @@ For one illustrative draw, $U=2$, $V=0.5$, $a=0.7$, $b=1.2$:
 
 ```math
 \begin{aligned}
-h&=2^2-1=3,\qquad c=0.5(3)=1.5,\\
-g&=(0.7-1.2)(3^2)+1.5=-4.5+1.5=-3,\\
-\widetilde g&=g-\lambda^*c=-3-1(1.5)=-4.5.
+h&=2^2-1=4-1=3,\\
+c&=0.5\times3=1.5,\\
+g&=(0.7-1.2)\times3^2+1.5\\
+&=(-0.5)\times9+1.5\\
+&=-4.5+1.5=-3,\\
+\widetilde g&=g-\lambda^*c\\
+&=-3-1\times1.5=-4.5.
 \end{aligned}
 ```
 
 Neither individual draw must equal the exact mean gradient, which is $2(0.7-1.2)=-1$; unbiasedness concerns the expectation.
 
-**Equal-budget gradient-variance comparison.** With 64 total draws, compare standard Monte Carlo (64 main samples) to a hypothetical oracle control with 16 pilot-budget draws and 48 main samples:
+**Equal-budget gradient-variance comparison.** With 64 total draws, compare standard Monte Carlo (64 main samples) to a hypothetical oracle control with 16 pilot-budget draws and 48 main samples. First take $a=0.7$ and $b=1.2$:
 
 ```math
 \begin{aligned}
-a=0.7:\qquad
-\operatorname{Var}(\widehat g_{\mathrm{MC}})
-&=\frac{56(0.7-1.2)^2+2}{64}
-=\frac{16}{64}=0.25,\\
-\operatorname{Var}(\widehat g_{\mathrm{CV,oracle}})
-&=\frac{56(0.7-1.2)^2}{48}
-=\frac{14}{48}\approx0.291667.
+\mathrm{Var}(\widehat g_{\mathrm{MC}})
+&=\frac{56(0.7-1.2)^2+2}{64}\\
+&=\frac{56\times0.25+2}{64}\\
+&=\frac{16}{64}=0.25,\\
+\mathrm{Var}(\widehat g_{\mathrm{CV,oracle}})
+&=\frac{56(0.7-1.2)^2}{48}\\
+&=\frac{56\times0.25}{48}\\
+&=\frac{14}{48}\approx0.291667.
 \end{aligned}
 ```
 
@@ -819,12 +824,14 @@ Closer to the optimum at $a=1.15$,
 
 ```math
 \begin{aligned}
-\operatorname{Var}(\widehat g_{\mathrm{MC}})
-&=\frac{56(-0.05)^2+2}{64}
-=\frac{2.14}{64}=0.0334375,\\
-\operatorname{Var}(\widehat g_{\mathrm{CV,oracle}})
-&=\frac{56(-0.05)^2}{48}
-=\frac{0.14}{48}\approx0.0029167.
+\mathrm{Var}(\widehat g_{\mathrm{MC}})
+&=\frac{56(-0.05)^2+2}{64}\\
+&=\frac{56\times0.0025+2}{64}\\
+&=\frac{2.14}{64}=0.0334375,\\
+\mathrm{Var}(\widehat g_{\mathrm{CV,oracle}})
+&=\frac{56(-0.05)^2}{48}\\
+&=\frac{56\times0.0025}{48}\\
+&=\frac{0.14}{48}\approx0.0029167.
 \end{aligned}
 ```
 
@@ -839,7 +846,7 @@ For the Gaussian VAE example, let $p(z)=\mathcal{N}(0,1)$, $p(x\mid z)=\mathcal{
 ```math
 \begin{aligned}
 \mathbb{E}_q[(x-z)^2]
-&=(x-\mathbb{E}_q[z])^2+\operatorname{Var}_q(z)\\
+&=(x-\mathbb{E}_q[z])^2+\mathrm{Var}_q(z)\\
 &=(2-1)^2+0.25=1.25.
 \end{aligned}
 ```
@@ -961,7 +968,7 @@ Combining with the identity in §3.3 proves $\mathcal{L}\le\log p(\mathcal{D})$.
 \mathbb{E}[\widehat g_{\mathrm{CV}}\mid\mathcal{P}]=\frac1M\sum_j(\mathbb{E}[g]-\widehat\lambda\mathbb{E}[c])=\mathbb{E}[g].
 ```
 
-Taking total expectation proves unbiasedness. The strictly convex quadratic $V(\lambda)$ when $\operatorname{Var}(c)>0$ has its unique minimizer in §3.4. With a pilot, total variance equals $\mathbb{E}[V(\widehat\lambda)]/M$ provided moments are finite; the variance of the conditional mean is zero. The gain must outweigh the lower main count.
+Taking total expectation proves unbiasedness. The strictly convex quadratic $V(\lambda)$ when $\mathrm{Var}(c)>0$ has its unique minimizer in §3.4. With a pilot, total variance equals $\mathbb{E}[V(\widehat\lambda)]/M$ provided moments are finite; the variance of the conditional mean is zero. The gain must outweigh the lower main count.
 
 **Theorem 5: Optimal continuous allocation.** For $w_i\sigma_i^2>0$, each term $w_i\sigma_i^2/N_i$ is strictly convex on $N_i>0$ (second derivative $2w_i\sigma_i^2/N_i^3>0$). The linear constraint preserves convexity. The Lagrange solution §3.5 is the unique global minimizer. The minimal value is $(\sum_i\sqrt{w_i}\sigma_i)^2/B$. Cauchy–Schwarz yields the same lower bound directly. If some SDs vanish, assign required minimums and optimize over nonzero terms. Estimation, rounding, or unequal costs change the realized solution.
 
