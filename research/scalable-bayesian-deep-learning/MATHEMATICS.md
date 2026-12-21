@@ -726,114 +726,57 @@ The density obtained by sequential division agrees with the density obtained by 
 
 ### 4.5 Gaussian moments and gradient covariance: every intermediate step
 
-Let $U,V$ be independent standard normal random variables and $h=U^2-1$. From the standard normal density $\varphi(u)=(2\pi)^{-1/2}e^{-u^2/2}$, its derivative satisfies $\varphi'(u)=-u\varphi(u)$. Integrate by parts for positive integer $r$:
+The equations below are pre-typeset as scalable, high-resolution mathematical figures to avoid GitHub's formula-rendering failures. [Editable mathematical source for this subsection](formulas/section-4-5-source.md).
 
-```math
-\begin{aligned}
-\mathbb{E}[U^{2r}]
-&=\int_{-\infty}^{\infty}u^{2r}\varphi(u)\,du\\
-&=-\int_{-\infty}^{\infty}u^{2r-1}\varphi'(u)\,du\\
-&=\left[-u^{2r-1}\varphi(u)\right]_{-\infty}^{\infty}
-+(2r-1)\int_{-\infty}^{\infty}u^{2r-2}\varphi(u)\,du\\
-&=(2r-1)\mathbb{E}[U^{2r-2}].
-\end{aligned}
-```
+Let U, V be independent standard normal random variables and h = U² − 1. From the standard normal density φ(u) = exp(−u²/2)/√(2π), its derivative satisfies φ′(u) = −uφ(u). Integrate by parts for positive integer r:
 
-The boundary term vanishes because Gaussian decay dominates any polynomial. Starting from $\mathbb{E}[U^0]=1$,
+<p align="center">
+  <img src="formulas/formula-4-5-01.svg" alt="Gaussian even moment recurrence by integration by parts">
+</p>
 
-```math
-\begin{aligned}
-\mathbb{E}[U^2]&=1(1)=1,\\
-\mathbb{E}[U^4]&=3(1)=3,\\
-\mathbb{E}[U^6]&=5(3)=15,\\
-\mathbb{E}[U^8]&=7(15)=105.
-\end{aligned}
-```
+The boundary term vanishes because Gaussian decay dominates any polynomial. Starting from E[U⁰] = 1,
 
-Expand the centered quadratic and its fourth power. Throughout this section, $\mathrm{Var}$ denotes variance and $\mathrm{Cov}$ denotes covariance:
+<p align="center">
+  <img src="formulas/formula-4-5-02.svg" alt="Standard Gaussian even moments: 1, 3, 15, 105">
+</p>
 
-```math
-\begin{aligned}
-\mathbb{E}[h]&=\mathbb{E}[U^2]-1=0,\\
-\mathbb{E}[h^2]&=\mathbb{E}[U^4-2U^2+1]\\
-&=3-2+1=2,\\
-\mathbb{E}[h^4]&=\mathbb{E}[U^8-4U^6+6U^4-4U^2+1]\\
-&=105-60+18-4+1=60,\\
-\mathrm{Var}(h^2)&=\mathbb{E}[h^4]-(\mathbb{E}[h^2])^2\\
-&=60-2^2=56.
-\end{aligned}
-```
+Expand the centered quadratic and its fourth power. Throughout this section, Var denotes variance and Cov denotes covariance:
 
-Let $c=Vh$, so independence and $\mathbb{E}[V]=0$ give
+<p align="center">
+  <img src="formulas/formula-4-5-03.svg" alt="Centered quadratic: E[h] = 0, E[h²] = 2, E[h⁴] = 60, Var(h²) = 56">
+</p>
 
-```math
-\begin{aligned}
-\mathbb{E}[c]&=\mathbb{E}[V]\mathbb{E}[h]=0,\\
-\mathrm{Var}(c)&=\mathbb{E}[V^2]\mathbb{E}[h^2]-0^2=1(2)=2,\\
-\mathrm{Cov}(h^2,c)
-&=\mathbb{E}[Vh^3]-\mathbb{E}[h^2]\mathbb{E}[c]\\
-&=\mathbb{E}[V]\mathbb{E}[h^3]-2(0)=0.
-\end{aligned}
-```
+Let c = Vh, so independence and E[V] = 0 give
 
-Set $\delta=a-b$. The one-sample pathwise gradient in Section 4.2 is $g=\delta h^2+c$. Then
+<p align="center">
+  <img src="formulas/formula-4-5-04.svg" alt="Control variable: E[c] = 0, Var(c) = 2, Cov(h²,c) = 0">
+</p>
 
-```math
-\begin{aligned}
-\mathbb{E}[g]&=\delta\mathbb{E}[h^2]+\mathbb{E}[c]=2\delta,\\
-\mathrm{Var}(g)&=\delta^2\mathrm{Var}(h^2)
-+2\delta\mathrm{Cov}(h^2,c)+\mathrm{Var}(c)\\
-&=56\delta^2+0+2,\\
-\mathrm{Cov}(g,c)&=\delta\mathrm{Cov}(h^2,c)+\mathrm{Var}(c)=2,\\
-\lambda^*&=\frac{2}{2}=1.
-\end{aligned}
-```
+Set δ = a − b. The one-sample pathwise gradient in Section 4.2 is g = δh² + c. Then
 
-For one illustrative draw, $U=2$, $V=0.5$, $a=0.7$, $b=1.2$:
+<p align="center">
+  <img src="formulas/formula-4-5-05.svg" alt="Gradient: E[g] = 2δ, Var(g) = 56δ² + 2, Cov(g,c) = 2, optimal coefficient = 1">
+</p>
 
-```math
-\begin{aligned}
-h&=2^2-1=4-1=3,\\
-c&=0.5\times3=1.5,\\
-g&=(0.7-1.2)\times3^2+1.5\\
-&=(-0.5)\times9+1.5\\
-&=-4.5+1.5=-3,\\
-\widetilde g&=g-\lambda^*c\\
-&=-3-1\times1.5=-4.5.
-\end{aligned}
-```
+For one illustrative draw, U = 2, V = 0.5, a = 0.7, b = 1.2:
 
-Neither individual draw must equal the exact mean gradient, which is $2(0.7-1.2)=-1$; unbiasedness concerns the expectation.
+<p align="center">
+  <img src="formulas/formula-4-5-06.svg" alt="Worked gradient calculation: h = 3, c = 1.5, g = −3, adjusted gradient = −4.5">
+</p>
 
-**Equal-budget gradient-variance comparison.** With 64 total draws, compare standard Monte Carlo (64 main samples) to a hypothetical oracle control with 16 pilot-budget draws and 48 main samples. First take $a=0.7$ and $b=1.2$:
+Neither individual draw must equal the exact mean gradient, which is 2(0.7 − 1.2) = −1; unbiasedness concerns the expectation.
 
-```math
-\begin{aligned}
-\mathrm{Var}(\widehat g_{\mathrm{MC}})
-&=\frac{56(0.7-1.2)^2+2}{64}\\
-&=\frac{56\times0.25+2}{64}\\
-&=\frac{16}{64}=0.25,\\
-\mathrm{Var}(\widehat g_{\mathrm{CV,oracle}})
-&=\frac{56(0.7-1.2)^2}{48}\\
-&=\frac{56\times0.25}{48}\\
-&=\frac{14}{48}\approx0.291667.
-\end{aligned}
-```
+**Equal-budget gradient-variance comparison.** With 64 total draws, compare standard Monte Carlo (64 main samples) to a hypothetical oracle control with 16 pilot-budget draws and 48 main samples. First take a = 0.7 and b = 1.2:
 
-Closer to the optimum at $a=1.15$,
+<p align="center">
+  <img src="formulas/formula-4-5-07.svg" alt="At a = 0.7, fixed MC variance = 0.25; oracle control variance = 0.291667">
+</p>
 
-```math
-\begin{aligned}
-\mathrm{Var}(\widehat g_{\mathrm{MC}})
-&=\frac{56(-0.05)^2+2}{64}\\
-&=\frac{56\times0.0025+2}{64}\\
-&=\frac{2.14}{64}=0.0334375,\\
-\mathrm{Var}(\widehat g_{\mathrm{CV,oracle}})
-&=\frac{56(-0.05)^2}{48}\\
-&=\frac{56\times0.0025}{48}\\
-&=\frac{0.14}{48}\approx0.0029167.
-\end{aligned}
-```
+Closer to the optimum at a = 1.15,
+
+<p align="center">
+  <img src="formulas/formula-4-5-08.svg" alt="At a = 1.15, fixed MC variance = 0.0334375; oracle control variance = 0.0029167">
+</p>
 
 These are illustrative analytic oracle calculations, not the empirical estimates produced by the fitted control. They demonstrate why pilot cost can dominate away from the optimum while variance reduction may dominate nearby.
 
