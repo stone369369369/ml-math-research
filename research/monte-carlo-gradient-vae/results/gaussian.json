@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "num_draws": 1000000,
+  "mu": 1.0,
+  "sigma": 2.0,
+  "true_gradient": 2.0,
+  "estimators": {
+    "pathwise": {
+      "mean": 2.000390009991575,
+      "bias_estimate": 0.00039000999157501326,
+      "sample_variance": 16.01546432626648,
+      "theoretical_variance": 16.0,
+      "standard_error_of_mean": 0.004001932573928061
+    },
+    "score": {
+      "mean": 2.000423228177668,
+      "bias_estimate": 0.00042322817766793364,
+      "sample_variance": 75.09716519886244,
+      "theoretical_variance": 74.25,
+      "standard_error_of_mean": 0.008665862057456399
+    },
+    "score_optimal_constant_baseline": {
+      "mean": 1.9997894619413583,
+      "bias_estimate": -0.00021053805864168496,
+      "sample_variance": 32.499649319699586,
+      "theoretical_variance": 32.0,
+      "standard_error_of_mean": 0.005700846368715753
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  }
+}

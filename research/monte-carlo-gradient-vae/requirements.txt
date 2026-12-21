@@ -1,0 +1,3 @@
+numpy>=1.24
+matplotlib>=3.7
+# Optional: for PyTorch verification and MNIST, install compatible torch/torchvision.
