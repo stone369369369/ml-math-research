@@ -1,0 +1,26 @@
+{
+  "numpy": {
+    "max_inverse_error": 4.440892098500626e-16,
+    "max_fd_jacobian_error": 5.70747893391399e-11,
+    "max_logdet_error": 1.3877787807814457e-16,
+    "example_z": [
+      1.0,
+      2.0
+    ],
+    "example_y": [
+      1.0,
+      3.0133723757438067
+    ],
+    "example_logdet": 0.22847824678672957,
+    "example_log_density": -4.566355313196075
+  },
+  "torch": {
+    "inverse_max_abs": 8.881784197001252e-16,
+    "logdet_cancel_max_abs": 1.1102230246251565e-16,
+    "dense_logdet_max_abs": 4.440892098500626e-16,
+    "density_agreement_max_abs": 1.3322676295501878e-15,
+    "parameter_gradient_autodiff": 6.221413747673505,
+    "parameter_gradient_finite_difference": 6.221413747731218,
+    "parameter_gradient_error": 5.771294553369444e-11
+  }
+}

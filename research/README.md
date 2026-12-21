@@ -13,3 +13,5 @@
 这些是算法级复现与小型机制实验，不是论文完整数据集或原始指标复现。下一步可使用 MNIST/CIFAR-10 进行独立实验；严格记录原论文超参数、数据划分和计算预算。提出假设、预先定义指标、保持控制变量，报告所有种子和失败案例。独立解释与扩展每项结果。
 
 [Joint Jacobian–Hessian training stability](stability/README.md): factorial experiment and complete singular/eigenvalue spectra.
+
+[Jacobian-Aware Normalizing Flows for Accurate and Efficient Variational Posterior Inference](jacobian-flow-posterior/README.md): change of variables, RealNVP, 54 executed Gaussian/banana/mixture benchmark runs, numerical verification and accuracy–cost analysis.
