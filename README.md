@@ -62,11 +62,11 @@ python -m unittest discover -s tests -v
 python torch_checks.py
 ```
 
-All data are synthetic and generated locally with fixed seeds. `run_all.py` regenerates five figures, JSON metrics, and English reports; `torch_checks.py` provides independent PyTorch validations. No dataset download or GPU is required. Results may differ slightly across numerical-library versions.
+The five baseline projects use synthetic data generated locally with fixed seeds. `run_all.py` regenerates five figures, JSON metrics, and English reports; `torch_checks.py` provides independent PyTorch validations. No dataset download or GPU is required. Results may differ slightly across numerical-library versions.
 
 ## Four levels to master
 
-**Focused research:** [Joint Jacobian–Hessian training stability study](research/stability/README.md).
+**Adaptive Monte Carlo gradients:** [Adaptive variance reduction for VAE gradient estimators](research/adaptive-variance-reduction-vae/README.md) · [NumPy experiment](research/adaptive-variance-reduction-vae/experiment.py) · [PyTorch verification](research/adaptive-variance-reduction-vae/verify_torch.py).\n\n**Focused research:** [Joint Jacobian–Hessian training stability study](research/stability/README.md).
 
 **Research extension:** [Chinese code-to-math guide](research/code_math_zh.md) · [Controlled studies](research/README.md) · [English extension report](research/technical_report.md) · [Comparison figure](research/comparison.png). Run `python research/experiments.py` to reproduce the extension studies.
 

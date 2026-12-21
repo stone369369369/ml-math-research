@@ -1,0 +1,22 @@
+{
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "epochs": 10,
+  "trials": 120,
+  "train_examples": 1347,
+  "test_examples": 450,
+  "latent_dimension": 4,
+  "hidden_units": 24,
+  "batch_size": 64,
+  "lr": 0.004,
+  "pilot": 8,
+  "production": 8,
+  "ridge": 0.05,
+  "reference_samples": 8192,
+  "eval_samples": 64,
+  "numpy": "2.3.5",
+  "data": "sklearn digits thresholded at >0.5; split seed 2026"
+}
