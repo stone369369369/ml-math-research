@@ -1,0 +1,96 @@
+{
+  "train_n": 2048,
+  "heldout_n": 512,
+  "steps": 400,
+  "batch": 64,
+  "mc_train": 4,
+  "train_latent_evaluations_per_run": 102400,
+  "test_mc": 256,
+  "noise_sd": 0.7,
+  "decoder_b": 1.2,
+  "quadrature_nodes": 256,
+  "quadrature_64_vs_128_mean_abs": 1.3347407749183735e-06,
+  "quadrature_128_vs_256_mean_abs": 1.0187296570554616e-09,
+  "quadrature_128_vs_256_max_abs": 5.057117142825973e-07,
+  "runs": [
+    {
+      "seed": 17,
+      "family": "diagonal",
+      "heldout_elbo_mean": -4.034104250507891,
+      "heldout_kl_estimate": 0.46082744880963233,
+      "conditional_mc_se_mean_elbo": 0.003242326440085862
+    },
+    {
+      "seed": 17,
+      "family": "flow",
+      "heldout_elbo_mean": -3.744568021477667,
+      "heldout_kl_estimate": 0.17129121977940814,
+      "conditional_mc_se_mean_elbo": 0.002440459004391955
+    },
+    {
+      "seed": 18,
+      "family": "diagonal",
+      "heldout_elbo_mean": -4.007040164335661,
+      "heldout_kl_estimate": 0.4337633626374019,
+      "conditional_mc_se_mean_elbo": 0.003003852823601564
+    },
+    {
+      "seed": 18,
+      "family": "flow",
+      "heldout_elbo_mean": -3.723564313814258,
+      "heldout_kl_estimate": 0.15028751211599914,
+      "conditional_mc_se_mean_elbo": 0.0022532132613057912
+    },
+    {
+      "seed": 19,
+      "family": "diagonal",
+      "heldout_elbo_mean": -4.057313676241839,
+      "heldout_kl_estimate": 0.4840368745435807,
+      "conditional_mc_se_mean_elbo": 0.0036044500655470877
+    },
+    {
+      "seed": 19,
+      "family": "flow",
+      "heldout_elbo_mean": -3.7856976694497835,
+      "heldout_kl_estimate": 0.21242086775152474,
+      "conditional_mc_se_mean_elbo": 0.0028599157260103584
+    },
+    {
+      "seed": 20,
+      "family": "diagonal",
+      "heldout_elbo_mean": -4.102498828621447,
+      "heldout_kl_estimate": 0.529222026923188,
+      "conditional_mc_se_mean_elbo": 0.0035457291381942703
+    },
+    {
+      "seed": 20,
+      "family": "flow",
+      "heldout_elbo_mean": -3.7791889131105325,
+      "heldout_kl_estimate": 0.2059121114122739,
+      "conditional_mc_se_mean_elbo": 0.0027767749899354284
+    },
+    {
+      "seed": 21,
+      "family": "diagonal",
+      "heldout_elbo_mean": -4.057044731362307,
+      "heldout_kl_estimate": 0.48376792966404875,
+      "conditional_mc_se_mean_elbo": 0.0036067640576074164
+    },
+    {
+      "seed": 21,
+      "family": "flow",
+      "heldout_elbo_mean": -3.758474410688024,
+      "heldout_kl_estimate": 0.18519760898976534,
+      "conditional_mc_se_mean_elbo": 0.0024181184328865265
+    }
+  ],
+  "torch_version": "2.16.0+cpu",
+  "diagonal": {
+    "mean_heldout_kl": 0.4783235285155703,
+    "seed_sd": 0.03515914587635063
+  },
+  "flow": {
+    "mean_heldout_kl": 0.18502186400979426,
+    "seed_sd": 0.025407403061595932
+  }
+}

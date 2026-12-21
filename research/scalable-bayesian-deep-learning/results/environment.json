@@ -1,0 +1,9 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "torch": "2.16.0+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "autograd_verification": "PASS (verify_torch.py executed)"
+}

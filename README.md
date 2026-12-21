@@ -4,6 +4,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 ## Statistical learning
 
+**Long-term Bayesian deep learning research program:** [Scalable and uncertainty-aware Bayesian deep learning](research/scalable-bayesian-deep-learning/README.md) · [Mathematical derivations and six proofs](research/scalable-bayesian-deep-learning/MATHEMATICS.md) · [Executed pilots and limitations](research/scalable-bayesian-deep-learning/EXPERIMENTS.md) · [Doctoral roadmap](research/scalable-bayesian-deep-learning/ROADMAP.md).
+
 **Budget-aware Monte Carlo Transformer inference:** [Research manuscript](research/budget-aware-adaptive-mc-transformers/README.md) · [Detailed mathematical derivations and proofs](research/budget-aware-adaptive-mc-transformers/MATHEMATICS.md) · [Reproducible experiments](research/budget-aware-adaptive-mc-transformers/EXPERIMENTS.md).
 
 **Finite-sample coverage and curvature uncertainty:** [Research report](statistics/finite_sample_curvature/README.md) · [Mathematical derivations](statistics/finite_sample_curvature/DERIVATIONS.md) · [Reproducible experiment](statistics/finite_sample_curvature/study.py).
