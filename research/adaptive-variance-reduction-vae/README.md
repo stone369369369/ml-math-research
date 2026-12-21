@@ -28,7 +28,7 @@ The Gaussian encoder defines a diagonal approximate posterior:
 ```math
 q_\phi(\mathbf z\mid\mathbf x)
 =\mathcal N\left(\boldsymbol{\mu}_\phi(\mathbf x),
-\operatorname{diag}(\boldsymbol{\sigma}_\phi(\mathbf x)^2)\right),
+\mathrm{diag}(\boldsymbol{\sigma}_\phi(\mathbf x)^2)\right),
 \qquad \sigma_j=e^{\rho_j}.
 ```
 
@@ -59,7 +59,7 @@ Here $f_\theta=-\log p_\theta(\mathbf x\mid\mathbf z)$ is the reconstruction neg
 For a random gradient vector $\mathbf G$ with mean $\mathbf g$, the total variance is
 
 ```math
-V(\mathbf G)=\operatorname{tr}(\operatorname{Cov}(\mathbf G))
+V(\mathbf G)=\mathrm{tr}(\mathrm{Cov}(\mathbf G))
 =\mathbb E[\Vert\mathbf G-\mathbf g\Vert_2^2].
 ```
 
@@ -161,7 +161,7 @@ A random vector, its mean, centered version and covariance are related by
 \mathbf{u}_j&=\mathbf{G}_j-\mathbf{g}_j,\\
 \boldsymbol{\Sigma}_{G_j}
 &=\mathbb{E}[\mathbf{u}_j\mathbf{u}_j^T],\\
-V(\mathbf G_j)&=\operatorname{tr}(\boldsymbol{\Sigma}_{G_j})
+V(\mathbf G_j)&=\mathrm{tr}(\boldsymbol{\Sigma}_{G_j})
 =\mathbb{E}[\Vert\mathbf{u}_j\Vert_2^2].
 \end{aligned}
 ```
@@ -644,7 +644,7 @@ For the nonlinear digits VAE, write the decoder using column-vector notation:
 ```math
 \mathbf t=\tanh(\mathbf W_1\mathbf z+\mathbf b_1),\qquad
 \mathbf s=\mathbf W_2\mathbf t+\mathbf b_2,\qquad
-\widehat{\mathbf x}=\operatorname{sigmoid}(\mathbf s).
+\widehat{\mathbf x}=\mathrm{sigmoid}(\mathbf s).
 ```
 
 Here $\mathbf W_1\in\mathbb R^{24\times4}$ and $\mathbf W_2\in\mathbb R^{64\times24}$ for the experimental architecture. The implementation stores the corresponding transposes because it uses row batches.
@@ -840,7 +840,7 @@ The variance of the mean gradient is
 
 ```math
 \begin{aligned}
-\operatorname{Var}(G_\mu)
+\mathrm{Var}(G_\mu)
 &=\mathbb E[(G_\mu-g_\mu)^2]\\
 &=\mathbb E[(\sigma\epsilon)^2]\\
 &=\sigma^2\mathbb E[\epsilon^2]=\sigma^2.
@@ -851,7 +851,7 @@ The variance of the log-standard-deviation gradient is
 
 ```math
 \begin{aligned}
-\operatorname{Var}(G_\rho)
+\mathrm{Var}(G_\rho)
 &=\mathbb E[(G_\rho-g_\rho)^2]\\
 &=\mathbb E[(\delta\sigma\epsilon+\sigma^2(\epsilon^2-1))^2]\\
 &=\delta^2\sigma^2\mathbb E[\epsilon^2]\\
@@ -866,7 +866,7 @@ The off-diagonal covariance is
 
 ```math
 \begin{aligned}
-\operatorname{Cov}(G_\mu,G_\rho)
+\mathrm{Cov}(G_\mu,G_\rho)
 &=\mathbb E[(G_\mu-g_\mu)(G_\rho-g_\rho)]\\
 &=\mathbb E[\sigma\epsilon\{\delta\sigma\epsilon+
 \sigma^2(\epsilon^2-1)\}]\\
@@ -892,9 +892,9 @@ For K independent samples, covariance of their mean is
 
 ```math
 \begin{aligned}
-\operatorname{Cov}\left(\frac1K\sum_{m=1}^{K}\mathbf G^{(m)}\right)
+\mathrm{Cov}\left(\frac1K\sum_{m=1}^{K}\mathbf G^{(m)}\right)
 &=\frac1{K^2}\sum_{m=1}^{K}
-\sum_{\ell=1}^{K}\operatorname{Cov}(\mathbf G^{(m)},\mathbf G^{(\ell)})\\
+\sum_{\ell=1}^{K}\mathrm{Cov}(\mathbf G^{(m)},\mathbf G^{(\ell)})\\
 &=\frac{1}{K^2}\sum_{m=1}^{K}\boldsymbol\Sigma_G
 =\frac{\boldsymbol\Sigma_G}{K}.
 \end{aligned}
@@ -930,7 +930,7 @@ With $\mu=1.2$, $a=-0.4$, $\delta=1.6$, $\sigma=0.7$:
 0.784&1.7346
 \end{bmatrix},
 \qquad
-\operatorname{tr}(\boldsymbol\Sigma_G)=2.2246.
+\mathrm{tr}(\boldsymbol\Sigma_G)=2.2246.
 ```
 
 For 16 independent draws, the theoretical covariance trace is
@@ -1177,7 +1177,7 @@ Assume $\mathbf C$ is positive definite. For any deterministic $\mathbf B\in\mat
 
 ```math
 \begin{aligned}
-\operatorname{Cov}(\mathbf G-\mathbf B^T\mathbf h)
+\mathrm{Cov}(\mathbf G-\mathbf B^T\mathbf h)
 &=\mathbb E[(\mathbf u-\mathbf B^T\mathbf h)
 (\mathbf u-\mathbf B^T\mathbf h)^T]\\
 &=\boldsymbol\Sigma_G-\mathbf D^T\mathbf B-\mathbf B^T\mathbf D
@@ -1190,8 +1190,8 @@ Taking the trace gives the scalar objective:
 ```math
 \begin{aligned}
 F(\mathbf B)&=V(\mathbf G-\mathbf B^T\mathbf h)\\
-&=V(\mathbf G)-2\operatorname{tr}(\mathbf B^T\mathbf D)
-+\operatorname{tr}(\mathbf B^T\mathbf C\mathbf B).
+&=V(\mathbf G)-2\mathrm{tr}(\mathbf B^T\mathbf D)
++\mathrm{tr}(\mathbf B^T\mathbf C\mathbf B).
 \end{aligned}
 ```
 
@@ -1201,8 +1201,8 @@ Since $\mathbf C=\mathbf C^T$,
 
 ```math
 \begin{aligned}
-\nabla_{\mathbf B}\operatorname{tr}(\mathbf B^T\mathbf D)&=\mathbf D,\\
-\nabla_{\mathbf B}\operatorname{tr}(\mathbf B^T\mathbf C\mathbf B)
+\nabla_{\mathbf B}\mathrm{tr}(\mathbf B^T\mathbf D)&=\mathbf D,\\
+\nabla_{\mathbf B}\mathrm{tr}(\mathbf B^T\mathbf C\mathbf B)
 &=(\mathbf C+\mathbf C^T)\mathbf B=2\mathbf C\mathbf B,\\
 \nabla_{\mathbf B}F&=-2\mathbf D+2\mathbf C\mathbf B.
 \end{aligned}
@@ -1224,11 +1224,11 @@ The positive definiteness of $\mathbf C$ makes this minimizer unique.
 
 ```math
 \begin{aligned}
-&\operatorname{tr}\left((\mathbf B-\mathbf B_*)^T
+&\mathrm{tr}\left((\mathbf B-\mathbf B_*)^T
 \mathbf C(\mathbf B-\mathbf B_*)\right)\\
-&=\operatorname{tr}(\mathbf B^T\mathbf C\mathbf B)
--2\operatorname{tr}(\mathbf B^T\mathbf D)
-+\operatorname{tr}(\mathbf D^T\mathbf C^{-1}\mathbf D).
+&=\mathrm{tr}(\mathbf B^T\mathbf C\mathbf B)
+-2\mathrm{tr}(\mathbf B^T\mathbf D)
++\mathrm{tr}(\mathbf D^T\mathbf C^{-1}\mathbf D).
 \end{aligned}
 ```
 
@@ -1238,8 +1238,8 @@ Rearranging,
 \boxed{
 \begin{aligned}
 F(\mathbf B)=V(\mathbf G)
-&-\operatorname{tr}(\mathbf D^T\mathbf C^{-1}\mathbf D)\\
-&+\operatorname{tr}\left((\mathbf B-\mathbf B_*)^T
+&-\mathrm{tr}(\mathbf D^T\mathbf C^{-1}\mathbf D)\\
+&+\mathrm{tr}\left((\mathbf B-\mathbf B_*)^T
 \mathbf C(\mathbf B-\mathbf B_*)\right).
 \end{aligned}
 }
@@ -1251,9 +1251,9 @@ For a positive-definite matrix, the symmetric matrix square root exists. Thus,
 
 ```math
 \begin{aligned}
-A&=\operatorname{tr}(\mathbf D^T\mathbf C^{-1}\mathbf D)
+A&=\mathrm{tr}(\mathbf D^T\mathbf C^{-1}\mathbf D)
 =\Vert\mathbf C^{-1/2}\mathbf D\Vert_F^2\geq0,\\
-\operatorname{tr}((\mathbf B-\mathbf B_*)^T\mathbf C(\mathbf B-\mathbf B_*))
+\mathrm{tr}((\mathbf B-\mathbf B_*)^T\mathbf C(\mathbf B-\mathbf B_*))
 &=\Vert\mathbf C^{1/2}(\mathbf B-\mathbf B_*)\Vert_F^2\geq0.
 \end{aligned}
 ```
@@ -1277,8 +1277,8 @@ Let $K=P+M$ denote the total latent-draw budget, and write $V=V(\mathbf G)$ for 
 Condition on the pilot information. The coefficient is fixed and the independent production samples yield
 
 ```math
-\operatorname{Cov}(\widehat{\mathbf g}_{\mathrm{CV}}\mid\mathcal P)
-=\frac1M\operatorname{Cov}(\mathbf G-\widehat{\mathbf B}^T\mathbf h\mid\mathcal P).
+\mathrm{Cov}(\widehat{\mathbf g}_{\mathrm{CV}}\mid\mathcal P)
+=\frac1M\mathrm{Cov}(\mathbf G-\widehat{\mathbf B}^T\mathbf h\mid\mathcal P).
 ```
 
 The exact KL gradient is deterministic and does not affect this covariance.
@@ -1287,10 +1287,10 @@ The exact KL gradient is deterministic and does not affect this covariance.
 
 ```math
 \begin{aligned}
-\operatorname{Cov}(\widehat{\mathbf g}_{\mathrm{CV}})
+\mathrm{Cov}(\widehat{\mathbf g}_{\mathrm{CV}})
 &=\mathbb E_{\mathcal P}
-[\operatorname{Cov}(\widehat{\mathbf g}_{\mathrm{CV}}\mid\mathcal P)]\\
-&\quad+\operatorname{Cov}_{\mathcal P}
+[\mathrm{Cov}(\widehat{\mathbf g}_{\mathrm{CV}}\mid\mathcal P)]\\
+&\quad+\mathrm{Cov}_{\mathcal P}
 (\mathbb E[\widehat{\mathbf g}_{\mathrm{CV}}\mid\mathcal P]).
 \end{aligned}
 ```
@@ -1308,7 +1308,7 @@ V(\widehat{\mathbf g}_{\mathrm{CV}})
 [V(\mathbf G-\widehat{\mathbf B}^T\mathbf h\mid\mathcal P)]\\
 &=\frac1M\left[
 V-A+
-\mathbb E_{\mathcal P}\operatorname{tr}
+\mathbb E_{\mathcal P}\mathrm{tr}
 ((\widehat{\mathbf B}-\mathbf B_*)^T
 \mathbf C(\widehat{\mathbf B}-\mathbf B_*))
 \right].
@@ -1341,24 +1341,24 @@ The adaptive estimate has strictly smaller variance precisely when
 
 ```math
 \begin{aligned}
-\frac{V-A+E_B}{M}&<\frac VK\\
-K(V-A+E_B)&<MV\\
-KV-KA+KE_B&<MV\\
-(K-M)V&<K(A-E_B)\\
-PV&<K(A-E_B).
+\frac{V-A+E_B}{M}&\lt \frac VK\\
+K(V-A+E_B)&\lt MV\\
+KV-KA+KE_B&\lt MV\\
+(K-M)V&\lt K(A-E_B)\\
+PV&\lt K(A-E_B).
 \end{aligned}
 ```
 
 Thus the budget-aware criterion is
 
 ```math
-\boxed{A-E_B>\frac PK V.}
+\boxed{A-E_B\gt\frac PK V.}
 ```
 
 If $V>0$, dividing through by V gives the equivalent fractional criterion
 
 ```math
-\boxed{\frac{A-E_B}{V}>\frac PK.}
+\boxed{\frac{A-E_B}{V}\gt\frac PK.}
 ```
 
 For the experiment's 8 pilot and 8 production draws,
@@ -1404,10 +1404,10 @@ For the same Gaussian model, average gradients from $\epsilon=0.5$ and $-0.5$. T
 
 ### Example 3: One Bernoulli decoder neuron
 
-Let $x=1$, $w=2$, $b=-0.2$, $\mu=0.4$, $\sigma=0.5$, $\epsilon=0.6$. Then $z=0.7$, decoder logit $s=wz+b=1.2$, and prediction $\operatorname{sigmoid}(s)=0.768525$. The reconstruction negative log likelihood is $\log(1+e^s)-xs\approx0.263282$.
+Let $x=1$, $w=2$, $b=-0.2$, $\mu=0.4$, $\sigma=0.5$, $\epsilon=0.6$. Then $z=0.7$, decoder logit $s=wz+b=1.2$, and prediction $\mathrm{sigmoid}(s)=0.768525$. The reconstruction negative log likelihood is $\log(1+e^s)-xs\approx0.263282$.
 
 ```math
-\partial_z f=w(\operatorname{sigmoid}(s)-x)\approx-0.46295.
+\partial_z f=w(\mathrm{sigmoid}(s)-x)\approx-0.46295.
 ```
 
 Hence $G_\mu=-0.46295$ and $G_\rho=-0.138885$. If an independent pilot produces a hypothetical matrix with $B_{1,\mu}=0.15$, $B_{2,\mu}=0.04$, $B_{1,\rho}=-0.08$, and $B_{2,\rho}=0.1$, then
