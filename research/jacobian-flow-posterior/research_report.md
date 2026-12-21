@@ -35,7 +35,7 @@ The posterior is fixed for a given model and observation. A tractable variationa
 \phi^*=\arg\min_\phi D_{\mathrm{KL}}(q_\phi\|p_\theta(\cdot\mid x)),\qquad D_{\mathrm{KL}}(q\|p)=\int q(z)\log\frac{q(z)}{p(z)}\,dz.
 ```
 
-Mean-field Gaussian $`q(z)=\mathcal N(z;\mu,\operatorname{diag}(\sigma^2))`$ cannot model dependence. Full Gaussian $`\mathcal N(\mu,LL^T)`$ can model linear covariance but not arbitrary curved or multimodal shapes.
+Mean-field Gaussian $`q(z)=\mathcal N(z;\mu,\mathrm{diag}(\sigma^2))`$ cannot model dependence. Full Gaussian $`\mathcal N(\mu,LL^T)`$ can model linear covariance but not arbitrary curved or multimodal shapes.
 
 ### 1.2 Flow and Jacobian
 
@@ -177,10 +177,10 @@ J_f(z)=\begin{bmatrix}
 \end{bmatrix}\in\mathbb R^{d\times d}.
 ```
 
-For a small rectangular volume of side lengths $`h_1,\ldots,h_d`$, the original volume is $`\prod_{i=1}^d h_i`$. The linearized transformation maps its edge-vector matrix $`\operatorname{diag}(h_1,\ldots,h_d)`$ to $`J_f(z)\operatorname{diag}(h_1,\ldots,h_d)`$. Its transformed parallelepiped has volume
+For a small rectangular volume of side lengths $`h_1,\ldots,h_d`$, the original volume is $`\prod_{i=1}^d h_i`$. The linearized transformation maps its edge-vector matrix $`\mathrm{diag}(h_1,\ldots,h_d)`$ to $`J_f(z)\mathrm{diag}(h_1,\ldots,h_d)`$. Its transformed parallelepiped has volume
 
 ```math
-\left|\det\left(J_f(z)\operatorname{diag}(h_1,\ldots,h_d)\right)\right|
+\left|\det\left(J_f(z)\mathrm{diag}(h_1,\ldots,h_d)\right)\right|
 =|\det J_f(z)|\prod_{i=1}^d h_i.
 ```
 
@@ -354,14 +354,14 @@ Differentiate each output block with respect to both inputs:
 ```
 
 ```math
-\frac{\partial y_B}{\partial z_B}=\operatorname{diag}(e^s),\quad
+\frac{\partial y_B}{\partial z_B}=\mathrm{diag}(e^s),\quad
 \frac{\partial(y_B)_i}{\partial(z_A)_j}=(z_B)_i e^{s_i}\frac{\partial s_i}{\partial(z_A)_j}+\frac{\partial t_i}{\partial(z_A)_j}.
 ```
 
 Therefore
 
 ```math
-J_f=\begin{bmatrix}I&0\\C&\operatorname{diag}(e^s)\end{bmatrix},\qquad
+J_f=\begin{bmatrix}I&0\\C&\mathrm{diag}(e^s)\end{bmatrix},\qquad
 \det J_f=\prod_{i\in B}e^{s_i},\qquad \boxed{\log|\det J_f|=\sum_{i\in B}s_i.}
 ```
 
@@ -412,7 +412,7 @@ Use the ordinary two-by-two determinant formula $`ad-bc`$:
 \end{aligned}
 ```
 
-For $`d_A`$ unchanged coordinates and $`d_B`$ transformed coordinates, let $`C=\partial y_B/\partial z_A`$ and $`D=\operatorname{diag}(e^{s_1},\ldots,e^{s_{d_B}})`$. The entire block derivative is triangular, even though $`C`$ can be dense. Multiply on the left by a block lower-triangular elimination matrix:
+For $`d_A`$ unchanged coordinates and $`d_B`$ transformed coordinates, let $`C=\partial y_B/\partial z_A`$ and $`D=\mathrm{diag}(e^{s_1},\ldots,e^{s_{d_B}})`$. The entire block derivative is triangular, even though $`C`$ can be dense. Multiply on the left by a block lower-triangular elimination matrix:
 
 ```math
 \underbrace{\begin{bmatrix}I&0\\-C&I\end{bmatrix}}_{E}
@@ -599,7 +599,7 @@ Consequently, for fixed $`\theta`$ and independent variational parameters,
 Take the expectation over fixed-distribution noise to obtain $`\partial\mathcal L/\partial\phi_j`$, provided derivative-expectation interchange is justified. Replace the expectation by the mean of $`M`$ IID samples for the Monte Carlo pathwise gradient. This formula makes clear that autodiff must backpropagate through both the transformed latent state and its log-density correction; differentiating only the likelihood is incomplete.
 
 For a generic nonsingular matrix $`J(\phi)`$ of constant determinant sign locally, the additional identity
-$`\frac{d}{d\phi_j}\log|\det J|=\operatorname{tr}(J^{-1}\frac{dJ}{d\phi_j})`$ follows from Jacobi's determinant derivative. RealNVP avoids forming this dense inverse: its triangular log-determinant is the sum of the log-scale outputs, whose derivatives are computed directly.
+$`\frac{d}{d\phi_j}\log|\det J|=\mathrm{tr}(J^{-1}\frac{dJ}{d\phi_j})`$ follows from Jacobi's determinant derivative. RealNVP avoids forming this dense inverse: its triangular log-determinant is the sum of the log-scale outputs, whose derivatives are computed directly.
 
 ## 4. Intermediate Calculations — 中间计算过程
 
@@ -1054,7 +1054,7 @@ Therefore $`\log q(z)=-4.337877+0.64097\approx-3.69691`$. The affine full Gaussi
 For an independent Gaussian $`q=\mathcal N(m,D)`$, with diagonal $`D`$, the analytic reverse KL is
 
 ```math
-D_{KL}=\tfrac12[\operatorname{tr}(\Sigma^{-1}D)+m^T\Sigma^{-1}m-2+\log\det\Sigma-\log\det D].
+D_{KL}=\tfrac12[\mathrm{tr}(\Sigma^{-1}D)+m^T\Sigma^{-1}m-2+\log\det\Sigma-\log\det D].
 ```
 
 Differentiation gives $`m^*=0`$, $`D_{ii}^*=1/(\Sigma^{-1})_{ii}=0.2775`$, with optimal KL $`-\tfrac12\log(0.2775)\approx0.64097`$ nats. This is an analytical sanity benchmark for the code.
@@ -1133,10 +1133,16 @@ Targets:
 ### 9.2 Evaluation metrics
 
 Reverse KL estimates (the optimization target):
-$$`\widehat{D}_{KL}(q\|p)=M^{-1}\sum_{i=1}^M[\log q(z_i)-\log p(z_i)],\qquad z_i\sim q.`$$
+
+```math
+\widehat{D}_{KL}(q\|p)=M^{-1}\sum_{i=1}^M[\log q(z_i)-\log p(z_i)],\qquad z_i\sim q.
+```
 
 Forward KL (diagnostic, not optimized):
-$$`\widehat{D}_{KL}(p\|q)=M^{-1}\sum_{i=1}^M[\log p(w_i)-\log q(w_i)],\qquad w_i\sim p.`$$
+
+```math
+\widehat{D}_{KL}(p\|q)=M^{-1}\sum_{i=1}^M[\log p(w_i)-\log q(w_i)],\qquad w_i\sim p.
+```
 
 Both are in nats; finite sample estimates can be slightly negative. For either mean, MC standard error is sample SD of its log-ratio divided by $`\sqrt M`$; between-seed SD is calculated separately and does not imply a precise confidence interval with three runs.
 
