@@ -18,3 +18,6 @@ jobs:
       - run: python -m probability.dependence.study
       - run: python -m probability.transformer_geometry.study
       - run: python -m probability.lanczos_transformer.study
+      - run: python -m unittest discover -s calculus/lecture-07-matrix-differentiation/experiment-04-attention-jacobian-curvature -v
+      - run: python torch_verify.py
+        working-directory: calculus/lecture-07-matrix-differentiation/experiment-04-attention-jacobian-curvature

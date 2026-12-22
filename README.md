@@ -2,6 +2,10 @@
 
 A study portfolio connecting calculus, scientific Python, deep learning and research methodology. Intended as preparation for graduate-level ML research, not a claim of novel research or an official UT Austin admissions qualification.
 
+## Matrix calculus and curvature (Lecture 07)
+
+**Attention Jacobian spectrum, Hessian-vector products, gradient stability and curvature-aware optimization:** [Research report](calculus/lecture-07-matrix-differentiation/experiment-04-attention-jacobian-curvature/README.md) · [Ten-section mathematical derivations](calculus/lecture-07-matrix-differentiation/experiment-04-attention-jacobian-curvature/MATHEMATICAL_DERIVATIONS.md) · [Reproducible experiment](calculus/lecture-07-matrix-differentiation/experiment-04-attention-jacobian-curvature/experiment.py). Earlier Lecture 07 studies: [gradient stability](calculus/lecture-07-matrix-differentiation/experiment-01-gradient-stability/README.md), [adaptive step size](calculus/lecture-07-matrix-differentiation/experiment-02-adaptive-step-size/README.md), [large-scale gradient stability](calculus/lecture-07-matrix-differentiation/experiment-03-large-scale-gradient-stability/README.md).
+
 ## Statistical learning
 
 **Long-term Bayesian deep learning research program:** [Scalable and uncertainty-aware Bayesian deep learning](research/scalable-bayesian-deep-learning/README.md) · [Mathematical derivations and six proofs](research/scalable-bayesian-deep-learning/MATHEMATICS.md) · [Executed pilots and limitations](research/scalable-bayesian-deep-learning/EXPERIMENTS.md) · [Doctoral roadmap](research/scalable-bayesian-deep-learning/ROADMAP.md).
