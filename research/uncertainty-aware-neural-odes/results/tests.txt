@@ -1,0 +1,11 @@
+test_batched_weights (test_experiment.ResearchTests.test_batched_weights) ... ok
+test_covariance_example (test_experiment.ResearchTests.test_covariance_example) ... ok
+test_curvature_and_covariance (test_experiment.ResearchTests.test_curvature_and_covariance) ... ok
+test_deterministic_metrics (test_experiment.ResearchTests.test_deterministic_metrics) ... ok
+test_initial_sensitivity_zero_and_shape (test_experiment.ResearchTests.test_initial_sensitivity_zero_and_shape) ... ok
+test_sensitivity_central_difference (test_experiment.ResearchTests.test_sensitivity_central_difference) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.814s
+
+OK

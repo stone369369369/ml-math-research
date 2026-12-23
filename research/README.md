@@ -15,3 +15,5 @@
 [Joint Jacobian–Hessian training stability](stability/README.md): factorial experiment and complete singular/eigenvalue spectra.
 
 [Jacobian-Aware Normalizing Flows for Accurate and Efficient Variational Posterior Inference](jacobian-flow-posterior/README.md): change of variables, RealNVP, 54 executed Gaussian/banana/mixture benchmark runs, numerical verification and accuracy–cost analysis.
+
+[Uncertainty-Aware Neural ODEs with Bayesian Parameter Inference](uncertainty-aware-neural-odes/README.md): Laplace posterior, sensitivity equations, full/diagonal curvature and nonlinear uncertainty propagation; 400 executed seed-method-region evaluations and six numerical tests.
