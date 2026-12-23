@@ -1,0 +1,64 @@
+{
+  "seeds": [
+    7,
+    21,
+    42
+  ],
+  "steps": 100,
+  "config": {
+    "GD-low": {
+      "lr": 0.1,
+      "kind": "gd"
+    },
+    "GD-high": {
+      "lr": 1.5,
+      "kind": "gd"
+    },
+    "SGD": {
+      "lr": 0.1,
+      "kind": "sgd"
+    },
+    "AdamW": {
+      "lr": 0.01,
+      "kind": "adamw"
+    },
+    "Adaptive": {
+      "kind": "adaptive",
+      "k": 10,
+      "refresh": 5,
+      "gamma": 1.5
+    },
+    "Adaptive-k3": {
+      "kind": "adaptive",
+      "k": 3,
+      "refresh": 5,
+      "gamma": 1.5
+    },
+    "Adaptive-stale": {
+      "kind": "adaptive",
+      "k": 10,
+      "refresh": 20,
+      "gamma": 1.5
+    },
+    "Adaptive-frozen": {
+      "kind": "adaptive",
+      "k": 10,
+      "refresh": 10000,
+      "gamma": 1.5
+    }
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "verification": {
+    "numpy_torch_hessian_max_error": 4.440892098500626e-16,
+    "numpy_torch_gradient_max_error": 5.551115123125783e-17,
+    "transformer_parameters": 673,
+    "transformer_hvp_relative_error": 7.611481374197935e-10
+  },
+  "device": "CPU",
+  "dtype": "float64",
+  "train_n": 128,
+  "test_n": 256
+}
