@@ -2,6 +2,10 @@
 
 A study portfolio connecting calculus, scientific Python, deep learning and research methodology. Intended as preparation for graduate-level ML research, not a claim of novel research or an official UT Austin admissions qualification.
 
+## Continuous-time optimization
+
+**Hessian-aware adaptive integration:** [Bilingual research manuscript](research/hessian-aware-adaptive-integration/README.md) · [Mathematical derivations and four proofs](research/hessian-aware-adaptive-integration/MATHEMATICS.md) · [Executed experiments](research/hessian-aware-adaptive-integration/results/summary.json) · [Work–accuracy figure](research/hessian-aware-adaptive-integration/results/work_accuracy.png).
+
 ## Statistical learning
 
 **Long-term Bayesian deep learning research program:** [Scalable and uncertainty-aware Bayesian deep learning](research/scalable-bayesian-deep-learning/README.md) · [Mathematical derivations and six proofs](research/scalable-bayesian-deep-learning/MATHEMATICS.md) · [Executed pilots and limitations](research/scalable-bayesian-deep-learning/EXPERIMENTS.md) · [Doctoral roadmap](research/scalable-bayesian-deep-learning/ROADMAP.md).
