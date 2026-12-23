@@ -9,6 +9,8 @@
 
 > **Expanded research manuscript (11 requested sections):** [Real-data neural classifier, stiff quadratic sweep, Radau baseline, mathematics, results and ablation study](extension/README.md). The extension reports 221 additional executed runs (220 completed), including five-seed handwritten-digit classification and three tolerance levels. The original pilot below is retained as a separate experiment; its findings are not pooled with the extension.
 
+> **Matrix-free Krylov extension (360 executed runs):** [HVP spectral estimation, mathematical proofs, three worked examples, cost–accuracy analysis, and underestimation audit](matrix-free-extension/README.md). This is a separate stage; prior results remain unchanged.
+
 **Status:** Reproducible exploratory research pilot, not a peer-reviewed paper or a claim of a new state-of-the-art optimizer. Executed NumPy experiments and finite-difference tests are distinguished from the optional PyTorch and proposed large-model experiments.
 
 ## Abstract

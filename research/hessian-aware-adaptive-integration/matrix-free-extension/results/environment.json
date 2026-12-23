@@ -1,0 +1,17 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "runs": 360,
+  "completed": 360,
+  "max_reference_disagreement": 3.600421917627966e-15,
+  "note": "Wall times are one CPU run; offline dense audit excluded; no GPU or PyTorch runtime assumed."
+}
