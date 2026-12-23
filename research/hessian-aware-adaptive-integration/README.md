@@ -6,6 +6,9 @@
 
 **研究问题：** 局部 Hessian 谱信息能否改善神经网络确定性梯度流的数值稳定性，以及计算成本与积分精度之间的关系？
 
+
+> **Expanded research manuscript (11 requested sections):** [Real-data neural classifier, stiff quadratic sweep, Radau baseline, mathematics, results and ablation study](extension/README.md). The extension reports 221 additional executed runs (220 completed), including five-seed handwritten-digit classification and three tolerance levels. The original pilot below is retained as a separate experiment; its findings are not pooled with the extension.
+
 **Status:** Reproducible exploratory research pilot, not a peer-reviewed paper or a claim of a new state-of-the-art optimizer. Executed NumPy experiments and finite-difference tests are distinguished from the optional PyTorch and proposed large-model experiments.
 
 ## Abstract
