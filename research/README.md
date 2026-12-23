@@ -17,3 +17,5 @@
 [Jacobian-Aware Normalizing Flows for Accurate and Efficient Variational Posterior Inference](jacobian-flow-posterior/README.md): change of variables, RealNVP, 54 executed Gaussian/banana/mixture benchmark runs, numerical verification and accuracy–cost analysis.
 
 [Uncertainty-Aware Neural ODEs with Bayesian Parameter Inference](uncertainty-aware-neural-odes/README.md): Laplace posterior, sensitivity equations, full/diagonal curvature and nonlinear uncertainty propagation; 400 executed seed-method-region evaluations and six numerical tests.
+
+[Budget-Aware Adaptive Probability-Flow ODE Sampling for Diffusion Models](budget-aware-probability-flow-ode/README.md): exact-score diffusion benchmark, 210 primary evaluations, 60 exploratory ablations, strict-NFE controller and conditional uncertainty analysis.

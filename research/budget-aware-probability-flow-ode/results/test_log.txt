@@ -1,0 +1,11 @@
+test_bad_budget (test_experiment.TestProbabilityFlow.test_bad_budget) ... ok
+test_budget_and_endpoint (test_experiment.TestProbabilityFlow.test_budget_and_endpoint) ... ok
+test_identical_members_zero_uncertainty (test_experiment.TestProbabilityFlow.test_identical_members_zero_uncertainty) ... ok
+test_log_and_variance_chain_rule (test_experiment.TestProbabilityFlow.test_log_and_variance_chain_rule) ... ok
+test_score_finite_difference (test_experiment.TestProbabilityFlow.test_score_finite_difference) ... ok
+test_single_gaussian_closed_form (test_experiment.TestProbabilityFlow.test_single_gaussian_closed_form) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.077s
+
+OK

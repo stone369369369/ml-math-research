@@ -1,0 +1,60 @@
+{
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "budgets": [
+    16,
+    32,
+    64
+  ],
+  "particles": 256,
+  "ensemble_members": 5,
+  "modes": 8,
+  "sigma0": 0.3,
+  "terminal_added_variance": 9.0,
+  "reference_steps": 256,
+  "tolerance": 0.004,
+  "uncertainty_weight": 3.0,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "reference_checks": [
+    {
+      "setting": "oracle",
+      "reference_refinement_rmse": 2.316039705567867e-10
+    },
+    {
+      "setting": "ensemble",
+      "reference_refinement_rmse": 1.2040158833565196e-09
+    }
+  ],
+  "oracle_reference_swd": [
+    {
+      "seed": 11,
+      "reference_swd": 0.18143541990053433
+    },
+    {
+      "seed": 22,
+      "reference_swd": 0.1809921573973577
+    },
+    {
+      "seed": 33,
+      "reference_swd": 0.19915530167468387
+    },
+    {
+      "seed": 44,
+      "reference_swd": 0.15330000430908666
+    },
+    {
+      "seed": 55,
+      "reference_swd": 0.12594210734776431
+    }
+  ],
+  "metrics": "Coordinate RMSE; population trace-of-covariance estimated by sample variance ddof=1."
+}
