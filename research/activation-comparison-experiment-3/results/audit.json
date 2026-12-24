@@ -1,0 +1,12 @@
+{
+  "planned_runs": 240,
+  "completed_runs": 240,
+  "failed_runs": 0,
+  "checkpoint_rows": 960,
+  "max_hessian_symmetry_error": 1.1102230246251565e-16,
+  "max_hessian_fd_error": 1.0109829640114754e-11,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "matplotlib": "3.10.8"
+}

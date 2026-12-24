@@ -1,0 +1,4 @@
+sigmoid: scalar first error=1.811e-12; second error=1.635e-12; directional loss gradient error=3.816e-12; HVP error=3.704e-12
+relu: scalar first error=6.551e-12; second error=0.000e+00; directional loss gradient error=9.070e-12; HVP error=5.251e-12
+softplus: scalar first error=2.214e-11; second error=1.811e-12; directional loss gradient error=1.505e-12; HVP error=2.302e-12
+All NumPy checks passed.
