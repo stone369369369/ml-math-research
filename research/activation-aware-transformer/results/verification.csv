@@ -1,0 +1,10 @@
+check,activation,error,tolerance
+quadratic_largest_ritz,none,4.440892098500626e-16,1e-10
+gradient_directional,gelu,1.5119683283160157e-11,1e-08
+hvp_centered_difference,gelu,1.4097696330194952e-11,1e-07
+hvp_symmetry,gelu,5.204170427930421e-18,1e-10
+lanczos_top_absolute_error,gelu,6.661338147750939e-16,0.001
+gradient_directional,tanh,5.194192298496603e-12,1e-08
+hvp_centered_difference,tanh,7.86498157639816e-12,1e-07
+hvp_symmetry,tanh,8.673617379884035e-19,1e-10
+lanczos_top_absolute_error,tanh,2.220446049250313e-15,0.001

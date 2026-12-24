@@ -1,0 +1,10 @@
+gelu 0
+gelu 1
+gelu 2
+gelu 3
+gelu 4
+tanh 0
+tanh 1
+tanh 2
+tanh 3
+tanh 4

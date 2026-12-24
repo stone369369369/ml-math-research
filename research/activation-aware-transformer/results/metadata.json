@@ -1,0 +1,22 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "parameters": 320,
+  "steps": 100,
+  "probe_period": 8,
+  "lanczos_steps": 10,
+  "eta_max": 2.0,
+  "alpha": 1.4,
+  "gamma": 3.0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_n": 96,
+  "test_n": 256
+}

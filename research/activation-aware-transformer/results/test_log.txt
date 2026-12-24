@@ -1,0 +1,8 @@
+test_controller (test_experiment.Tests.test_controller) ... ok
+test_derivatives_and_spectrum (test_experiment.Tests.test_derivatives_and_spectrum) ... ok
+test_negative_eigenvalues (test_experiment.Tests.test_negative_eigenvalues) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.539s
+
+OK
