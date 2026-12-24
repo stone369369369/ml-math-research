@@ -1,0 +1,34 @@
+{
+  "dataset": "digits",
+  "epochs": 8,
+  "width": 32,
+  "batch": 128,
+  "lr": 0.03,
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "depths": [
+    2,
+    8,
+    16
+  ],
+  "activations": [
+    "sigmoid",
+    "tanh",
+    "relu",
+    "gelu",
+    "silu"
+  ],
+  "initializations": [
+    "xavier",
+    "he",
+    "orthogonal"
+  ],
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "runtime_seconds": 19.831311559999904,
+  "digit_split": "fixed stratified 80/20 then train/validation 80/20",
+  "transformer_executed": true
+}
