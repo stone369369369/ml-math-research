@@ -160,6 +160,611 @@ Proof: differentiate p-y with respect to w to obtain $p(1-p)x$, then use the out
 
 中文：先建立双精度解析基准，再进行精度压力测试、受控链式传播、有限差分和配对训练。固定训练预算，保存逐层数据与每个随机种子结果。没有根据最终测试准确率筛选或删除种子。
 
+#### 5.1.1 Step 1 — Define the experimental grid and derive the saturation boundary | 建立实验网格与推导饱和阈值
+
+**Input and controlled variables.** The scalar grid is
+$$
+\mathcal Z=\{-40,-20,-10,-5,0,5,10,20,40\},\quad
+\mathcal D=\{\mathrm{FP16},\mathrm{FP32},\mathrm{FP64}\}.
+$$
+We evaluate the Cartesian product, so the precision experiment contains $9\times3=27$ rows. All integer inputs on this grid are exactly representable in the three formats; the comparison isolates arithmetic differences at these inputs rather than error introduced by quantizing a nonrepresentable input. The original seven points are retained, with ±40 added for stress testing.
+
+Define $p=\sigma(z)$ and $d(z)=p(1-p)$. Differentiate the reciprocal using the chain rule:
+$$
+\begin{aligned}
+p&=(1+e^{-z})^{-1},\\
+d(z)&=-(1+e^{-z})^{-2}(-e^{-z})\\
+&=\frac{e^{-z}}{(1+e^{-z})^2}
+=p(1-p).
+\end{aligned}
+$$
+Completing the square yields
+$$
+d(z)=\tfrac14-(p-\tfrac12)^2.
+$$
+Because $0<p<1$, the maximum $1/4$ is attained uniquely at $p=1/2$, hence at $z=0$. The operational low-slope threshold is $\tau=0.01$. Its units are slope, not probability or loss.
+
+**Derive the boundary rather than choose arbitrary z.**
+$$
+\begin{aligned}
+p(1-p)&=0.01\\
+p^2-p+0.01&=0\\
+p_{\pm}&=\frac{1\pm\sqrt{1-4(0.01)}}{2}\\
+&=\frac{1\pm\sqrt{0.96}}{2}\\
+p_-&\approx0.0101020514,\quad p_+\approx0.9898979486.
+\end{aligned}
+$$
+Inverting the sigmoid gives $z=\ln[p/(1-p)]$. The two symmetric boundaries are
+$$
+\begin{aligned}
+z_*&=\ln\left(\frac{0.9898979486}{0.0101020514}\right)\\
+&=4.5848633391,\\
+d(z)<0.01&\iff |z|>4.5848633391.
+\end{aligned}
+$$
+Consequently z=±5 is classified as low slope, whereas z=0 is not. The threshold is a reporting convention and is fixed across runs.
+
+The reference is $\hat d_{64}(z)=q/(1+q)^2$ with $q=\exp(-|z|)$ evaluated in float64. This provides a consistent numerical baseline, not an arbitrary-precision or exact symbolic oracle.
+
+**中文推导：** 固定 9 个输入与 3 种精度，共 27 个组合。首先通过链式法则求一阶导数，再通过配方法证明最大值为 0.25。将低斜率阈值 0.01 代入二次方程，得到两个概率边界，再使用反 Sigmoid（logit）反解出临界输入 ±4.5848633391。这意味着 z=±5 已满足实验的低斜率判定，而 z=0 不满足。此阈值事先固定，不依据实验结果事后调整。
+
+**Implementation:** sigmoid(), slope(), scalar() in experiment.py; step_1 in results/methodology_audit.json.
+
+#### 5.1.2 Step 2 — Derive stable arithmetic and calculate precision errors | 稳定数值计算与误差推导
+
+For $z\geq0$, let $q=e^{-z}$. Then
+$$
+p=\frac1{1+q},\qquad1-p=\frac{q}{1+q},
+\qquad p(1-p)=\frac{q}{(1+q)^2}.
+$$
+For $z<0$, let $q=e^z$. Then $p=q/(1+q)$ and $1-p=1/(1+q)$. The same derivative expression results. Therefore
+$$
+\boxed{d_{\rm stable}(z)=\frac{\exp(-|z|)}{[1+\exp(-|z|)]^2}}.
+$$
+Although identical in exact real arithmetic, the two formulas round intermediate quantities differently on a computer.
+
+**Worked calculation A — z=5 in float64.**
+$$
+\begin{aligned}
+q&=e^{-5}=0.0067379470,\\
+1+q&=1.0067379470,\\
+p&=1/1.0067379470=0.9933071491,\\
+d&=\frac{0.0067379470}{1.0135212939}
+=0.00664805667079.
+\end{aligned}
+$$
+The product expression uses $1-p=0.0066928509$ and yields the same result to the displayed digits.
+
+**Worked calculation B — actual FP32 row at z=20.** Here
+$$
+q=e^{-20}\approx2.0611536224\cdot10^{-9}.
+$$
+The binary32 spacing immediately above 1 is $2^{-23}\approx1.19209\cdot10^{-7}$. Under ordinary round-to-nearest arithmetic, the half-spacing is $2^{-24}\approx5.96046\cdot10^{-8}$. Because $q$ is smaller than half this spacing, $1+q$ rounds to 1. Thus:
+$$
+\hat p_{32}=1,\quad d_{\rm product}=1(1-1)=0.
+$$
+But $q$ itself is representable to FP32 precision as a small nonzero number, and the stable expression retains it:
+$$
+d_{\rm stable,32}=2.06115369216775\cdot10^{-9}.
+$$
+The archived float64 reference is $2.061153613941849\cdot10^{-9}$. For each formula the absolute and relative errors are
+$$
+E_{\rm abs}=|d_{\rm computed}-\hat d_{64}|,\qquad
+E_{\rm rel}=\frac{E_{\rm abs}}{|\hat d_{64}|}.
+$$
+The product's absolute error is the entire reference value; relative error is exactly 1 (100%). For the stable form,
+$$
+\begin{aligned}
+E_{\rm abs}&\approx7.82259\cdot10^{-17},\\
+E_{\rm rel}&=\frac{7.82259\cdot10^{-17}}{2.06115361394\cdot10^{-9}}
+\approx3.79525\cdot10^{-8}.
+\end{aligned}
+$$
+That is approximately $0.00000379525\%$ relative error. These are **recomputed archived values**, not arbitrary precision estimates.
+
+At z=20 in FP16 the exponential itself underflows to zero: the smallest positive subnormal is $2^{-24}$, and $q<2^{-25}$, half that spacing. Both slope expressions therefore return zero in this experiment. Algebraic rearrangement can avoid subtraction cancellation but cannot always avoid representational underflow.
+
+**中文推导：** 正负输入分别改写，最终得到稳定导数公式。在 FP32 的 z=20 情况下，概率由于舍入等于 1，直接计算 p(1-p) 得到 0，造成 100% 相对误差。稳定公式在相同精度保留非零指数项，使相对误差下降至约 $3.79525\times10^{-8}$。但 FP16 的指数项本身下溢，稳定公式也不能恢复已经丢失的信息。数学上的非零极小导数与计算机中的精确零必须分开。
+
+**Implementation:** scalar(); results/scalar_precision.csv; step_2 in the audit.
+
+#### 5.1.3 Step 3 — Derive central finite differences and verify all parameter gradients | 中心有限差分与全部参数梯度验证
+
+**First-order difference.** For a smooth scalar function f, Taylor expansion around z gives
+$$
+\begin{aligned}
+f(z+h)&=f(z)+hf'(z)+\tfrac{h^2}{2}f''(z)+\tfrac{h^3}{6}f'''(z)+O(h^4),\\
+f(z-h)&=f(z)-hf'(z)+\tfrac{h^2}{2}f''(z)-\tfrac{h^3}{6}f'''(z)+O(h^4).
+\end{aligned}
+$$
+Subtract the two expansions: constant and quadratic terms cancel. For a sufficiently smooth f, division by 2h gives the central difference $[f(z+h)-f(z-h)]/(2h)=f'(z)+O(h^2)$. Applying the same operator to the analytically computed d(z) approximates the second derivative of σ. Independently, the product rule yields
+$$
+\sigma''(z)=d(z)(1-2\sigma(z)).
+$$
+
+**Actual numerical trace at z=5, h=0.00001.**
+
+| Operation | Recomputed value |
+|---|---:|
+| σ(5+h) | 0.9933072155559538 |
+| σ(5−h) | 0.9933070825948204 |
+| d(5+h) | 0.006647991080431635 |
+| d(5−h) | 0.0066481222617869595 |
+
+$$
+\begin{aligned}
+d_{\rm FD}(5)&=
+\frac{0.9933072155559538-0.9933070825948204}{0.00002}\\
+&\approx0.00664805667183,\\
+d_{\rm analytic}(5)&=0.00664805667079,\\
+|d_{\rm FD}-d_{\rm analytic}|&\approx1.04\cdot10^{-12}.
+\end{aligned}
+$$
+For the second derivative,
+$$
+\begin{aligned}
+\sigma''_{\rm FD}(5)
+&=\frac{0.006647991080431635-0.0066481222617869595}{0.00002}\\
+&\approx-0.00655906776622,\\
+\sigma''_{\rm analytic}(5)
+&=0.00664805667079[1-2(0.9933071490757153)]\\
+&\approx-0.00655906776632.
+\end{aligned}
+$$
+The difference is approximately $1.01\cdot10^{-13}$. The code evaluates first and second derivatives on 401 grid points, $z_i=-20+0.1i$, for i=0,…,400. It does not merely verify a single favorable point.
+
+**Independent parameter perturbation.** For vector parameters θ and coordinate basis vector $e_j$,
+$$
+\frac{\partial\mathcal L}{\partial\theta_j}\approx
+\frac{\mathcal L(\theta+he_j)-\mathcal L(\theta-he_j)}{2h}.
+$$
+Both evaluations freeze every other parameter and use identical data and labels. The separately initialized network has widths 3→3→3→1. Its parameter count is
+$$
+(3\cdot3+3)+(3\cdot3+3)+(3\cdot1+1)=28.
+$$
+Every one of these 28 coordinates is checked. Example: the actual first weight $W_{1,00}=0.08333415809261482$ (zero-based array indices) is perturbed by ±1e-5.
+
+$$
+\begin{aligned}
+\mathcal L_+&=0.7279775207330228,\\
+\mathcal L_-&=0.7279775518619164,\\
+g_{\rm FD}&=(\mathcal L_+-\mathcal L_-)/(2h)\\
+&=-0.00155644467869642,\\
+g_{\rm backprop}&=-0.00155644467901602.
+\end{aligned}
+$$
+The absolute discrepancy is about $3.20\cdot10^{-13}$. The worst errors across the full tests are 1.27819e-11, 4.60561e-12, and 1.03315e-11, respectively, all below 1e-9. This is an absolute-tolerance test; relative accuracy can still be poor in extreme tails. A finite-difference check may be affected by roundoff if h becomes too small.
+
+**中文推导：** 对 z+h 与 z−h 做泰勒展开，相减后消去偶数阶项，再除以 2h，获得二阶精度的中心有限差分公式。二阶导数通过对解析一阶导数再做中心差分验证。对于网络的 28 个参数，一次只修改一个权重或偏置，重新计算前向损失，恢复原参数后与手工反向传播计算结果比较。上述微小误差来自实际执行的数值验证。
+
+**Implementation:** experiment.test(); methodology_calculations.py recomputes the worked coordinate and every original test.
+
+#### 5.1.4 Step 4 — Enforce a controlled preactivation and derive the deep gradient trajectory | 控制每层输入与推导深度梯度轨迹
+
+To isolate depth and local slopes, define the scalar system
+$$
+h_l=\sigma(ah_{l-1}+b_l),\quad h_0=x_*,\quad l=1,\ldots,L.
+$$
+We require $z_l=ah_{l-1}+b_l=z_*$ at the chosen operating point. Solve the first equation for its bias, $b_1=z_*-ax_*$. Since $h_1=\sigma(z_*)$, solving the second equation gives $b_2=z_*-a\sigma(z_*)$. By induction the same latter bias enforces the target at every later layer. **The resulting biases are constants during differentiation; they are not updated as a function of a perturbed input.**
+
+Let $x_*=1$, $a=4$, $z_*=5$ and $L=8$:
+$$
+\begin{aligned}
+b_1&=5-4(1)=1,\\
+h_1&=\sigma(4+1)=0.9933071490757153,\\
+b_{l\ge2}&=5-4(0.9933071490757153)\\
+&=1.026771403697139,\\
+z_2&=4(0.9933071490757153)+1.026771403697139=5.
+\end{aligned}
+$$
+Differentiate one layer:
+$$
+\frac{\partial h_l}{\partial h_{l-1}}
+=d(z_l)\frac{\partial z_l}{\partial h_{l-1}}
+=a\,d(z_l).
+$$
+The chain rule then gives exactly, at the controlled point,
+$$
+\frac{\partial h_2}{\partial h_0}=[a d(z_*)]^2,\qquad
+\frac{\partial h_L}{\partial h_0}=[a d(z_*)]^L.
+$$
+Numerically:
+$$
+\begin{aligned}
+r&=4(0.006648056670790156)=0.026592226683160625,\\
+\log_{10}(r^8)&=8\log_{10}r=-12.601962366192474,\\
+r^8&=10^{-12.601962366192474}=2.50056203862\cdot10^{-13}.
+\end{aligned}
+$$
+The audit explicitly propagates eight forward layers with the constant biases, multiplies the eight local derivatives, and checks the product against the archived closed-form sweep. The original sweep covers 5 values of z, 3 weight values, and 6 depths, giving 90 rows.
+
+When z*=0, d=0.25. For a=4 we obtain $r=1$ and for a=8 we get $r=2$, illustrating why bounded activation derivatives alone do not prove all gradients vanish. A weight gain in the scalar chain is not the same as the spectral norm of an MLP matrix.
+
+**中文推导：** 通过求解各层偏置方程使预激活值始终为 5，再利用链式法则将单层梯度乘积扩展到 8 层。本例单层因子只有 0.0265922，八层后约 $2.50056\times10^{-13}$。实际审计再次按层计算前向传播和局部导数连乘，并与归档的闭式计算结果对比。固定偏置再求导这一条件十分关键。
+
+**Implementation:** chain(), results/scalar_chain.csv, audit step_4.
+
+#### 5.1.5 Step 5 — Generate the matched classification dataset | 配对数据生成与标签计算
+
+For each seed s, NumPy first samples a $512\times16$ matrix $X$ with independent standard-normal entries, then draws a teacher $u\in\mathbb R^{16}$. Normalize:
+$$
+v=\frac{u}{\|u\|_2},\qquad
+\|u\|_2=\sqrt{\sum_{j=1}^{16}u_j^2}.
+$$
+This gives $\|v\|_2^2=u^Tu/\|u\|_2^2=1$. Define the deterministic label according to the teacher hyperplane (no label noise):
+$$
+m_i=x_i^Tv=\sum_{j=1}^{16}x_{ij}v_j,\quad
+y_i=\begin{cases}1&m_i>0\\0&m_i\le0.\end{cases}
+$$
+The first 256 samples are training data; the remaining 256 are held out. All activation, gain, bias and depth conditions within a seed use these same data, teacher and split.
+
+**Worked example — actual first training sample, seed 11.** This seed generates $\|u\|_2=4.215127060979692$ and the first four normalized teacher components and input features below. The other 12 components are included in the actual dot product.
+
+| j (zero-based) | $x_{0j}$ | $v_j$ |
+|---:|---:|---:|
+| 0 | 0.0341927673 | 0.3387957007 |
+| 1 | 1.3597475403 | 0.0603198844 |
+| 2 | 1.2247210786 | 0.2232553285 |
+| 3 | -0.5103070768 | 0.2109727727 |
+
+$$
+\begin{aligned}
+\sum_{j=0}^{3}x_{0j}v_j
+&\approx (0.0341927673)(0.3387957007)\\
+&+(1.3597475403)(0.0603198844)\\
+&+(1.2247210786)(0.2232553285)\\
+&+(-0.5103070768)(0.2109727727)\\
+&=0.2593687849,\\
+\sum_{j=4}^{15}x_{0j}v_j&=-0.7598044481,\\
+m_0&=0.2593687849-0.7598044481\\
+&=-0.5004356633<0,\quad y_0=0.
+\end{aligned}
+$$
+The train set contains 117 positive labels, 139 negatives; test has 135 positives, 121 negatives in seed 11. The exact split is reproduced by the audit. We do not balance labels by resampling; each condition sees the original generated samples. Data seed s, hidden weight seed s+10000, and output readout seed s+20000 are separate deterministic streams.
+
+**中文推导：** 先生成特征矩阵和教师向量，再用 L2 范数归一化教师向量。每个标签来自特征与教师向量的内积符号。在 seed=11 的真实首个样本中，内积为 −0.5004356633，故标签为 0。所有同一 seed 的模型使用完全相同的训练数据、测试数据和教师；不通过重新抽样人为平衡类别。
+
+**Implementation:** data(seed); audit step_5.
+
+#### 5.1.6 Step 6 — Design the factorial initialization and count runs | 初始化公式与全因子实验配置
+
+For width n=16, define a base matrix $A_l$ with iid N(0,1) entries. For hidden gain g,
+$$
+W_l(g)=\frac{g}{\sqrt n}A_l.
+$$
+From $\mathbb E[A_{ij}]=0,\ \mathrm{Var}(A_{ij})=1$:
+$$
+\mathbb E[W_{ij}]=0,\quad
+\mathrm{Var}(W_{ij})=\frac{g^2}{16},\quad
+\mathrm{SD}(W_{ij})=\frac g4.
+$$
+For g=1, variance=0.0625 and SD=0.25; for g=4, variance=1 and SD=1. These are properties of the initialization distribution, not measurements of each finite matrix's entries. The hidden biases are either all 0 or all 5. The readout uses its own Gaussian stream and scale $1/\sqrt{16}$ with zero bias, regardless of hidden gain.
+
+Example with an actual initialized element, seed 11, depth 2:
+$$
+A_{1,00}=4(-0.0986215069166)\approx-0.3944860276665,
+$$
+$$
+W_{1,00}(1)=-0.0986215069166,\quad
+W_{1,00}(4)=4W_{1,00}(1)=-0.3944860276665.
+$$
+The readout weight $W_{3,00}=-0.284942904103731$ is unchanged. At the same first sample, the original first-unit dot product is 0.4688267961471357. Compare the four treatment cells at that initial layer:
+$$
+\begin{array}{c|c}
+(g,\beta)&z_{1,00}=g(0.4688267961471357)+\beta\\\hline
+(1,0)&0.4688267961\\
+(4,0)&1.8753071846\\
+(1,5)&5.4688267961\\
+(4,5)&6.8753071846
+\end{array}
+$$
+The last two exceed the sigmoid threshold 4.5848633391 at this single unit. This illustrates the intervention; it does not guarantee that the entire network is saturated, since later activations change with the intervention.
+
+| Condition | Activation | Hidden gain | Hidden bias |
+|---|---|---:|---:|
+| A | sigmoid | 1 | 0 |
+| B | sigmoid | 4 | 0 |
+| C | sigmoid | 1 | 5 |
+| D | sigmoid | 4 | 5 |
+| E | tanh comparison | 1 | 0 |
+
+Three depths × five conditions × five seeds = 75 training runs. The first four cells form the 2×2 factorial; tanh is an additional comparison and not included in the interaction. Same-seed matrices are paired across common layers (scaled by the condition); changing activation may produce different hidden activations even with identical parameters. Tanh changes centering, output range and derivative scale as well as saturation, so it is not a one-property control.
+
+**中文推导：** 由标准正态矩阵乘以 g/√16 得到初始化权重。标准差分别为 0.25 和 1；配对实验使用相同的基础矩阵而非重新抽取随机权重，因此增益 4 对应于原来的 4 倍权重。偏置加 5 改变预激活值。4 个 Sigmoid 组合形成全因子设计，另加 1 个 tanh 对照，总计 75 次实验。
+
+**Implementation:** init(); audit step_6.
+
+#### 5.1.7 Step 7 — Forward pass, BCE derivation, backward pass and simultaneous SGD update | 完整前向传播、损失推导、反向传播和参数更新
+
+The trained network uses row-vector batch notation. In the following actual numerical trace, seed=11, depth=2, gain=1, bias=0, sigmoid, checkpoint 0, batch B=256, and learning rate 0.1. Indices 00 refer to row 0, column 0. It is a trace of the existing training configuration, not a separate training run or a toy network.
+
+**A. Forward propagation with intermediate dot products.**
+$$
+H_0=X,\quad Z_1=XW_1+b_1,\quad H_1=\sigma(Z_1),\quad
+Z_2=H_1W_2+b_2,\quad H_2=\sigma(Z_2).
+$$
+Shapes: X, Z1, H1, Z2, H2 are 256×16, hidden W matrices are 16×16, hidden biases 1×16. The 16×1 readout gives $T=H_2W_3+b_3$, shape 256×1.
+
+For the first sample, first hidden unit, split the 16-term dot product into the first 4 and last 12 terms:
+$$
+\begin{aligned}
+Z_{1,00}
+&=\sum_{j=0}^{3}X_{0j}W_{1,j0}
++\sum_{j=4}^{15}X_{0j}W_{1,j0}+0\\
+&=-0.4480266961463693+0.916853492293505\\
+&=0.4688267961471357,\\
+H_{1,00}&=\frac1{1+\exp(-0.4688267961471357)}\\
+&=0.6151060372107056,\\
+d_{1,00}&=0.6151060372107056(1-0.6151060372107056)\\
+&=0.23675060019764768.
+\end{aligned}
+$$
+All 16 components of H1 feed the next layer:
+$$
+\begin{aligned}
+Z_{2,00}&=0.173012459084517-0.10827086925658591\\
+&=0.06474158982793118,\\
+H_{2,00}&=0.5161797464369332,\\
+d_{2,00}&=0.5161797464369332(1-0.5161797464369332)\\
+&=0.24973821580523659,\\
+t_0&=-0.20230399837077165+0.003084511129349593\\
+&=-0.19921948724142208,\\
+p_0&=\sigma(t_0)=0.4503592000352929.
+\end{aligned}
+$$
+The partial sums shown are real intermediate matrix-product quantities recomputed from all components. No terms have been assumed to be zero.
+
+**B. Derive stable binary cross entropy.** For one example,
+$$
+\ell(t,y)=-y\ln p-(1-y)\ln(1-p),
+\qquad p=\frac{1}{1+e^{-t}}.
+$$
+Using $\ln p=t-\ln(1+e^t)$ and $\ln(1-p)=-\ln(1+e^t)$:
+$$
+\begin{aligned}
+\ell&=-y[t-\ln(1+e^t)]+(1-y)\ln(1+e^t)\\
+&=\ln(1+e^t)-yt.
+\end{aligned}
+$$
+For binary labels, this equals $\ln(1+e^{(1-2y)t})$, evaluated as logaddexp(0,(1−2y)t). Equivalently for signed margin m=(2y−1)t, the loss is logaddexp(0,−m). The log-sum-exp identity
+$$
+\ln(1+e^u)=\max(0,u)+\ln(1+e^{-|u|})
+$$
+avoids exponentiating a large positive value. For the first sample y=0:
+$$
+\begin{aligned}
+\ell_0&=-\ln(1-p_0)
+=-\ln(0.5496407999647071)\\
+&=0.5984903050856892.
+\end{aligned}
+$$
+The batch objective averages all 256 losses, not just this example: $\mathcal L=(1/256)\sum_i\ell_i=0.6910223856116267$ at checkpoint 0.
+
+**C. Derive output derivative; distinguish probability and logit gradients.**
+$$
+\begin{aligned}
+\frac{\partial\ell}{\partial p}
+&=-\frac yp+\frac{1-y}{1-p}=\frac{p-y}{p(1-p)},\\
+\frac{\partial p}{\partial t}&=p(1-p),\\
+\frac{\partial\ell}{\partial t}
+&=\frac{p-y}{p(1-p)}p(1-p)=p-y.
+\end{aligned}
+$$
+This identity is valid for a real finite t. For computation we use $\sigma(t)$ for y=0, $-\sigma(-t)$ for y=1, avoiding a nearly-one subtraction. Because the batch loss is a mean,
+$$
+\Delta_3=\frac{P-Y}{256}\in\mathbb R^{256\times1}.
+$$
+For the actual first sample,
+$$
+\Delta_{3,0}=\frac{0.4503592000352929-0}{256}
+=0.0017592156251378629.
+$$
+
+**D. Backpropagate through both hidden layers.** The chain rule with row-major matrices gives
+$$
+\Delta_l=(\Delta_{l+1}W_{l+1}^T)\odot d(Z_l),\quad l=2,1.
+$$
+For l=2, sample 0, hidden unit 0, the readout weight is $W_{3,00}=-0.284942904103731$:
+$$
+\begin{aligned}
+\Delta_{2,00}
+&=\Delta_{3,0}W_{3,00}d_{2,00}\\
+&=(0.0017592156251378629)(-0.284942904103731)
+(0.24973821580523659)\\
+&=-0.00012518777615644567.
+\end{aligned}
+$$
+For l=1, all 16 units of layer 2 contribute. Splitting the sum:
+$$
+\begin{aligned}
+(\Delta_2W_2^T)_{00}
+&=\sum_{j=0}^{3}\Delta_{2,0j}W_{2,0j}
++\sum_{j=4}^{15}\Delta_{2,0j}W_{2,0j}\\
+&=-0.00004005524539253683-0.00011983501227620656\\
+&=-0.00015989025766874337,\\
+\Delta_{1,00}&=(-0.00015989025766874337)
+(0.23675060019764768)\\
+&=-0.000037854114468831536.
+\end{aligned}
+$$
+Thus the gradient is formed by weight multiplication and a local activation derivative at each hidden layer. The output BCE cancellation does not cancel the hidden sigmoid slopes.
+
+**E. Deduce the weight gradient from the affine layer and calculate one coordinate.**
+Because $Z_{l,ij}=\sum_k H_{l-1,ik}W_{l,kj}+b_{l,j}$, its partial derivative with respect to $W_{l,uv}$ equals $H_{l-1,iu}$ if j=v and zero otherwise. Therefore
+$$
+\begin{aligned}
+\frac{\partial\mathcal L}{\partial W_{l,uv}}
+&=\sum_{i,j}\frac{\partial\mathcal L}{\partial Z_{l,ij}}
+\frac{\partial Z_{l,ij}}{\partial W_{l,uv}}\\
+&=\sum_iH_{l-1,iu}\Delta_{l,iv},\\
+\nabla_{W_l}\mathcal L&=H_{l-1}^T\Delta_l,\quad
+\nabla_{b_l}\mathcal L=\sum_i\Delta_{l,i,:}.
+\end{aligned}
+$$
+For the first hidden weight $W_{1,00}$ its first-sample contribution is
+$$
+X_{00}\Delta_{1,00}
+=(0.03419276725318417)(-0.000037854114468831536)
+=-1.294336925608148\cdot10^{-6}.
+$$
+The other 255 sample contributions sum to 0.002398972443790079. The actual full-batch gradient is
+$$
+g_{W_{1,00}}=-0.000001294336925608148+0.002398972443790079
+=0.0023976781068644716.
+$$
+The bias gradient $g_{b_{1,0}}=\sum_{i=0}^{255}\Delta_{1,i0}=0.00032409097511016625$. Note that Δ3 already contains the factor 1/256; no additional batch-size division is needed.
+
+**F. Simultaneous SGD parameter update.**
+$$
+\begin{aligned}
+W_{1,00}^{(1)}&=W_{1,00}^{(0)}-\eta g_{W_{1,00}}\\
+&=-0.09862150691662493-0.1(0.0023976781068644716)\\
+&=-0.09886127472731138,\\
+b_{1,0}^{(1)}&=0-0.1(0.00032409097511016625)\\
+&=-0.000032409097511016625.
+\end{aligned}
+$$
+Apply the same operation to every element of every weight and bias array, using gradients computed entirely at the old parameter vector. Recompute the batch loss at the new vector:
+$$
+\mathcal L^{(1)}=0.6907275354460449,
+\quad\mathcal L^{(1)}-\mathcal L^{(0)}\approx-0.000294850166.
+$$
+These two losses match checkpoints 0 and 1 in the archived training CSV. A lower loss on this step does not imply monotone loss over all possible models, learning rates and steps.
+
+For each run, repeat the full-batch update 150 times; checkpoint 0 is before any update, checkpoints 1,10,50,150 are after the stated number of updates. There are 151 forward/backward evaluations in the loop (including the final diagnostic without a subsequent update), but exactly 150 SGD updates.
+
+**中文推导：** 本例采用真实 seed=11、两层隐藏层的首个训练样本。先计算两次矩阵乘法及激活值，再计算 logit、概率和 BCE 损失。用链式法则证明输出误差为 p−y，批平均后除以 256；从输出层向隐藏层倒序传播，每次先乘权重转置再乘激活函数导数。权重梯度由样本激活转置与误差矩阵相乘得到，偏置梯度沿样本维度求和。实际演示首个权重如何将 256 个样本的贡献相加并执行 SGD，最后重新前向计算验证一步更新前后的批损失，与原始 CSV 一致。其余权重使用同样的公式同步更新。
+
+**Implementation:** forward(), objective(), gradient(), train(); audit step_7.
+
+#### 5.1.8 Step 8 — Derive and calculate layer and held-out diagnostics | 逐层指标和测试集指标的实际计算
+
+For layer l we store each diagnostic from its B×n preactivation matrix. There are $Bn=256(16)=4096$ entries per hidden layer. Define
+$$
+\begin{aligned}
+\mu_l&=\frac{1}{Bn}\sum_{i,j}Z_{l,ij},\\
+RMS_l&=\sqrt{\frac1{Bn}\sum_{i,j}Z_{l,ij}^2},\\
+\bar d_l&=\frac1{Bn}\sum_{i,j}d(Z_{l,ij}),\\
+S_l&=\frac1{Bn}\sum_{i,j}\mathbf 1[d(Z_{l,ij})<0.01].
+\end{aligned}
+$$
+RMS is the square root of mean squared preactivation, not its standard deviation; it does not subtract μ. For the run traced above, layer 1 at checkpoint 0, the actual sums are -60.08799664403984, 4228.438413054486, and 851.1627164724252 respectively. Substitute:
+$$
+\begin{aligned}
+\mu_1&=-60.08799664403984/4096=-0.0146699210557,\\
+RMS_1&=\sqrt{4228.438413054486/4096}=1.01603818675,\\
+\bar d_1&=851.1627164724252/4096=0.207803397576,\\
+S_1&=0/4096=0.
+\end{aligned}
+$$
+For the whole hidden network, $\bar S=L^{-1}\sum_l S_l$. Equal width implies this equals the fraction of low-slope entries among all $LBn$ entries. For an actual gain-1, bias-5, depth-16 sigmoid run, seed 11, initialization:
+$$
+LBn=16(256)(16)=65536,\quad
+\bar S=42812/65536=0.65325927734375.
+$$
+This is 65.3259% of all hidden-layer preactivation locations in this seed's training batch, not 65.3259% of parameters.
+
+Weight gradients are matrices. Their Frobenius norms and first/last hidden ratio are
+$$
+G_l=\sqrt{\sum_{u,v}(\nabla_{W_l}\mathcal L)_{uv}^2},\quad R=G_1/G_L.
+$$
+For the depth-2 baseline trace,
+$$
+\begin{aligned}
+G_1&=\sqrt{0.0003673323982548652}=0.019165917621,\\
+G_2&=0.0185816495163,\\
+R&=0.019165917621/0.0185816495163=1.03144328517.
+\end{aligned}
+$$
+Both absolute norms and ratio are necessary. A large quotient alone is not evidence of healthy gradients if its denominator is very small. Here last refers to the last hidden layer, not the output readout. A zero denominator produces an undefined ratio, not a substituted zero.
+
+Classification at the fixed decision threshold is $\hat y_i=\mathbf1[t_i\ge0]$; this is equivalent to probability ≥0.5 because sigmoid is increasing. On the 256 held-out examples in the traced initialization, 121 predictions are correct:
+$$
+Acc_{\rm test}=121/256=0.47265625=47.265625\%.
+$$
+The actual mean test BCE at this checkpoint is 0.7097476258065771. Test evaluation does not affect training updates. Repeating the same diagnostics for every seed and checkpoint yields 375 run-level rows and 3,250 layer records.
+
+**中文推导：** 对预激活矩阵计算均值、均方根、平均导数和低斜率比例。注意 RMS 与标准差的区别；低斜率比例统计的是样本—神经元位置，不是权重数量。梯度范数需对权重矩阵的全部梯度平方求和后开根号，再计算首层和最后隐藏层的比值。测试准确率=分类正确数/测试样本数，测试集不参与梯度更新。上述指标均已逐层记录并和 CSV 对照。
+
+**Implementation:** train(); results/layer_diagnostics.csv and training_runs.csv; audit step_8.
+
+#### 5.1.9 Step 9 — Derive paired contrasts, factorial interaction, mean, SD and median | 配对差值、交互项与描述性统计
+
+For a fixed depth, checkpoint and seed, denote the four sigmoid cell values by A=M(1,0), B=M(4,0), C=M(1,5), D=M(4,5). Holding the other factor fixed gives gain effect B−A at bias 0 and D−C at bias 5. Subtract these two effects:
+$$
+I=(D-C)-(B-A)=D-B-C+A.
+$$
+This difference-in-differences is zero for an additive cell pattern on the measured scale. A negative value says the gain effect is smaller at bias 5 than at bias 0; it does not by itself mean that gain is desirable. Compute I for each seed **before** aggregating; treating paired rows as independent would misrepresent variability.
+
+The following are actual small-slope fractions for depth 16 at initialization, recomputed from the archived training CSV:
+
+| Seed | A | B | C | D | I = D−B−C+A |
+|---:|---:|---:|---:|---:|---:|
+| 11 | 0 | 0.09925842 | 0.65325928 | 0.55696106 | -0.19555664 |
+| 23 | 0 | 0.06245422 | 0.68139648 | 0.57435608 | -0.16949463 |
+| 37 | 0 | 0.07960510 | 0.68254089 | 0.56509399 | -0.19705200 |
+| 53 | 0 | 0.06864929 | 0.62786865 | 0.51770020 | -0.17881775 |
+| 71 | 0 | 0.06210327 | 0.68946838 | 0.54696655 | -0.20460510 |
+
+For seed 11, $I_{11}=0.5569610595703125-0.0992584228515625-0.65325927734375+0=-0.195556640625$. That is −19.5557 percentage points. Across all five seeds,
+$$
+\begin{aligned}
+\bar I&=\frac{-0.19555664-0.16949463-0.19705200-0.17881775-0.20460510}{5}\\
+&=-0.189105224609375,\\
+s_I&=\sqrt{\frac{\sum_{s=1}^{5}(I_s-\bar I)^2}{5-1}}\\
+&=\sqrt{0.0008354258723556995/4}=0.01445186728727208.
+\end{aligned}
+$$
+The mean interaction is −18.9105 percentage points and the sample SD 1.4452 percentage points. The median is the third of the five sorted values, −0.195556640625. The original paired_ablation.csv includes mean and SD of the three pre-specified contrasts; the audit additionally computes this illustrative median. These are descriptive statistics, not confidence intervals or p-values.
+
+**Final held-out accuracy example.** Depth=16, sigmoid gain=1, bias=0 after 150 updates. The raw seed-level accuracies are 0.47265625, 0.5078125, 0.4765625, 0.5, 0.5234375 (in seed order).
+$$
+\begin{aligned}
+\bar A&=(0.47265625+0.5078125+0.4765625+0.5+0.5234375)/5\\
+&=0.49609375,\\
+s_A&=\sqrt{\sum_s(A_s-0.49609375)^2/4}\\
+&=0.02139541240254555.
+\end{aligned}
+$$
+Sorted accuracies have median 0.5. Report final mean 49.6094%, SD 2.1395 percentage points and median 50%. The sample SD describes inter-seed variability; no null-hypothesis test is performed, and outcomes across unrelated tasks have not been sampled.
+
+**中文推导：** 在同一随机种子下先求增益差值与偏置差值，再通过差分中的差分推导交互项 D−B−C+A。以第一个种子为例，交互项为 −0.19555664，意味着增益效应在偏置 5 时比在偏置 0 时低 19.5557 个百分点。五个配对交互项求均值与样本标准差得到 −18.9105±1.4452 个百分点；该 ± 表示描述性标准差，不是置信区间。再从五个实际测试准确率推导均值、标准差与中位数，全部与归档数据一致。
+
+**Implementation:** aggregate() and paired(); summary.csv; paired_ablation.csv; audit step_9.
+
+#### 5.1.10 Step 10 — Reconstruct visualizations, validate counts and qualify conclusions | 可视化复现与科研验收
+
+Each figure quantity has a defined source:
+- Panel A: the theoretical σ(z) and d(z) evaluated on a dense plotting grid. Their scalar checkpoints are verified by the 27-row precision sweep.
+- Panel B: for a unit-weight scalar chain, compute $L\log_{10}(d(z))$; plotting depth is a dense integer grid derived from the same analytic equation, not new MLP training.
+- Panel C: query summary.csv at step=0 for the median G1 for each depth and condition. For depth=16, sigmoid (1,0), the plotted point is $1.3929432063396307\times10^{-11}$, displayed on a logarithmic vertical axis.
+- Panel D: query summary.csv at step=150 for $100\bar A$ with error bar of $100s_A$. For the above depth-16 baseline, y=49.609375% and descriptive error bar ±2.139541 percentage points. These bars do not indicate confidence intervals.
+
+The data integrity checks follow from the specified experimental design:
+
+| Archived dataset | Count calculation | Actual rows |
+|---|---:|---:|
+| Scalar precision | 9×3 | 27 |
+| Controlled chain | 5×3×6 | 90 |
+| Training checkpoints | 75 runs×5 checkpoints | 375 |
+| Layer diagnostics | (2+8+16)×5 conditions×5 seeds×5 checkpoints | 3,250 |
+| Summary | 3 depths×5 conditions×5 checkpoints | 75 |
+| Paired ablation | 3 depths×2 checkpoints×4 metrics×3 contrasts | 72 |
+
+A completeness check confirms these row counts. Run experiment.test() again to verify derivatives, then recompute the examples in this section using:
+~~~bash
+OPENBLAS_NUM_THREADS=1 python methodology_calculations.py
+python plot_results.py
+~~~
+The audit code independently regenerates selected inputs, derivatives, one actual SGD update and layer metrics, compares them to the archived numerical outputs, reaggregates paired results, and writes results/methodology_audit.json. The original experiment artifacts are not overwritten by this audit. plot_results.py regenerates the figure from the original summary file. To regenerate all original training rows, run experiment.py first, as described in the reproduction instructions below.
+
+The required logic is: **mathematical identity → numerical substitution → actual code operation → archived result → qualified inference**. Claims about tail gradients must distinguish analytical attenuation, finite-precision arithmetic, and training behavior. Only the measured synthetic task and controlled cases support the empirical conclusions; no additional Transformer training or PyTorch run is implied by this methodology expansion.
+
+**中文验收：** 图中每一个点都对应实际数据或明确的解析计算。检查 6 种数据表的记录数、逐项复算上述数学推导、验证实际训练中的参数更新，并从原始数据重新求统计量。新增审计脚本输出独立的 JSON 复算记录，不覆盖原来的实验结果。由理论到数值、由数值到代码、由代码到归档结果，最后才进行带局限性的研究解释。
+
+**Audit status:** PASS. See [methodology_calculations.py](methodology_calculations.py) and [results/methodology_audit.json](results/methodology_audit.json) for the reproducible intermediate values supporting all ten steps. Decimal numbers in the explanatory text are rounded for readability; the script and JSON retain the computed values.
+
+
 ### 5.2 Experiment A — reproduce scalar saturation | 标量饱和复现
 
 For z=5, the detailed numerical calculation is
@@ -467,6 +1072,7 @@ From this directory, create a Python virtual environment and run:
 python -m pip install -r requirements.txt
 OPENBLAS_NUM_THREADS=1 python experiment.py
 python plot_results.py
+python methodology_calculations.py
 # Optional independent verification, requires PyTorch:
 python verify_torch.py
 ~~~
@@ -476,6 +1082,8 @@ python verify_torch.py
 | experiment.py | Scalar precision, depth-chain sweep, manual backprop, training, tests, paired contrasts |
 | plot_results.py | Recreate the four-panel visualization |
 | verify_torch.py | Optional independent autograd check |
+| methodology_calculations.py | Recompute and verify the ten workflow calculations |
+| results/methodology_audit.json | Actual intermediate calculations and audit status |
 | results/scalar_precision.csv | All input/dtype numerical comparisons |
 | results/scalar_chain.csv | Controlled chain values |
 | results/training_runs.csv | Every seed/condition/checkpoint |
