@@ -1,0 +1,13 @@
+test_anchor (test_experiment.TestStability.test_anchor) ... ok
+test_decimal_scalar (test_experiment.TestStability.test_decimal_scalar) ... ok
+test_decimal_vector (test_experiment.TestStability.test_decimal_vector) ... ok
+test_dtypes (test_experiment.TestStability.test_dtypes) ... ok
+test_gradients_and_curvature (test_experiment.TestStability.test_gradients_and_curvature) ... ok
+test_softmax_jacobian (test_experiment.TestStability.test_softmax_jacobian) ... ok
+test_tail_and_naive_failure (test_experiment.TestStability.test_tail_and_naive_failure) ... ok
+test_training (test_experiment.TestStability.test_training) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.742s
+
+OK

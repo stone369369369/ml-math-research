@@ -1,0 +1,13 @@
+dtype,case,direct,stable
+float16,softplus(1000),inf,1e+03
+float16,"softmax([1000,1001,1002])",[nan nan nan],[0.0901 0.2448 0.6655]
+float16,"bce(1000,0)",inf,1e+03
+float16,"bce(-1000,1)",inf,1e+03
+float32,softplus(1000),inf,1000.0
+float32,"softmax([1000,1001,1002])",[nan nan nan],[0.09003057 0.24472846 0.66524094]
+float32,"bce(1000,0)",inf,1000.0
+float32,"bce(-1000,1)",inf,1000.0
+float64,softplus(1000),inf,1000.0
+float64,"softmax([1000,1001,1002])",[nan nan nan],[0.09003057 0.24472847 0.66524096]
+float64,"bce(1000,0)",inf,1000.0
+float64,"bce(-1000,1)",inf,1000.0
