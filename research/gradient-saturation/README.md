@@ -236,17 +236,611 @@ The norm is $\sqrt{20}\approx4.4721$; the singular values are $\sqrt{20}$ and 0 
 
 **Example C — Softplus and classification gradient.** For $z=-2,0,2$, derivatives are $0.119203,0.5,0.880797$. A three-layer scalar path with unit weights and these preactivations (biases can enforce them at the chosen input) yields $g_0=0.119203(0.5)(0.880797)g_3\approx0.052497g_3$. If binary classification uses logit $h_3$, predicted probability $p=0.8$ and label 1, then $g_3=p-1=-0.2$ and $g_0\approx-0.010499$. 中文：Softplus 的平滑性并不消除负向饱和造成的梯度衰减。
 
-## 5. Methodology | 方法
+## 5. Methodology | 方法：完整推导、计算与实验流程
 
-A. Compute exact layerwise Jacobians in NumPy, along with VJP norms using seeded independent unit output directions, RMS and maximum singular values, relative numerical rank, activation RMS, and rates of derivatives smaller than 0.01 or equal to zero. The latter separates numerical/exact zeros from small slopes; it is not a complete definition of saturation.
+This section connects each mathematical operation to the actual implementation in [experiment.py](experiment.py), including the distinction between the column-vector diagnostic network and the row-vector batch classifier. Worked small examples are explicitly illustrative; numerical observations in Sections 5.8–5.9 are recomputed from the archived CSV files rather than invented experiments.
 
-B. Train plain MLPs using manual backpropagation and stable log-softmax cross entropy. No skips, normalization, regularization, or momentum are included; this isolates depth and activation effects. The SGD updates are $W\leftarrow W-\eta\nabla_W\mathcal L$, $b\leftarrow b-\eta\nabla_b\mathcal L$.
+本节逐步建立数学公式、数值计算和实际代码之间的对应关系。小矩阵例题用于说明计算过程；第 5.8–5.9 节的真实数值来自原始 CSV 实验记录，不代表新执行的大规模实验。
 
-C. Compare one-factor changes against the Gaussian gain-1 zero-bias baseline at matched seeds. Separate training comparison adds He-gain ReLU. Pairing shares the initial random-number stream between conditions of same depth, not identical parameter values across gains.
+### 5.1 Research workflow and notation | 科研流程与符号
 
-D. Check activation slopes, full Jacobians and parameter gradients with central differences, $(f(x+\epsilon)-f(x-\epsilon))/(2\epsilon)$, $\epsilon=10^{-6}$. Provide an independent optional PyTorch autograd script; it was not executed because PyTorch was unavailable in the original environment.
+| Stage | Input | Computation | Recorded output |
+|---|---|---|---|
+| A. Initialization | matched seed, depth, activation, gain, bias, weight type | generate weights and independent unit output direction | reproducible trajectory |
+| B. Forward signal | $h_0=x$ | affine map and nonlinear activation | activation RMS, gate rates |
+| C. Backward signal | local Jacobians $D_lW_l$ | chain multiplication and VJP | gradient norm |
+| D. Spectral diagnostics | composite Jacobian | exact dense SVD | RMS and maximum singular values, relative rank |
+| E. Supervised learning | fixed digits split | stable log-softmax, backpropagation, SGD | held-out accuracy, loss and gradient norms |
+| F. Ablation | paired configurations | controlled gain, bias or orthogonal intervention | paired effects and seed statistics |
+| G. Verification | small differentiable examples | central finite differences | derivative and implementation checks |
 
-中文：NumPy 手工实现前向、反传及精确 SVD；采用固定随机种子的单因素实验与真实分类训练，额外提供 PyTorch 验证脚本。四项实际执行的数值检查均通过。
+Let $n=32$ denote diagnostic width, $L$ the depth, $l$ the layer index, $h_l$ a column activation, $z_l$ its preactivation, $W_l$ the weight matrix, $b_l$ the bias, and $\gamma$ the positive initialization gain. The classifier instead uses a row-vector minibatch convention; its dimensions and transposes are derived separately below.
+
+中文：初始化、前向信号、反向梯度、奇异值、真实分类训练、配对消融、有限差分验证依次执行。诊断网络采用列向量，训练网络采用按行存储样本的矩阵，不能混淆权重矩阵方向。
+
+### 5.2 Seed-matched initialization and forward propagation | 固定随机种子与前向传播
+
+For each diagnostic seed sample a standard-normal input and a separate Gaussian vector $u$, normalize $v=u/\|u\|_2$, then draw an independent standard-normal matrix $G_l$ for each layer. For Gaussian initialization:
+
+$$
+W_l=\frac{\gamma}{\sqrt n}G_l,\qquad
+(G_l)_{ij}\sim\mathcal N(0,1),\quad b_l=b\,\mathbf 1.
+$$
+
+Step 1: $\mathbb E[(W_l)_{ij}]=(\gamma/\sqrt n)\mathbb E[G_{l,ij}]=0$.
+
+Step 2:
+
+$$
+\begin{aligned}
+\mathbb E[(W_l)_{ij}^2]&=\frac{\gamma^2}{n}\mathbb E[G_{l,ij}^2]=\frac{\gamma^2}{n},\\
+\mathrm{Var}((W_l)_{ij})&=\mathbb E[(W_l)_{ij}^2]-\mathbb E[(W_l)_{ij}]^2=\frac{\gamma^2}{n}.
+\end{aligned}
+$$
+
+At width $32$, gain $1$ gives $1/32=0.03125$ variance and standard deviation $0.176777$; gain $\sqrt2$ gives $2/32=0.0625$ variance and standard deviation $0.25$; gain $2$ gives $4/32=0.125$ variance.
+
+For the orthogonal condition compute a QR factorization $G_l=Q_lR_l$, adjust column signs using the diagonal of $R_l$, and set $W_l=\gamma Q_l S_l$ with $S_l$ the sign diagonal matrix. For a full-rank Gaussian matrix (almost surely), $S_l^TS_l=I$, so
+
+$$
+W_l^TW_l=\gamma^2 S_l^TQ_l^TQ_lS_l=\gamma^2I.
+$$
+
+It follows that $\|W_lh\|_2^2=h^TW_l^TW_lh=\gamma^2\|h\|_2^2$. At gain one the *linear* map preserves norms; the nonlinear activation may still destroy this property.
+
+For each layer:
+
+$$
+z_l=W_lh_{l-1}+b_l,\qquad h_l=\phi(z_l),\qquad d_l=\phi'(z_l).
+$$
+
+The three activation–derivative pairs are
+
+$$
+\begin{aligned}
+\sigma(z)&=\frac{1}{1+e^{-z}},&\sigma'(z)&=\sigma(z)(1-\sigma(z)),\\
+\mathrm{ReLU}(z)&=\max(0,z),&\mathrm{ReLU}'(z)&=\mathbf 1_{\{z>0\}},\\
+\mathrm{Softplus}(z)&=\log(1+e^z),&\mathrm{Softplus}'(z)&=\sigma(z).
+\end{aligned}
+$$
+
+At ReLU zero the implementation chooses zero as the derivative convention; ordinary differentiability does not hold there. The code evaluates sigmoid via $\exp[-\log(1+e^{-z})]$ and Softplus with a stable log-add-exp primitive. For example, at $z=-2,0,2$:
+
+| $z$ | Sigmoid | Sigmoid derivative | ReLU derivative | Softplus derivative |
+|---:|---:|---:|---:|---:|
+| -2 | 0.119203 | 0.104994 | 0 | 0.119203 |
+| 0 | 0.500000 | 0.250000 | 0 (convention) | 0.500000 |
+| 2 | 0.880797 | 0.104994 | 1 | 0.880797 |
+
+中文：高斯权重通过增益控制方差；正交权重只在激活函数之前保证相应的线性范数性质。输入与输出探测方向用同一固定种子的独立随机抽样得到，不是将真实训练损失梯度固定为随机方向。
+
+### 5.3 Exact local and composite Jacobians | Jacobian 矩阵详细推导
+
+For every output coordinate $i$ and input coordinate $j$,
+
+$$
+\begin{aligned}
+z_{l,i}&=\sum_{k=1}^{n}W_{l,ik}h_{l-1,k}+b_{l,i},\\
+\frac{\partial z_{l,i}}{\partial h_{l-1,j}}&=W_{l,ij},\\
+\frac{\partial h_{l,i}}{\partial h_{l-1,j}}&=\phi'(z_{l,i})W_{l,ij}.
+\end{aligned}
+$$
+
+Stacking these entries yields
+
+$$
+D_l=\mathrm{diag}(d_{l,1},\ldots,d_{l,n}),\qquad A_l=D_lW_l.
+$$
+
+Here $A_l$ is the local Jacobian (called $J_l$ in Section 4); denote the composite prefix Jacobian by $P_l=\partial h_l/\partial h_0$ to avoid ambiguity. Since $P_0=I_n$,
+
+$$
+\begin{aligned}
+P_1&=A_1 I_n=A_1,\\
+P_2&=A_2P_1=A_2A_1,\\
+P_3&=A_3P_2=A_3A_2A_1,\\
+P_L&=A_L P_{L-1}=D_LW_L\cdots D_1W_1.
+\end{aligned}
+$$
+
+Multiplication by a diagonal matrix on the left scales each row of $W_l$. This is why the implementation multiplies the derivative column by the weight matrix elementwise before multiplying the accumulated Jacobian.
+
+**Worked example 1 — a two-layer ReLU network (illustrative).**
+
+Set
+
+$$
+h_0=\begin{pmatrix}1\\-1\end{pmatrix},\quad
+W_1=\begin{pmatrix}2&1\\-1&2\end{pmatrix},\quad
+W_2=\begin{pmatrix}1&2\\3&-1\end{pmatrix},\quad b_1=b_2=0.
+$$
+
+Forward calculation:
+
+$$
+\begin{aligned}
+z_1&=W_1h_0=\begin{pmatrix}2-1\\-1-2\end{pmatrix}=\begin{pmatrix}1\\-3\end{pmatrix},\\
+h_1&=\begin{pmatrix}1\\0\end{pmatrix},\qquad D_1=\begin{pmatrix}1&0\\0&0\end{pmatrix},\\
+z_2&=W_2h_1=\begin{pmatrix}1\\3\end{pmatrix},\\
+h_2&=\begin{pmatrix}1\\3\end{pmatrix},\qquad D_2=I_2.
+\end{aligned}
+$$
+
+Local and composite Jacobian calculations:
+
+$$
+\begin{aligned}
+A_1&=\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}2&1\\-1&2\end{pmatrix}=\begin{pmatrix}2&1\\0&0\end{pmatrix},\\
+A_2&=\begin{pmatrix}1&2\\3&-1\end{pmatrix},\\
+P_2&=A_2A_1
+=\begin{pmatrix}1(2)+2(0)&1(1)+2(0)\\3(2)-1(0)&3(1)-1(0)\end{pmatrix}\\
+&=\boxed{\begin{pmatrix}2&1\\6&3\end{pmatrix}}.
+\end{aligned}
+$$
+
+中文：先计算前向激活，再逐元素求导，构造导数对角矩阵并按链式法则左乘。第一层的第二个 ReLU 神经元失活，导致整体矩阵只有一个独立方向。
+
+### 5.4 Vector–Jacobian products and gradient norms | 反向梯度传播及范数计算
+
+Let $v$ be a seeded independent unit output direction. Consider the scalar diagnostic objective $F(h_0)=v^Th_L$. The total differential is
+
+$$
+dF=v^Tdh_L=v^TP_Ldh_0.
+$$
+
+Since by definition $dF=(\nabla_{h_0}F)^Tdh_0$, equating coefficients gives
+
+$$
+g_0=\nabla_{h_0}F=P_L^Tv,\qquad
+m_L=\|g_0\|_2=\sqrt{\sum_{i=1}^{n}(g_{0,i})^2}.
+$$
+
+This is one sampled VJP norm, not the spectral norm or actual supervised-loss gradient norm. The same $v$ is reused at the recorded depths within a trajectory. If $u=(1,1)^T$, then $v=u/\sqrt{2}$.
+
+For the example in Section 5.3,
+
+$$
+\begin{aligned}
+g_0&=\begin{pmatrix}2&6\\1&3\end{pmatrix}\begin{pmatrix}1/\sqrt2\\1/\sqrt2\end{pmatrix}
+=\begin{pmatrix}8/\sqrt2\\4/\sqrt2\end{pmatrix},\\
+m_2&=\sqrt{64/2+16/2}=\sqrt{40}\approx6.324555.
+\end{aligned}
+$$
+
+An exact deterministic upper bound follows from submultiplicativity:
+
+$$
+\|g_0\|_2\le \|P_L\|_2\|v\|_2\le
+\prod_{l=1}^{L}\|D_l\|_2\|W_l\|_2.
+$$
+
+For sigmoid, $\|D_l\|_2\le 1/4$. If every $\|W_l\|_2\le 2$, the upper bound at 20 layers is $(2/4)^{20}=9.536743\times10^{-7}$. This is a sufficient bound under stated assumptions, not an empirical identity.
+
+中文：梯度来自标量目标的全微分，因此出现 Jacobian 转置。随机单位探测向量用于测量单一反向传播方向，不能代表所有方向，也不能当作分类损失的真实梯度。
+
+### 5.5 SVD, relative rank and activation diagnostics | 奇异值分解与饱和指标
+
+For square $P_l$, its SVD is
+
+$$
+P_l=U\Sigma V^T,\qquad
+\Sigma=\mathrm{diag}(s_1,\ldots,s_n),\quad s_1\ge\cdots\ge s_n\ge0.
+$$
+
+Since $P_lP_l^T=U\Sigma^2U^T$, its eigenvalues are $s_i^2$. The maximum singular value and RMS singular value are
+
+$$
+s_{\max}=s_1=\|P_l\|_2,\quad
+s_{\mathrm{RMS}}=\sqrt{\frac1n\sum_{i=1}^{n}s_i^2}=\frac{\|P_l\|_F}{\sqrt n}.
+$$
+
+The second identity follows by expanding $\mathrm{tr}(P_lP_l^T)=\sum_{ij}(P_l)_{ij}^2=\sum_i s_i^2$. With independent isotropic unit $v$, $\mathbb E[vv^T]=I_n/n$, hence
+
+$$
+\begin{aligned}
+\mathbb E_v\|P_l^Tv\|_2^2
+&=\mathbb E_v[v^TP_lP_l^Tv]\\
+&=\mathrm{tr}(P_lP_l^T\mathbb E_v[vv^T])\\
+&=\frac1n\sum_i s_i^2=s_{\mathrm{RMS}}^2.
+\end{aligned}
+$$
+
+This equality averages over all random directions conditional on the Jacobian; one VJP is not generally equal to RMS.
+
+For $s_{\max}>0$, the relative numerical rank is
+
+$$
+r_{10^{-8}}=\sum_{i=1}^{n}\mathbf1_{\{s_i>10^{-8}s_{\max}\}}.
+$$
+
+For a zero matrix the rank is set to zero. This threshold depends on the largest singular value; it is not an absolute threshold or a claim of exact algebraic rank.
+
+**Worked example 2 — compute all spectral quantities from Section 5.3.**
+
+$$
+P_2P_2^T
+=\begin{pmatrix}2&1\\6&3\end{pmatrix}
+\begin{pmatrix}2&6\\1&3\end{pmatrix}
+=\begin{pmatrix}5&15\\15&45\end{pmatrix}.
+$$
+
+The characteristic polynomial is
+
+$$
+\begin{aligned}
+\det(P_2P_2^T-\lambda I)&=(5-\lambda)(45-\lambda)-225\\
+&=225-50\lambda+\lambda^2-225\\
+&=\lambda(\lambda-50).
+\end{aligned}
+$$
+
+Therefore the eigenvalues of $P_2P_2^T$ are 50 and 0, and
+
+$$
+s_1=\sqrt{50}=7.071068,\quad s_2=0,\quad
+s_{\mathrm{RMS}}=\sqrt{\frac{50+0}{2}}=5,\quad r_{10^{-8}}=1.
+$$
+
+The threshold is $7.071068\times10^{-8}$. Verify the VJP inequality numerically: $6.324555\le7.071068$. Thus amplification and complete loss of one direction coexist. A single gradient norm or the RMS cannot establish dynamical isometry.
+
+Additional layerwise measurements:
+
+$$
+\begin{aligned}
+a_{\mathrm{RMS},l}&=\sqrt{\frac1n\sum_i h_{l,i}^2},\\
+q_{\mathrm{small},l}&=\frac1n\sum_i\mathbf1_{\{d_{l,i}<0.01\}},\\
+q_{\mathrm{zero},l}&=\frac1n\sum_i\mathbf1_{\{d_{l,i}=0\}}.
+\end{aligned}
+$$
+
+All derivatives here are nonnegative. The small-derivative set includes zeros; it is not disjoint from the zero set. Their difference is the fraction of positive slopes strictly below 0.01. Exact zeros in ReLU are gates, whereas numerical zeros in sigmoid/Softplus may also arise from floating-point rounding. For the illustrative first layer, $h_1=(1,0)^T$, $d_1=(1,0)^T$:
+
+$$
+a_{\mathrm{RMS},1}=\sqrt{(1^2+0^2)/2}=0.707107,\quad q_{\mathrm{small},1}=q_{\mathrm{zero},1}=1/2.
+$$
+
+For the second layer, $h_2=(1,3)^T$, $d_2=(1,1)^T$:
+
+$$
+a_{\mathrm{RMS},2}=\sqrt{(1^2+3^2)/2}=\sqrt5,\quad
+q_{\mathrm{small},2}=q_{\mathrm{zero},2}=0.
+$$
+
+中文：奇异值通过 $PP^T$ 的特征值平方根计算；RMS 描述总体尺度，最大值描述最强放大方向，秩描述相对阈值下的有效方向数量。小导数指标包含零导数，不能将它们当作两个互斥群组或通用饱和定义。实际实验用 NumPy 密集 SVD，不通过平方矩阵求谱，以避免额外的条件数恶化。
+
+### 5.6 Mean-field initialization prediction and exact ReLU scaling | 均场近似和 ReLU 增益定理
+
+For the forward affine map of a zero-bias Gaussian layer,
+
+$$
+\begin{aligned}
+z_i&=\sum_j W_{ij}h_j,\\
+\mathbb E[z_i\mid h]&=0,\\
+\mathbb E[z_i^2\mid h]&=\sum_j\frac{\gamma^2}{n}h_j^2
+=\frac{\gamma^2}{n}\|h\|_2^2.
+\end{aligned}
+$$
+
+The cross terms vanish because distinct zero-mean Gaussian weights are independent. For ReLU and symmetric $z_i$,
+
+$$
+\mathbb E[\max(0,z_i)^2\mid h]=\frac12\mathbb E[z_i^2\mid h],
+$$
+
+so the forward conditional mean squared norm obeys
+
+$$
+\mathbb E[\|h_l\|_2^2\mid h_{l-1}]
+=\frac{\gamma^2}{2}\|h_{l-1}\|_2^2.
+$$
+
+For independent fresh Gaussian square layers with zero biases, iterating conditional expectations yields the exact forward second-moment identity
+
+$$
+\mathbb E\|h_L\|_2^2=\left(\frac{\gamma^2}{2}\right)^L\mathbb E\|h_0\|_2^2.
+$$
+
+For the backward signal, treat the backward derivative, gates and relevant weight entries as approximately independent in a mean-field calculation (not generally exact). With $\chi=\gamma^2\mathbb E[\phi'(Z)^2]$,
+
+$$
+\mathbb E\|g_{l-1}\|_2^2\approx\chi\,\mathbb E\|g_l\|_2^2.
+$$
+
+Under stationary symmetric preactivations, ReLU gives $\chi\approx\gamma^2/2$. At gain one, the depth-20 factor for squared norm is $2^{-20}=9.536743\times10^{-7}$, corresponding to an RMS factor $2^{-10}=0.0009765625$. At $\gamma=\sqrt2$, the factor is one; at $\gamma=2$, it is $2^{20}$ for squared norm and $2^{10}$ for RMS. The latter two statements are not guarantees for a particular gradient direction.
+
+A stronger controlled prediction holds for the paired zero-bias ReLU experiment. Positive homogeneity gives $\mathrm{ReLU}(c z)=c\,\mathrm{ReLU}(z)$ for $c>0$. Compare matched base matrices $W_l^{(1)}$ and $W_l^{(\gamma)}=\gamma W_l^{(1)}$. By induction,
+
+$$
+\begin{aligned}
+z_l^{(\gamma)}&=\gamma W_l^{(1)}h_{l-1}^{(\gamma)}=\gamma^l z_l^{(1)},\\
+h_l^{(\gamma)}&=\gamma^l h_l^{(1)},\\
+D_l^{(\gamma)}&=D_l^{(1)},\\
+P_l^{(\gamma)}&=\gamma^l P_l^{(1)}.
+\end{aligned}
+$$
+
+Thus for the same $v$,
+
+$$
+m_l^{(\gamma)}=\gamma^l m_l^{(1)},\qquad
+s_i(P_l^{(\gamma)})=\gamma^l s_i(P_l^{(1)}).
+$$
+
+Relative rank and layer gate rates are unchanged in exact arithmetic. This identity holds before training, at zero bias, for shared weight directions, and is subject to rounding in floating point. It does not extend in general to nonzero biases, sigmoid, Softplus or subsequent SGD iterations.
+
+中文：ReLU 方差递推解释 He 初始化；正向二阶矩在设定的高斯模型下可由条件期望严格推导，但反向均场递推依赖独立性近似。配对、零偏置 ReLU 由于正齐次性，初始 Jacobian 的增益幂次缩放却可以严格证明。
+
+### 5.7 Stable softmax, cross entropy, manual backpropagation and SGD | 分类模型完整计算
+
+The classifier uses row batches $A_0=X\in\mathbb R^{B\times64}$, with rows as samples, $W_l\in\mathbb R^{n_{l-1}\times n_l}$, and $b_l\in\mathbb R^{n_l}$ broadcast across rows. With hidden depth $L$, the output layer is indexed $L+1$.
+
+$$
+Z_l=A_{l-1}W_l+\mathbf1_B b_l^T,\qquad
+A_l=\phi(Z_l),\qquad O=A_LW_{L+1}+\mathbf1_Bb_{L+1}^T.
+$$
+
+Hidden width is 64; the output has 10 classes. The original implementation uses stable log-add-exp aggregation to calculate the log normalizer, equivalent in exact arithmetic to shifting logits by $m_i=\max_k O_{ik}$.
+
+$$
+\begin{aligned}
+\log\sum_k e^{O_{ik}}
+&=\log\left(e^{m_i}\sum_k e^{O_{ik}-m_i}\right)\\
+&=m_i+\log\sum_k e^{O_{ik}-m_i},\\
+\log p_{ik}&=O_{ik}-m_i-\log\sum_j e^{O_{ij}-m_i}.
+\end{aligned}
+$$
+
+For one-hot targets $Y$, mean cross entropy is
+
+$$
+\mathcal L=-\frac1B\sum_i\sum_kY_{ik}\log p_{ik}.
+$$
+
+Derive the output gradient for each row:
+
+$$
+\begin{aligned}
+\mathcal L&=\frac1B\sum_i\left[-\sum_kY_{ik}O_{ik}+\log\sum_j e^{O_{ij}}\right],\\
+\frac{\partial\mathcal L}{\partial O_{ik}}
+&=\frac1B\left(-Y_{ik}+\frac{e^{O_{ik}}}{\sum_j e^{O_{ij}}}\right)\\
+&=\frac{p_{ik}-Y_{ik}}{B}.
+\end{aligned}
+$$
+
+Let $\Delta_l=\partial\mathcal L/\partial Z_l$ for a hidden layer and $\Delta_{L+1}=\partial\mathcal L/\partial O$. The recurrence is
+
+$$
+\begin{aligned}
+\Delta_{L+1}&=(p-Y)/B,\\
+\Delta_l&=(\Delta_{l+1}W_{l+1}^T)\odot\phi'(Z_l),\\
+\frac{\partial\mathcal L}{\partial W_l}
+&=A_{l-1}^T\Delta_l,\\
+\frac{\partial\mathcal L}{\partial b_l}
+&=\Delta_l^T\mathbf1_B.
+\end{aligned}
+$$
+
+Here $\odot$ is elementwise multiplication. For instance, $Z_{l,ik}=\sum_j A_{l-1,ij}W_{l,jk}+b_{l,k}$, so $\partial\mathcal L/\partial W_{l,jk}=\sum_i A_{l-1,ij}\Delta_{l,ik}$. The minibatch averaging has already been included in the output delta and must not be applied a second time.
+
+**Worked example 3 — forward propagation, loss, two-layer backpropagation and one SGD step (illustrative, two classes instead of ten).**
+
+One sample $X=(1,2)$ with first-class target $Y=(1,0)$, ReLU hidden layer, zero initial biases, and
+
+$$
+W_1=\begin{pmatrix}0.2&-0.1\\0.4&0.3\end{pmatrix},\qquad
+W_2=\begin{pmatrix}0.4&-0.2\\0.1&0.2\end{pmatrix}.
+$$
+
+Forward calculation:
+
+$$
+\begin{aligned}
+Z_1&=(1(0.2)+2(0.4),1(-0.1)+2(0.3))=(1,0.5),\\
+A_1&=\mathrm{ReLU}(Z_1)=(1,0.5),\\
+O&=(1(0.4)+0.5(0.1),1(-0.2)+0.5(0.2))\\
+&=(0.45,-0.1).
+\end{aligned}
+$$
+
+Shift by 0.45; exponentials are $(1,e^{-0.55})\approx(1,0.576950)$.
+
+$$
+\begin{aligned}
+p&=\frac{(1,e^{-0.55})}{1+e^{-0.55}}\\
+&\approx(0.634135591,0.365864409),\\
+\mathcal L&=-\log(0.634135591)=\log(1+e^{-0.55})\\
+&\approx0.455492481.
+\end{aligned}
+$$
+
+Define $q=0.365864409$. With $B=1$, $\Delta_2=(-q,q)$. The output weight gradient is
+
+$$
+\begin{aligned}
+G_2&=A_1^T\Delta_2=\begin{pmatrix}1\\0.5\end{pmatrix}(-q,q)\\
+&=\begin{pmatrix}-q&q\\-0.5q&0.5q\end{pmatrix}
+\approx\begin{pmatrix}-0.365864&0.365864\\-0.182932&0.182932\end{pmatrix}.
+\end{aligned}
+$$
+
+Because both hidden preactivations are positive,
+
+$$
+\begin{aligned}
+\Delta_1&=(-q,q)\begin{pmatrix}0.4&0.1\\-0.2&0.2\end{pmatrix}\odot(1,1)\\
+&=(-0.6q,0.1q)=(-0.219519,0.036586),\\
+G_1&=X^T\Delta_1
+=\begin{pmatrix}1\\2\end{pmatrix}(-0.6q,0.1q)\\
+&\approx\begin{pmatrix}-0.219519&0.036586\\-0.439037&0.073173\end{pmatrix}.
+\end{aligned}
+$$
+
+Bias gradients are $\Delta_1$ and $\Delta_2$ (single sample). SGD with $\eta=0.05$ uses all gradients evaluated at the original weights, then updates simultaneously:
+
+$$
+\begin{aligned}
+W_1^+&=W_1-0.05G_1
+\approx\begin{pmatrix}0.210976&-0.101829\\0.421952&0.296341\end{pmatrix},\\
+W_2^+&=W_2-0.05G_2
+\approx\begin{pmatrix}0.418293&-0.218293\\0.109147&0.190853\end{pmatrix},\\
+b_1^+&\approx(0.010976,-0.001829),\\
+b_2^+&\approx(0.018293,-0.018293).
+\end{aligned}
+$$
+
+Re-evaluating the forward pass with full-precision updated values gives $A_1^+\approx(1.065856,0.489024)$ and $O^+\approx(0.517509,-0.157630)$, so
+
+$$
+\mathcal L^+=\log(1+e^{-0.675139078})\approx0.411503913<0.455492481.
+$$
+
+The one-step loss reduction is about $0.043988568$. This verifies the descent direction for this particular example; a sufficiently large learning rate need not decrease loss.
+
+中文：对数组逐行计算稳定 Softmax；交叉熵对输出 logits 的偏导为 $(p-Y)/B$。通过链式法则反向传播到每层，逐项计算权重和偏置梯度。数值例题展示一次真实公式计算的 SGD 更新（不是原数据集的一次训练记录）。
+
+### 5.8 Experimental design, preprocessing and controlled ablations | 真实实验设计与单因素消融
+
+**Propagation protocol.** The Gaussian gain-1 zero-bias condition is the matched baseline. For each of three activations, vary only gain (1, sqrt(2), 2), bias (additional -2, +2 at gain 1), or weight geometry (additional orthogonal at gain 1 and zero bias). The number is
+
+$$
+3(3+2+1)=18\text{ configurations},\qquad 18\times20=360\text{ trajectories}.
+$$
+
+Each trajectory is run to depth 40 and records checkpoints at 1, 5, 10, 20 and 40, yielding $360\times5=1800$ rows. Checkpoints within a trajectory are correlated, not additional independent seeds. The 20 seeds are shared across configurations.
+
+For seed 0, depth 20, zero-bias Gaussian ReLU, [propagation.csv](results/propagation.csv) contains:
+
+| Gain | VJP norm | RMS singular value | Max singular value | Relative rank | Zero gate fraction |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.0033034960 | 0.0012112409 | 0.0067201538 | 12 | 0.3125 |
+| sqrt(2) | 3.3827799180 | 1.2403106330 | 6.8814375269 | 12 | 0.3125 |
+| 2 | 3463.9666361 | 1270.0780882 | 7046.5920275 | 12 | 0.3125 |
+
+Compute the prediction from Section 5.6:
+
+$$
+\begin{aligned}
+(\sqrt2)^{20}&=2^{10}=1024,\\
+0.0033034960137072107\times1024&\approx3.382779918036184,\\
+2^{20}&=1048576,\\
+0.0033034960137072107\times1048576&\approx3463.966636069052.
+\end{aligned}
+$$
+
+The measured values agree up to floating-point rounding. The rank remains 12 and the zero-gate fraction corresponds to $0.3125\times32=10$ zero derivatives at that checkpoint layer. This is a controlled verification of scaling, not evidence that every direction is well preserved. Orthogonal and nonzero-bias ablations are separately matched to the same baseline.
+
+**Supervised protocol.** Use the original digits data: 1,797 grayscale 8-by-8 images; 1,347 training and 450 held out by one stratified split (seed 2026). Divide features by 16; then estimate normalization exclusively on training samples. For each feature $j$,
+
+$$
+\mu_j=\frac1{N_{\mathrm{tr}}}\sum_i x_{ij},\qquad
+s_j=\sqrt{\frac1{N_{\mathrm{tr}}}\sum_i(x_{ij}-\mu_j)^2}.
+$$
+
+If $s_j<10^{-8}$, set the denominator to one. Apply $\tilde x_{ij}=(x_{ij}-\mu_j)/s_j$ to train and held-out sets using training statistics only. This avoids held-out leakage through preprocessing.
+
+Training uses three activations at gain 1 and one additional He-gain ReLU at each depth (4 or 12), so there are $2(3+1)=8$ configurations, five seeds each, and $8\times5=40$ runs. In a fixed run, the hidden weights use $\gamma/\sqrt{n_{\mathrm{in}}}$ scaling; output weights use gain one. All biases start at zero and are trainable. No residual connections, normalization layers, dropout, explicit regularization or momentum are used. The fixed 30-epoch schedule at learning rate 0.05 evaluates epochs 0, 1, 5, 10, 20 and 30. There are $\lceil1347/128\rceil=11$ approximately equal minibatches per epoch and $30\times11=330$ SGD steps per run; 240 checkpoint rows are saved.
+
+中文：同一随机种子在同深度实验中共享原始随机数序列，不表示不同增益具有相同权重值。控制实验只改变目标因素；真实训练固定步数、学习率、样本划分及优化器。多个深度检查点不能当作独立样本。
+
+### 5.9 Statistical aggregation and actual paired calculations | 实际数据统计与配对计算
+
+For a metric $m_s$ across $S$ seeds,
+
+$$
+\bar m=\frac1S\sum_{s=1}^S m_s,\quad
+s_m=\sqrt{\frac{\sum_s(m_s-\bar m)^2}{S-1}}.
+$$
+
+For sorted $m_{(1)}\le\cdots\le m_{(20)}$, the sample median is $(m_{(10)}+m_{(11)})/2$. The implementation computes the 25th and 75th percentiles using NumPy's default linear interpolation. IQR is their difference. For example, at depth 20, zero-bias gain-one Gaussian ReLU, the two central observed VJP norms are 0.00036640469009905963 and 0.00037045918880680484. Therefore
+
+$$
+\mathrm{median}=\frac{0.00036640469009905963+0.00037045918880680484}{2}=0.00036843193945293223.
+$$
+
+This explains the reported rounded value $3.68\times10^{-4}$.
+
+Classification accuracy is $\frac1{N_{\mathrm{te}}}\sum_i\mathbf1_{\{\arg\max_k O_{ik}=y_i\}}$. At depth 12, epoch 30, the five actual paired ReLU runs in [training.csv](results/training.csv) produce these correct-classification counts out of the fixed 450 held-out examples:
+
+| Seed | Gain 1 | Gain sqrt(2) | Difference (correct images) |
+|---:|---:|---:|---:|
+| 0 | 234 | 418 | 184 |
+| 1 | 211 | 408 | 197 |
+| 2 | 348 | 419 | 71 |
+| 3 | 253 | 412 | 159 |
+| 4 | 127 | 420 | 293 |
+
+These counts are reconstructed from archived accuracies. Calculate the mean of each condition:
+
+$$
+\begin{aligned}
+\bar a_1&=\frac{234+211+348+253+127}{5(450)}
+=\frac{1173}{2250}=0.521333333,\\
+\bar a_{\sqrt2}&=\frac{418+408+419+412+420}{2250}
+=\frac{2077}{2250}=0.923111111.
+\end{aligned}
+$$
+
+Pair each gain-one run with the corresponding He-gain run; $\delta_s=a_{\sqrt2,s}-a_{1,s}$.
+
+$$
+\begin{aligned}
+\bar\delta&=\frac{184+197+71+159+293}{2250}\\
+&=\frac{904}{2250}=0.401777778.
+\end{aligned}
+$$
+
+The empirical paired improvement is **40.1778 percentage points**. The paired sample standard deviation computed from the five differences is $0.177056872$, or 17.7057 percentage points. Under a model treating seeds as independent draws conditional on the fixed dataset split, the descriptive standard error is $0.177056872/\sqrt5=0.079182240$ (7.9182 percentage points). The small seed count, fixed dataset and matched hyperparameters limit interpretation: these are not measures of uncertainty across different datasets, a test of causal mediation by Jacobians, or a guarantee of improved performance in other architectures.
+
+中文：从原始数据按种子配对计算真实准确率差异。12 层 ReLU、30 epoch 下，He 增益平均准确率从 52.13% 上升到 92.31%，配对平均差为 40.18 个百分点；应同时报告种子间差异。这个结果只针对当前固定测试集及训练预算。
+
+### 5.10 Central finite differences, complexity and reproducibility | 数值验证、复杂度与复现
+
+For a scalar differentiable $f$ with sufficient smoothness near $x$, Taylor expansions yield
+
+$$
+\begin{aligned}
+f(x+\varepsilon)&=f(x)+\varepsilon f'(x)+\frac{\varepsilon^2}{2}f''(x)+\frac{\varepsilon^3}{6}f'''(x)+O(\varepsilon^4),\\
+f(x-\varepsilon)&=f(x)-\varepsilon f'(x)+\frac{\varepsilon^2}{2}f''(x)-\frac{\varepsilon^3}{6}f'''(x)+O(\varepsilon^4).
+\end{aligned}
+$$
+
+Subtracting and dividing,
+
+$$
+\frac{f(x+\varepsilon)-f(x-\varepsilon)}{2\varepsilon}
+=f'(x)+\frac{\varepsilon^2}{6}f'''(x)+O(\varepsilon^3).
+$$
+
+Thus the central approximation has second-order truncation error in sufficiently smooth neighborhoods; roundoff grows when the step becomes excessively small. For vectors, perturb one input coordinate $e_j$ to obtain the $j$th Jacobian column:
+
+$$
+P_{:,j}^{\mathrm{FD}}=\frac{F(x+\varepsilon e_j)-F(x-\varepsilon e_j)}{2\varepsilon}.
+$$
+
+For ReLU avoid perturbations across kinks when checking ordinary derivatives.
+
+**Worked example 4 — check the first weight gradient in Section 5.7.** Keep all parameters fixed except $(W_1)_{11}=0.2$. At $\varepsilon=10^{-6}$, the forward loss is
+
+$$
+\mathcal L_+=0.455492261944734,\quad
+\mathcal L_-=0.455492700982025.
+$$
+
+Therefore
+
+$$
+G_{1,11}^{\mathrm{FD}}
+=\frac{0.455492261944734-0.455492700982025}{0.000002}
+\approx-0.2195186455.
+$$
+
+The analytic derivative is $-0.6q=-0.219518645393520$. Using unrounded computed losses, the central difference is $-0.219518645372396$, with absolute discrepancy approximately $2.1\times10^{-11}$. This is a worked scalar calculation, not a newly executed test-suite result.
+
+The original [test_experiment.py](test_experiment.py) independently checks the three activation slopes, full small-network Jacobians, every weight and bias of a small classifier, and seeded reproducibility plus rank/VJP bounds. The saved [test log](results/test_log.txt) records four passing tests. The original tolerances are absolute $10^{-9}$ (activation slopes), absolute $10^{-8}$ (Jacobian; NumPy's default relative tolerance also applies to both assert-allclose checks), seven decimal places (scalar parameter gradients), and $10^{-12}$ slack for the VJP bound. [verify_torch.py](verify_torch.py) provides optional PyTorch autograd checks and remains unexecuted in the original environment.
+
+**Computational complexity.** For square width $n$, each diagnostic affine map costs $O(n^2)$; row multiplication by $D_l$ costs $O(n^2)$; dense prefix Jacobian multiplication costs $O(n^3)$; dense SVD at each selected depth costs $O(n^3)$. If $K$ checkpoints are recorded, total cost is $O((L+K)n^3)$, with $O(n^2)$ working matrix storage plus output records, not counting library workspaces. A matrix-free VJP alone costs $O(Ln^2)$ after a forward pass and can avoid an explicit dense Jacobian, but it does not return all singular values. For the classifier with batch size $B$, hidden width $w$, depth $L$, and number of output classes $C$, dense forward/backward cost is $O(B(Lw^2+wC))$ given input width $w$; activations and derivatives require $O(BLw)$ storage, plus parameters and gradients $O(Lw^2+wC)$.
+
+中文：通过泰勒展开说明中心有限差分从何而来，逐项验证反向传播的数学结果，并解释密集 Jacobian 与无矩阵方法的计算成本差异。原有四项 NumPy 检查已通过；独立 PyTorch 验证未运行。可复现的原始实验、CSV、图表与测试记录维持不变。
 
 ## 6. Experimental Setup | 实验设置
 
