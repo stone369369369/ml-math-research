@@ -1,0 +1,34 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "width": 16,
+  "steps": 150,
+  "learning_rate": 0.1,
+  "depths": [
+    2,
+    8,
+    16
+  ],
+  "checkpoints": [
+    0,
+    1,
+    10,
+    50,
+    150
+  ],
+  "runs": 75,
+  "checks": {
+    "scalar_first_derivative_max_abs_error": 1.2781880924099846e-11,
+    "scalar_second_derivative_max_abs_error": 4.605607561991576e-12,
+    "backprop_max_abs_error": 1.0331484365938559e-11,
+    "backprop_parameters_checked": 28,
+    "status": "PASS"
+  }
+}
