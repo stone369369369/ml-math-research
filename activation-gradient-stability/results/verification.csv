@@ -1,0 +1,12 @@
+check,max_abs_error
+sigmoid_derivative,4.06527589369432e-12
+tanh_derivative,1.5861978397424537e-11
+relu_derivative,6.551204023708124e-12
+gelu_derivative,1.4077183863037135e-11
+silu_derivative,2.003397447936095e-11
+all_mlp_parameter_gradients,3.8979215688517144e-11
+hidden_jacobian,1.7462919998934012e-11
+softmax_ce_hessian,5.0084103531133906e-12
+binary_ce_hvp,5.0670509454953105e-12
+nonlinear_parameter_hessian,2.219350259125008e-10
+transformer_fd_step_consistency,1.9984014443252818e-10
