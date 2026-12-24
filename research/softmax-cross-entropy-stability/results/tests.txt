@@ -1,0 +1,12 @@
+test_finite_reference_equivalence (test_study.StabilityTests.test_finite_reference_equivalence) ... ok
+test_gradient_sum (test_study.StabilityTests.test_gradient_sum) ... ok
+test_jacobian_and_hessian (test_study.StabilityTests.test_jacobian_and_hessian) ... ok
+test_naive_failure (test_study.StabilityTests.test_naive_failure) ... ok
+test_shift_invariance (test_study.StabilityTests.test_shift_invariance) ... ok
+test_transformer_directional_gradients (test_study.StabilityTests.test_transformer_directional_gradients) ... ok
+test_underflow_target (test_study.StabilityTests.test_underflow_target) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.066s
+
+OK

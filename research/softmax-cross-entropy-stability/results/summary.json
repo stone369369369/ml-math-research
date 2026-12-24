@@ -1,0 +1,1380 @@
+{
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "micro": [
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 0,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0001781732543242527
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 0,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.000812383387928285
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 0,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0006736123251808798
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 0,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0007546626761118921
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 10,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0019512346364699118
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 10,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0035356856279240233
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 10,
+      "method": "naive_probability",
+      "valid_fraction": 0.0265625,
+      "loss_mae": 0.0023023742155701523
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 10,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0265625,
+      "loss_mae": 0.0028175383002779514
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 20,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.003794458838665943
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 20,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.006255948430548802
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 20,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 20,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 50,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.007881997365009464
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 50,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.012620431568977264
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 50,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 50,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 100,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.015516875913273331
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 100,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.025692435665506653
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 100,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 100,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 500,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.061662401512679564
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 500,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.09877997170560171
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 500,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 500,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 1000,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.12483191391131462
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 1000,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.21037128294837865
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 1000,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "gap",
+      "level": 1000,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 0,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0001781732543242527
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 0,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.000812383387928285
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 0,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0006736123251808798
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 0,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0007546626761118921
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 10,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0019663260582292647
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 10,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0020639345430101736
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 10,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 10,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0020507877144499615
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 20,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.003819390656354814
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 20,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0038393068056356864
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 20,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 20,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.003815825986274181
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 50,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.007599540058963803
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 50,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.007687926231946371
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 50,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 50,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.007659523545501629
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 100,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.014813836879905026
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 100,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.014808819618510046
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 100,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 100,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.014813240980726056
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 500,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.06110709338442116
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 500,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.06116174623359187
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 500,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 500,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.061127413958201246
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 1000,
+      "method": "direct_fp32",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.12264117112891257
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 1000,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.1226690878956157
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 1000,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float16",
+      "stress": "offset",
+      "level": 1000,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.12259813452647508
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 0,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.587931740408922e-08
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 0,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.023106311272649e-08
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 0,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.65239875283172e-08
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 10,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 4.176601455296858e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 10,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 3.4857653508080233e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 10,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 4.112173195736091e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 20,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 7.77747934060935e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 20,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 6.350088149920107e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 20,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 7.767548678094815e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 50,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.5497234670980297e-06
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 50,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.2519924773024549e-06
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 50,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.5152177041843906e-06
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 100,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 2.9970556095992863e-06
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 100,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 100,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 500,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.2603162737434559e-05
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 500,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 500,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 1000,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 2.4945501336404163e-05
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 1000,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float32",
+      "stress": "gap",
+      "level": 1000,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 0,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.587931740408922e-08
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 0,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.023106311272649e-08
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 0,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.65239875283172e-08
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 10,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 2.573897294350438e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 10,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 2.601257630718487e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 10,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 2.599405636247512e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 20,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 4.4876513535449525e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 20,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 4.409208987449231e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 20,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 4.500986134053919e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 50,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.238295066951729e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 50,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.189243130633407e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 50,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.208366136839729e-07
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 100,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.9105156282924264e-06
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 100,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 100,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.9145898276980503e-06
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 500,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 7.479982142832679e-06
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 500,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 500,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 7.480700975365066e-06
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 1000,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.462161230952868e-05
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 1000,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float32",
+      "stress": "offset",
+      "level": 1000,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.4615838109566064e-05
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 0,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 0,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.4224732503009818e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 0,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 8.344019919448442e-17
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 10,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 10,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 4.246603069191224e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 10,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.2212453270876723e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 20,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 20,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 9.381384558082572e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 20,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.27675647831893e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 50,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 50,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.7985612998927535e-15
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 50,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 5.551115123125783e-17
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 100,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 100,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 3.508304757815495e-15
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 100,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 4.4408920985006264e-17
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 500,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 500,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.3677947663381929e-14
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 500,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 2.6645352591003756e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 1000,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 1000,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float64",
+      "stress": "gap",
+      "level": 1000,
+      "method": "shifted_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 0,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 0,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.4224732503009818e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 0,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 8.344019919448442e-17
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 10,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 10,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.311450947838466e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 10,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.0564465968698755e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 20,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 20,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.4346163146328195e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 20,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.0998146837692957e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 50,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 50,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.240327285323417e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 50,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.0373646386341306e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 100,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 100,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.2108369862318113e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 100,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.1119577481011332e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 500,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 500,
+      "method": "naive_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.3964523981613297e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 500,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.0321604682062002e-16
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 1000,
+      "method": "direct_shifted",
+      "valid_fraction": 1.0,
+      "loss_mae": 0.0
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 1000,
+      "method": "naive_probability",
+      "valid_fraction": 0.0,
+      "loss_mae": null
+    },
+    {
+      "dtype": "float64",
+      "stress": "offset",
+      "level": 1000,
+      "method": "shifted_probability",
+      "valid_fraction": 1.0,
+      "loss_mae": 1.1674688993323911e-16
+    }
+  ],
+  "training": [
+    {
+      "scenario": "clean",
+      "method": "A0_L0",
+      "completed": 5,
+      "total": 5,
+      "mean_test_loss": 0.24095128774642943,
+      "sd_test_loss": 0.053852916693830716,
+      "mean_accuracy": 0.896875
+    },
+    {
+      "scenario": "clean",
+      "method": "A1_L0",
+      "completed": 5,
+      "total": 5,
+      "mean_test_loss": 0.24095131158828736,
+      "sd_test_loss": 0.05385293309989381,
+      "mean_accuracy": 0.896875
+    },
+    {
+      "scenario": "clean",
+      "method": "A0_L1",
+      "completed": 5,
+      "total": 5,
+      "mean_test_loss": 0.24095131158828736,
+      "sd_test_loss": 0.05385292956126549,
+      "mean_accuracy": 0.896875
+    },
+    {
+      "scenario": "clean",
+      "method": "A1_L1",
+      "completed": 5,
+      "total": 5,
+      "mean_test_loss": 0.24095130264759063,
+      "sd_test_loss": 0.05385291216254656,
+      "mean_accuracy": 0.896875
+    },
+    {
+      "scenario": "attention_shift",
+      "method": "A0_L0",
+      "completed": 0,
+      "total": 5,
+      "mean_test_loss": null,
+      "sd_test_loss": null,
+      "mean_accuracy": null
+    },
+    {
+      "scenario": "attention_shift",
+      "method": "A1_L0",
+      "completed": 5,
+      "total": 5,
+      "mean_test_loss": 0.2409512847661972,
+      "sd_test_loss": 0.05385292437789593,
+      "mean_accuracy": 0.896875
+    },
+    {
+      "scenario": "attention_shift",
+      "method": "A0_L1",
+      "completed": 0,
+      "total": 5,
+      "mean_test_loss": null,
+      "sd_test_loss": null,
+      "mean_accuracy": null
+    },
+    {
+      "scenario": "attention_shift",
+      "method": "A1_L1",
+      "completed": 5,
+      "total": 5,
+      "mean_test_loss": 0.24095129668712617,
+      "sd_test_loss": 0.0538529077161055,
+      "mean_accuracy": 0.896875
+    },
+    {
+      "scenario": "logit_shift",
+      "method": "A0_L0",
+      "completed": 0,
+      "total": 5,
+      "mean_test_loss": null,
+      "sd_test_loss": null,
+      "mean_accuracy": null
+    },
+    {
+      "scenario": "logit_shift",
+      "method": "A1_L0",
+      "completed": 0,
+      "total": 5,
+      "mean_test_loss": null,
+      "sd_test_loss": null,
+      "mean_accuracy": null
+    },
+    {
+      "scenario": "logit_shift",
+      "method": "A0_L1",
+      "completed": 5,
+      "total": 5,
+      "mean_test_loss": 0.24095130264759063,
+      "sd_test_loss": 0.05385290610554232,
+      "mean_accuracy": 0.896875
+    },
+    {
+      "scenario": "logit_shift",
+      "method": "A1_L1",
+      "completed": 5,
+      "total": 5,
+      "mean_test_loss": 0.2409512996673584,
+      "sd_test_loss": 0.053852895653957164,
+      "mean_accuracy": 0.896875
+    },
+    {
+      "scenario": "both_shifts",
+      "method": "A0_L0",
+      "completed": 0,
+      "total": 5,
+      "mean_test_loss": null,
+      "sd_test_loss": null,
+      "mean_accuracy": null
+    },
+    {
+      "scenario": "both_shifts",
+      "method": "A1_L0",
+      "completed": 0,
+      "total": 5,
+      "mean_test_loss": null,
+      "sd_test_loss": null,
+      "mean_accuracy": null
+    },
+    {
+      "scenario": "both_shifts",
+      "method": "A0_L1",
+      "completed": 0,
+      "total": 5,
+      "mean_test_loss": null,
+      "sd_test_loss": null,
+      "mean_accuracy": null
+    },
+    {
+      "scenario": "both_shifts",
+      "method": "A1_L1",
+      "completed": 5,
+      "total": 5,
+      "mean_test_loss": 0.24095130562782288,
+      "sd_test_loss": 0.0538529157353573,
+      "mean_accuracy": 0.896875
+    }
+  ],
+  "attention": [
+    {
+      "dtype": "float16",
+      "scale": 1.0,
+      "shifted": 0,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float16",
+      "scale": 1.0,
+      "shifted": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float16",
+      "scale": 10.0,
+      "shifted": 0,
+      "valid_fraction": 0.35
+    },
+    {
+      "dtype": "float16",
+      "scale": 10.0,
+      "shifted": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float16",
+      "scale": 50.0,
+      "shifted": 0,
+      "valid_fraction": 0.0171875
+    },
+    {
+      "dtype": "float16",
+      "scale": 50.0,
+      "shifted": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float16",
+      "scale": 100.0,
+      "shifted": 0,
+      "valid_fraction": 0.01171875
+    },
+    {
+      "dtype": "float16",
+      "scale": 100.0,
+      "shifted": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 1.0,
+      "shifted": 0,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 1.0,
+      "shifted": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 10.0,
+      "shifted": 0,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 10.0,
+      "shifted": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 50.0,
+      "shifted": 0,
+      "valid_fraction": 0.746875
+    },
+    {
+      "dtype": "float32",
+      "scale": 50.0,
+      "shifted": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 100.0,
+      "shifted": 0,
+      "valid_fraction": 0.221875
+    },
+    {
+      "dtype": "float32",
+      "scale": 100.0,
+      "shifted": 1,
+      "valid_fraction": 1.0
+    }
+  ]
+}
