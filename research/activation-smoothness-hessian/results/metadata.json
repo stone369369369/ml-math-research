@@ -1,0 +1,30 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "sklearn": "1.8.0",
+  "seeds": [
+    11,
+    23,
+    37,
+    51,
+    71
+  ],
+  "steps": 80,
+  "width": 6,
+  "activations": [
+    "relu",
+    "tanh",
+    "gelu",
+    "softplus1",
+    "softplus5",
+    "softplus20"
+  ],
+  "rates": [
+    "fixed1",
+    "fixed4",
+    "scaled0.5",
+    "scaled1.5",
+    "scaled2.5"
+  ]
+}

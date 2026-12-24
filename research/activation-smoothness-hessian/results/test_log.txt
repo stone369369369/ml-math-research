@@ -1,0 +1,9 @@
+test_activation_derivatives (test_experiment.MathTests.test_activation_derivatives) ... ok
+test_finite_differences (test_experiment.MathTests.test_finite_differences) ... ok
+test_hessian_decomposition (test_experiment.MathTests.test_hessian_decomposition) ... ok
+test_indefinite_tanh_example (test_experiment.MathTests.test_indefinite_tanh_example) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.056s
+
+OK
