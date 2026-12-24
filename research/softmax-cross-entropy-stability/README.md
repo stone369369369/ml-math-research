@@ -264,20 +264,729 @@ The score-gradient sum is zero up to rounding, consistent with shift invariance.
 
 ## 5. Methodology / 详细算法设计
 
-### 5.1 Research workflow / 实验流程
+### 5.1 Research workflow: detailed derivation and numerical calculations / 实验流程：逐步数学推导与数值计算
 
-1. Establish float64 shifted references; derive and independently check first- and second-order identities.
-2. Generate paired original logits and target indices from fixed seeds.
-3. Apply **common offsets** and **class-specific target gaps** independently.
-4. Quantize inputs to FP16/FP32/FP64; compare arithmetic variants on identical input vectors.
-5. Record finite loss, probability and gradient flags before computing finite-only numerical errors.
-6. Probe attention normalization and its output under large scores.
-7. Construct one trainable self-attention encoder block, with manually differentiated weights.
-8. Run a full $2\times2$ ablation of attention and classification stabilization, under four stress scenarios.
-9. Compare paired runs, retain failed step and checkpoints, and never drop failed seeds from completion rates.
-10. Store raw rows, summary, test log and visualization; rerun numerical tests and provide optional independent PyTorch checks.
+**Objective / 研究目标.** Explain precisely how each of the ten experimental stages is derived from the mathematics and translated into a computational operation. The small hand-calculated examples below illustrate the formulas; quantities explicitly labeled **measured** are taken from the already executed CSV/JSON files. The examples do not replace or enlarge the reported training experiment.
 
-The protocol changes the arithmetic, not the mathematical target. Common offsets are deliberate stressors, not observed natural shifts. Gap changes alter the target probability intentionally in the microbenchmarks, not the training objective.
+#### Step 1 — Construct the FP64 reference and verify first- and second-order identities / 建立双精度参考值并验证一阶、二阶导数
+
+Let $z=(z_1,\ldots,z_C)^T$ be a finite logit vector, $y$ the target index, and $e_y$ its one-hot vector. Start from the categorical likelihood:
+
+$$
+P(Y=y\mid z)=\frac{e^{z_y}}{\sum_{j=1}^{C}e^{z_j}}.
+$$
+
+Taking the negative natural logarithm gives
+
+$$
+\begin{aligned}
+L(z,y)&=-\log P(Y=y\mid z)\\
+&=-\log e^{z_y}+\log\sum_{j=1}^{C}e^{z_j}\\
+&=-z_y+\log\sum_{j=1}^{C}e^{z_j}.
+\end{aligned}
+$$
+
+Let $m=\max_j z_j$ and $u=z-m\mathbf 1$. Factor the common exponential out of the sum:
+
+$$
+\begin{aligned}
+\sum_j e^{z_j}&=e^m\sum_j e^{z_j-m},\\
+\log\sum_j e^{z_j}&=m+\log\sum_j e^{u_j},\\
+L(z,y)&=m+\log\sum_j e^{u_j}-z_y\\
+&=\boxed{\log\sum_j e^{u_j}-u_y}.
+\end{aligned}
+$$
+
+The reference uses this final expression in FP64 and $p_i=e^{u_i}/\sum_j e^{u_j}$. FP64 is a numerical reference rather than exact symbolic arithmetic.
+
+Differentiate the original smooth expression (the shift cancels mathematically):
+
+$$
+\begin{aligned}
+\frac{\partial L}{\partial z_i}
+&=\frac{\partial}{\partial z_i}\log\sum_j e^{z_j}
+-\frac{\partial z_y}{\partial z_i}\\
+&=\frac{e^{z_i}}{\sum_j e^{z_j}}-\delta_{iy}\\
+&=p_i-\delta_{iy}.
+\end{aligned}
+$$
+
+Using the quotient rule, with $D=\sum_k e^{z_k}$,
+
+$$
+\begin{aligned}
+\frac{\partial^2 L}{\partial z_j\partial z_i}
+&=\frac{\partial p_i}{\partial z_j}\\
+&=\frac{\delta_{ij}e^{z_i}D-e^{z_i}e^{z_j}}{D^2}\\
+&=p_i(\delta_{ij}-p_j).
+\end{aligned}
+$$
+
+Therefore $g=p-e_y$ and $H_z=\mathrm{diag}(p)-pp^T$.
+
+**Worked calculation / 数值算例.** Use $z=(2,1,0)^T$, target class 3 (one-based; index 2 in code). Then $m=2$, $u=(0,-1,-2)^T$ and
+
+$$
+\begin{aligned}
+D'&=1+e^{-1}+e^{-2}\\
+&=1+0.3678794412+0.1353352832\\
+&=1.5032147244,\\
+p&=\frac{(1,0.3678794412,0.1353352832)^T}{1.5032147244}\\
+&\approx(0.665241,0.244728,0.090031)^T,\\
+L&=\log(1.5032147244)-(-2)\\
+&=2.4076059644,\\
+g&\approx(0.665241,0.244728,-0.909969)^T.
+\end{aligned}
+$$
+
+For the Hessian, compute the entries, for example
+
+$$
+H_{11}=0.665240956(1-0.665240956)\approx0.222695,
+$$
+
+$$
+H_{12}=-0.665240956(0.244728471)\approx-0.162803.
+$$
+
+Assemble all entries:
+
+$$
+H_z\approx
+\begin{bmatrix}
+0.222695&-0.162803&-0.059892\\
+-0.162803&0.184836&-0.022033\\
+-0.059892&-0.022033&0.081925
+\end{bmatrix}.
+$$
+
+Check translation invariance by $g^T\mathbf1=0$ and $H_z\mathbf1=0$. For $v=(1,-1,0)^T$,
+
+$$
+H_zv\approx(0.385499,-0.347640,-0.037859)^T,\qquad
+v^TH_zv\approx0.733139>0.
+$$
+
+In general, $v^TH_zv=\sum_i p_i(v_i-\sum_jp_jv_j)^2\geq0$, so the Hessian is positive semidefinite. Section 5.1 Step 10 independently checks these derivatives by central differences.
+
+中文解释：先用最大值平移与直接对数域公式求参考概率和损失，然后分别通过商法则和链式法则推导梯度与 Hessian。零和梯度、零行和 Hessian 及半正定性来自同一个平移不变性质。
+
+#### Step 2 — Generate paired logits and target labels / 固定随机种子并生成配对样本
+
+For each seed $s\in\{11,23,37,53,71\}$, create $N=128$ independent vectors in $\mathbb R^{16}$ and class indices:
+
+$$
+z^{(s)}_{ni}\sim\mathcal N(0,1),
+\qquad y^{(s)}_n\sim\mathrm{Uniform}\{0,\ldots,15\}.
+$$
+
+A complete seed-specific matrix has shape $128\times16$, with $128\cdot16=2048$ logits. Five seeds give $640$ vectors per condition, or $10{,}240$ logit elements per condition.
+
+The same $(z^{(s)},y^{(s)})$ is used for each arithmetic method at a fixed seed and stress level. For two methods $a,b$, define a paired difference
+
+$$
+d_{sn}=L_a(z^{(s)}_n,y^{(s)}_n)-L_b(z^{(s)}_n,y^{(s)}_n).
+$$
+
+Pairing cancels the variation from drawing different input vectors; calculate differences only when both losses are finite, and separately report joint coverage. For illustration, if two methods on a fixed example return $2.408$ and $2.4076059644$, their signed difference is $0.0003940356$. This is a rounded illustrative value, not a new experimental CSV observation.
+
+The explicit experimental inputs are generated in the NumPy loop in [study.py](study.py): reset the generator with each seed before drawing logits and targets. Across stress type, level, seed and method/dtype, there are:
+
+$$
+2\text{ stresses}\times7\text{ levels}\times5\text{ seeds}
+\times(4+3+3)\text{ dtype/method combinations}=700\text{ groups}.
+$$
+
+FP16 has four methods (including promotion to FP32); FP32 and FP64 have three each. Thus $700\times128=89{,}600$ evaluated vector/method instances, not 89,600 independent underlying draws.
+
+中文解释：不同数值方法使用相同数据和真实类别，随机种子是独立重复实验的单位。每组的 128 个向量不能简单等同于独立 Transformer 训练实验。
+
+#### Step 3 — Derive independent offset and target-gap interventions / 分别设计整体偏移与真实类别间距压力
+
+Define the offset intervention $z^{(c)}=z+c\mathbf1$ and the target-gap intervention $z^{(g)}=z-ge_y$, with $c,g\in\{0,10,20,50,100,500,1000\}$. In exact arithmetic,
+
+$$
+\begin{aligned}
+p_i(z+c\mathbf1)
+&=\frac{e^{c}e^{z_i}}{e^{c}\sum_j e^{z_j}}=p_i(z),\\
+L(z+c\mathbf1,y)&=L(z,y).
+\end{aligned}
+$$
+
+By contrast, let $D_{-y}=\sum_{j\ne y}e^{z_j}$, holding all other logits fixed. Then
+
+$$
+\begin{aligned}
+p_y(z-ge_y)&=\frac{e^{z_y-g}}{D_{-y}+e^{z_y-g}},\\
+L(z-ge_y,y)&=\log(D_{-y}+e^{z_y-g})-z_y+g,\\
+\frac{dL(z-ge_y,y)}{dg}&=1-p_y(z-ge_y).
+\end{aligned}
+$$
+
+The gap increases true loss and may cause the stored target probability to underflow; it is not a probability-preserving shift.
+
+**Offset example.** Starting from Step 1's $z=(2,1,0)^T$, set $c=100$ to get $(102,101,100)^T$. FP32 $\log M_{\mathrm{FP32}}\approx88.72$; every naïve exponential exceeds the finite range. Shifting by 102 restores $(0,-1,-2)^T$, so the correct loss remains 2.4076059644.
+
+**Target-gap example.** Use $z=(0,0)^T$, target class 2, and $g=20$. Then $z^{(g)}=(0,-20)^T$ and
+
+$$
+\begin{aligned}
+p_y&=\frac{e^{-20}}{1+e^{-20}}\approx2.0611536\times10^{-9},\\
+L&=\log(1+e^{-20})+20\approx20.0000000021,\\
+\nabla_z L&\approx(0.999999998,-0.999999998)^T.
+\end{aligned}
+$$
+
+In FP16 the smallest positive subnormal is $2^{-24}\approx5.9604645\times10^{-8}$, so this target probability rounds to zero under rounding to nearest. The probability-domain path yields $-\log 0=+\infty$; direct loss remains representable near 20 with gradient $(1,-1)^T$. This demonstrates distinct failure mechanisms.
+
+中文解释：共同偏移不改变类别之间的差异，主要用来测试指数溢出；降低真实类别分数会改变分类概率，主要用来测试小概率的下溢和倒数溢出。两种压力分别进行，而不是混为一个变量。
+
+#### Step 4 — Quantization and arithmetic variants / 浮点量化与算法选择
+
+Define the storage conversion $Q_b(z)=\mathrm{round}_b(z)$, where $b$ is FP16, FP32 or FP64. In the main benchmark compare the calculated loss $\widehat L_{b,a}(Q_b(z),y)$ for arithmetic variant $a$ against $L_{64}(z,y)$. The total signed error decomposes exactly as
+
+$$
+\begin{aligned}
+\widehat L_{b,a}(Q_b(z),y)-L_{64}(z,y)
+&=\underbrace{\widehat L_{b,a}(Q_b(z),y)-L_{64}(Q_b(z),y)}_{\text{arithmetic error relative to FP64}}\\
+&\quad+\underbrace{L_{64}(Q_b(z),y)-L_{64}(z,y)}_{\text{input quantization error relative to FP64}}.
+\end{aligned}
+$$
+
+The existing experiment reports the total error. The decomposition describes an additional diagnostic that could be implemented by running FP64 on the quantized vectors; it is not reported as a separate executed experiment.
+
+The four computational graphs are:
+
+$$
+\begin{aligned}
+L_{\mathrm{naive}}&=-\log\frac{e^{z_y}}{\sum_j e^{z_j}},\\
+L_{\mathrm{shifted\ prob}}&=-\log\frac{e^{u_y}}{\sum_j e^{u_j}},\\
+L_{\mathrm{direct}}&=\log\sum_j e^{u_j}-u_y,\\
+L_{\mathrm{promoted}}&=L_{\mathrm{direct,FP32}}(Q_{\mathrm{FP16}}(z),y).
+\end{aligned}
+$$
+
+For normal binary floating point with $f$ fraction bits, spacing in the binade $[2^k,2^{k+1})$ is $2^{k-f}$. Near 1000, $512\leq1000<1024$ and FP16 has $f=10$, so $\mathrm{ULP}=2^{9-10}=0.5$.
+
+**Numerical example.** For logits $z=(1000.1,1000.2,1000.4)^T$,
+
+$$
+Q_{\mathrm{FP16}}(z)=(1000,1000,1000.5)^T.
+$$
+
+The original shifted vector is $(-0.3,-0.2,0)^T$. After FP16 storage it is $(-0.5,-0.5,0)^T$. Calculate
+
+$$
+p_{\mathrm{original}}=\frac{(e^{-0.3},e^{-0.2},1)^T}{e^{-0.3}+e^{-0.2}+1}
+\approx(0.289433,0.319873,0.390694)^T,
+$$
+
+$$
+p_{\mathrm{quantized}}=\frac{(e^{-0.5},e^{-0.5},1)^T}{2e^{-0.5}+1}
+\approx(0.274069,0.274069,0.451863)^T.
+$$
+
+Using high-precision shifted arithmetic on both representable inputs,
+
+$$
+\begin{aligned}
+\|p_{\mathrm{quantized}}-p_{\mathrm{original}}\|_1
+&\approx0.015365+0.045804+0.061169\\
+&=0.122338.
+\end{aligned}
+$$
+
+Even FP32 computation after FP16 storage cannot reconstruct the first two logits' original difference of 0.1. Therefore promotion before a sensitive operation can reduce arithmetic error, but it cannot undo prior rounding.
+
+中文解释：将输入先保存为 FP16 可能丢失分数之间的细小差异。之后转成 FP32 只会提高后续运算精度，无法自动恢复这些已丢失的信息。
+
+#### Step 5 — Derive numerical validity and error metrics / 有限值判定与误差计算
+
+For row $n$, define three indicators evaluated before aggregation:
+
+$$
+I_{L,n}=\mathbf1[L_n\text{ finite}],\quad
+I_{p,n}=\mathbf1[p_n\text{ all finite}],\quad
+I_{g,n}=\mathbf1[g_n\text{ all finite}].
+$$
+
+The valid-row indicator and numerical survival rate are
+
+$$
+I_n=I_{L,n}I_{p,n}I_{g,n},\qquad
+N_f=\sum_{n=1}^N I_n,\qquad
+r_{\mathrm{valid}}=\frac{N_f}{N}.
+$$
+
+Loss mean absolute error and gradient Euclidean error are calculated on the valid subset $F$:
+
+$$
+E_L=\frac{\sum_{n\in F}|\widehat L_n-L_n^*|}{N_f},
+\qquad
+E_g=\frac{\sum_{n\in F}\sqrt{\sum_i(\widehat g_{ni}-g^*_{ni})^2}}{N_f}.
+$$
+
+Probability L1 error in the implementation uses its own finite-probability row set $F_p$:
+
+$$
+E_p=\frac{\sum_{n\in F_p}\sum_i|\widehat p_{ni}-p^*_{ni}|}{|F_p|}.
+$$
+
+**Worked example.** Suppose four rows have finite status $(1,1,0,1)$, and for the three valid rows the absolute loss errors are $(0.01,0.02,0.03)$. Then
+
+$$
+N_f=1+1+0+1=3,\quad r_{\mathrm{valid}}=3/4=75\%,\quad E_L=(0.01+0.02+0.03)/3=0.02.
+$$
+
+For one gradient pair, $\widehat g=(0.66,0.25,-0.91)^T$, $g^*=(0.665240956,0.244728471,-0.909969427)^T$,
+
+$$
+\begin{aligned}
+\|\widehat g-g^*\|_2
+&=\sqrt{(-0.005240956)^2+(0.005271529)^2+(-0.000030573)^2}\\
+&\approx0.00743351.
+\end{aligned}
+$$
+
+If $N_f=0$, the error is undefined, not zero. A reported mean error of zero in such a group would incorrectly reward numerical failure. In the raw results, undefined values are blank; in JSON summaries they are null.
+
+**Measured result:** at FP16 true-class gap $g=20$, direct shifted loss has $640/640=100\%$ valid rows and pooled conditional loss MAE $0.0062559484$, compared with $0/640=0\%$ for shifted probability followed by log. FP32 computation on the stored FP16 vectors has $640/640$ valid rows and MAE $0.0037944588$. These values are from [summary.json](results/summary.json).
+
+中文解释：首先分别检查损失、概率、梯度是否有限，再计算有效率和误差。失败样本必须保留在有效率的分母中；条件误差不能单独用于判断方法的优劣。
+
+#### Step 6 — Derive the attention-score amplification test / 注意力矩阵计算与压力实验
+
+For $T$ tokens and query/key dimension $d_k$,
+
+$$
+Q=XW_Q,\quad K=XW_K,\quad V=XW_V,\quad
+S=\alpha QK^T/\sqrt{d_k},\quad A_{ij}=\frac{e^{S_{ij}-m_i}}{\sum_{\ell}e^{S_{i\ell}-m_i}},
+\quad U=AV.
+$$
+
+If components of $q_i$ and $k_j$ are independent, zero-mean, unit-variance, then
+
+$$
+\begin{aligned}
+\mathrm{Var}(q_i^Tk_j)
+&=\mathrm{Var}\left(\sum_{\ell=1}^{d_k}q_{i\ell}k_{j\ell}\right)\\
+&=\sum_{\ell=1}^{d_k}\mathrm{Var}(q_{i\ell}k_{j\ell})=d_k,\\
+\mathrm{Var}(q_i^Tk_j/\sqrt{d_k})&=1,\\
+\mathrm{Var}(\alpha q_i^Tk_j/\sqrt{d_k})&=\alpha^2.
+\end{aligned}
+$$
+
+This is an idealized independent-component assumption, not a guarantee for learned queries and keys.
+
+**Small matrix calculation.** Choose $d_k=2$, $\alpha=100\sqrt{2}$ and
+
+$$
+Q=\begin{bmatrix}1&0\\0&1\end{bmatrix},\quad
+K=\begin{bmatrix}1&0.99\\1.01&1\end{bmatrix},\quad
+V=\begin{bmatrix}2\\4\end{bmatrix}.
+$$
+
+Then
+
+$$
+S=\frac{100\sqrt2}{\sqrt2}QK^T=
+\begin{bmatrix}100&101\\99&100\end{bmatrix}.
+$$
+
+Both rows become $(-1,0)$ after subtracting their row maximum. Therefore
+
+$$
+A=\frac{1}{e^{-1}+1}\begin{bmatrix}e^{-1}&1\\e^{-1}&1\end{bmatrix}
+\approx\begin{bmatrix}0.268941&0.731059\\0.268941&0.731059\end{bmatrix}.
+$$
+
+$$
+U=AV\approx
+\begin{bmatrix}
+0.268941(2)+0.731059(4)\\
+0.268941(2)+0.731059(4)
+\end{bmatrix}
+=\begin{bmatrix}3.462117\\3.462117\end{bmatrix}.
+$$
+
+The naïve FP32 exponentials of scores at least 99 overflow; shifted normalization obtains finite attention weights. This example uses two tokens only to make the calculation transparent. In the actual score probe the dimensions are $T=8,d_k=16$, 32 sequences per group and $\alpha\in\{1,10,50,100\}$:
+
+$$
+5\text{ seeds}\times4\text{ scales}\times2\text{ dtypes}\times2\text{ normalizers}=80\text{ groups}.
+$$
+
+At $\alpha=100$, there are $32\times8\times5=1280$ query rows per dtype/method. **Measured:** naïve FP16 produces 15 finite rows ($15/1280=1.171875\%$); naïve FP32 produces 284 ($284/1280=22.1875\%$). Both shifted variants produce 1280 finite rows (100%). See [attention.csv](results/attention.csv) and [summary.json](results/summary.json).
+
+中文解释：分数放大后观察注意力输出的稳定性。利用每个查询行的最大值进行平移，而不是对整个注意力矩阵减去同一个不相关的行最大值，在保持每行概率的前提下避免正指数溢出。
+
+#### Step 7 — Complete self-attention forward and backward propagation / 完整 Transformer 前向传播与反向传播
+
+The actual model in Section 5.5 has $T=6,d=8,h=12,C=2$. Count every trainable element:
+
+$$
+4d^2+(dh+h)+(hd+d)+(dC+C)
+=256+108+104+18=486.
+$$
+
+The following intentionally reduced example ($T=2,d=h=1,C=2$) preserves the same computational structure for manual calculation. It is a worked example, not an additional training run.
+
+**A. Forward propagation / 前向计算**
+
+Set
+
+$$
+X=\begin{bmatrix}0\\1\end{bmatrix},\quad
+W_Q=W_K=W_V=W_O=W_1=W_2=1,\quad b_1=b_2=0,\quad
+W_c=\begin{bmatrix}1&-1\end{bmatrix},\quad b_c=(0,0).
+$$
+
+Choose target class 2, so $e_y=(0,1)$. First,
+
+$$
+Q=K=V=X,\quad S=QK^T=\begin{bmatrix}0&0\\0&1\end{bmatrix},\quad
+A=\begin{bmatrix}0.5&0.5\\0.268941&0.731059\end{bmatrix}.
+$$
+
+Compute successive layers:
+
+$$
+\begin{aligned}
+U=AV&=(0.5,0.731058579)^T,\\
+R=X+UW_O&=(0.5,1.731058579)^T,\\
+D=RW_1+b_1&=(0.5,1.731058579)^T,\\
+F=\tanh(D)&\approx(0.462117157,0.939180906)^T,\\
+B=R+FW_2+b_2&\approx(0.962117157,2.670239484)^T.
+\end{aligned}
+$$
+
+Average over the two tokens:
+
+$$
+\begin{aligned}
+h_{\mathrm{pool}}&=(0.962117157+2.670239484)/2\\
+&=1.816178321,\\
+z=h_{\mathrm{pool}}W_c&=(1.816178321,-1.816178321),\\
+p&\approx(0.974227998,0.025772002),\\
+L&=\log(1+e^{-3.632356642})+3.632356642\\
+&\approx3.658466560.
+\end{aligned}
+$$
+
+**B. Output-layer and FFN gradients / 输出层和前馈网络梯度**
+
+Use the direct cross-entropy derivative:
+
+$$
+g_z=p-e_y=(0.974227998,-0.974227998).
+$$
+
+Then
+
+$$
+\begin{aligned}
+G_{W_c}&=h_{\mathrm{pool}}^Tg_z\approx(1.769371769,-1.769371769),\\
+G_{b_c}&=g_z,\\
+G_h&=g_zW_c^T=0.974227998+0.974227998=1.948455995,\\
+G_B&=(G_h/2,G_h/2)^T=(0.974227998,0.974227998)^T.
+\end{aligned}
+$$
+
+For $B=R+FW_2+b_2$:
+
+$$
+\begin{aligned}
+G_{W_2}&=F^TG_B\\
+&=0.462117157(0.974227998)+0.939180906(0.974227998)\\
+&\approx1.365183806,\\
+G_{b_2}&=\mathbf1^TG_B=1.948455995.
+\end{aligned}
+$$
+
+Using $d\tanh(a)/da=1-\tanh^2(a)$,
+
+$$
+\begin{aligned}
+G_D&=(G_BW_2^T)\odot(1-F^2)\\
+&\approx(0.766179400,0.114899697)^T,\\
+G_{W_1}&=R^TG_D=0.5(0.766179400)+1.731058579(0.114899697)\\
+&\approx0.581987805,\\
+G_{b_1}&=0.766179400+0.114899697=0.881079097,\\
+G_R&=G_B+G_DW_1^T\approx(1.740407398,1.089127694)^T.
+\end{aligned}
+$$
+
+**C. Attention backward propagation / 注意力反向计算**
+
+Because $R=X+UW_O$,
+
+$$
+\begin{aligned}
+G_{W_O}&=U^TG_R\\
+&=0.5(1.740407398)+0.731058579(1.089127694)\\
+&\approx1.666419843,\\
+G_U&=G_RW_O^T=G_R,\\
+G_A&=G_UV^T=
+\begin{bmatrix}0&1.740407398\\0&1.089127694\end{bmatrix},\\
+G_V&=A^TG_U.
+\end{aligned}
+$$
+
+For each query use the rowwise Jacobian-vector formula:
+
+$$
+(G_S)_{ij}=A_{ij}\left[(G_A)_{ij}-\sum_{\ell}A_{i\ell}(G_A)_{i\ell}\right].
+$$
+
+First row calculation:
+
+$$
+\begin{aligned}
+m_G&=0.5(0)+0.5(1.740407398)=0.870203699,\\
+(G_S)_{11}&=0.5(0-0.870203699)=-0.4351018495,\\
+(G_S)_{12}&=0.5(1.740407398-0.870203699)=0.4351018495.
+\end{aligned}
+$$
+
+Second row calculation:
+
+$$
+\begin{aligned}
+(G_S)_{21}&=-(0.268941421)(0.731058579)(1.089127694)\approx-0.214135502,\\
+(G_S)_{22}&\approx0.214135502.
+\end{aligned}
+$$
+
+Thus
+
+$$
+G_S\approx\begin{bmatrix}-0.435102&0.435102\\-0.214136&0.214136\end{bmatrix}.
+$$
+
+Since $S=QK^T/\sqrt d$ and $d=1$,
+
+$$
+G_Q=G_SK,\quad G_K=G_S^TQ,\quad
+G_{W_Q}=X^TG_Q,\quad G_{W_K}=X^TG_K,\quad G_{W_V}=X^TG_V.
+$$
+
+Substitute $X=Q=K=V=(0,1)^T$:
+
+$$
+\begin{aligned}
+G_{W_Q}&=0.214135502,\\
+G_{W_K}&=0.214135502,\\
+G_{W_V}&=0.5(1.740407398)+0.731058579(1.089127694)\\
+&\approx1.666419843.
+\end{aligned}
+$$
+
+**D. Parameter update / 参数更新**
+
+Use the experiment's learning rate $\eta=0.08$ and SGD formula
+
+$$
+\theta_{\mathrm{new}}=\theta-\eta\nabla_\theta L.
+$$
+
+For example,
+
+$$
+\begin{aligned}
+W_Q^{\mathrm{new}}&=1-0.08(0.214135502)\\
+&=0.982869160,\\
+W_1^{\mathrm{new}}&=1-0.08(0.581987805)\approx0.953440976,\\
+b_1^{\mathrm{new}}&=0-0.08(0.881079097)\approx-0.070486328.
+\end{aligned}
+$$
+
+In the actual full batch, the class-head gradients are divided by $N=256$ and then all weight gradients are summed across examples. The derivative formulas and order of computation agree with the manual NumPy backpropagation in [study.py](study.py), while the numerical values above are for the deliberately smaller model.
+
+中文解释：从输入矩阵开始，逐步计算 Q、K、V、注意力分数、Softmax、残差连接、前馈网络、池化、分类 logits 和交叉熵。反向传播则从损失对 logits 的一阶导数出发，使用矩阵链式法则依次求出十组参数的梯度，再用 SGD 更新。注意力矩阵的梯度行和为零，因此验证了平移不变性。
+
+#### Step 8 — Derive the factorial ablation design / 双因素消融设计与训练稳定性计算
+
+Let $a\in\{0,1\}$ denote naïve or max-shifted attention and $\ell\in\{0,1\}$ denote probability-domain or direct log-domain cross-entropy. Their combination is
+
+$$
+\mathcal M=\{(0,0),(1,0),(0,1),(1,1)\}.
+$$
+
+The four scenarios use $(c_A,c_L)\in\{(0,0),(100,0),(0,100),(100,100)\}$ at training steps $t\geq20$; before step 20 both offsets are zero. The shifted inputs are
+
+$$
+S_t'=S_t+c_A\mathbf1\mathbf1^T,\qquad
+z_t'=z_t+c_L\mathbf1.
+$$
+
+Exact probabilities remain invariant. The experiment runs $4\times4\times5=80$ complete-or-failed training trajectories, each allowed up to 80 SGD updates.
+
+Define $Y_{s,a,\ell,c}=1$ if the seed completes all 80 updates and otherwise 0. For the both-shifts scenario the **measured** cell means are
+
+$$
+\bar Y_{00}=0/5=0,\quad \bar Y_{10}=0,\quad
+\bar Y_{01}=0,\quad \bar Y_{11}=5/5=1.
+$$
+
+A descriptive difference-in-differences interaction on the completion-probability scale is
+
+$$
+\begin{aligned}
+\Delta_{A,L}
+&=(\bar Y_{11}-\bar Y_{01})-(\bar Y_{10}-\bar Y_{00})\\
+&=(1-0)-(0-0)=1.
+\end{aligned}
+$$
+
+For attention-only stress, measured completion means are $(0,1,0,1)$ in method order $(00,10,01,11)$, so the averaged main effect of attention stabilization is
+
+$$
+\Delta_A=\frac{(1-0)+(1-0)}2=1.
+$$
+
+For classification-only stress, the measured completion means are $(0,0,1,1)$, giving $\Delta_L=((1-0)+(1-0))/2=1$. All are descriptive contrasts under injected offsets, not statistical proof of synergy in natural training.
+
+中文解释：四种算法与四种压力条件交叉组合。通过分别打开和关闭注意力及损失稳定计算，观察单独作用与联合作用，而不是仅比较两套完全不同的模型。
+
+#### Step 9 — Compare paired seeds, failures and held-out checkpoints / 配对比较、失败记录及测试集评估
+
+For each trajectory define
+
+$$
+\tau_s=\min\{t\in\{0,\ldots,79\}:\text{a required intermediate or gradient is non-finite}\},
+$$
+
+setting $\tau_s=80$ if all 80 updates are completed. The completion rate is
+
+$$
+R=\frac{1}{5}\sum_{s\in\{11,23,37,53,71\}}\mathbf1[\tau_s=80].
+$$
+
+The implementation logs the first failure step (blank when completed) and evaluates the last finite in-memory parameter state using the clean stable test function. It stores checkpoint evaluation metrics, not serialized model checkpoint files; a failed run is still a failure even when its last finite checkpoint achieves reasonable accuracy.
+
+**Measured paired test cross-entropy for A1_L1:**
+
+| Seed | Clean | Both shifts | Completed under both |
+|---|---:|---:|---|
+| 11 | 0.2414453626 | 0.2414453626 | yes |
+| 23 | 0.2512381673 | 0.2512381673 | yes |
+| 37 | 0.3167425394 | 0.3167425394 | yes |
+| 53 | 0.2293101251 | 0.2293101549 | yes |
+| 71 | 0.1660203189 | 0.1660203040 | yes |
+
+Source: [training.csv](results/training.csv). The completed both-shifts mean is
+
+$$
+\begin{aligned}
+\bar L&=\frac{0.2414453626+0.2512381673+0.3167425394+0.2293101549+0.1660203040}{5}\\
+&=\frac{1.2047565282}{5}\\
+&\approx0.2409513056.
+\end{aligned}
+$$
+
+For sample standard deviation,
+
+$$
+s_L=\sqrt{\frac{\sum_{i=1}^{5}(L_i-\bar L)^2}{5-1}}\approx0.0538529157.
+$$
+
+The individual test accuracies are $(0.875,0.890625,0.875,0.90625,0.9375)$:
+
+$$
+\overline{\mathrm{Acc}}=\frac{56+57+56+58+60}{5\cdot64}=0.896875.
+$$
+
+The paired mean difference between both-shifts and clean A1_L1 is approximately $2.98\times10^{-9}$, close to floating-point rounding scale. This is evidence of invariance in this controlled setting, not predictive improvement. Across all four scenarios and all methods, the **measured** completion rate is $45/80=56.25\%$; 35 failures occur at stress injection step 20.
+
+If a cell has no completed seeds, its completed-run mean test loss is undefined; it must not be computed by quietly treating failed checkpoint metrics as completed trajectories.
+
+中文解释：同一个随机种子的干净实验和压力实验进行配对，而不是比较不同初始参数。失败实验保留在统计分母中。平均测试损失和标准差只用于成功完成训练的样本，且必须同时报告成功率。
+
+#### Step 10 — Validate derivatives and preserve reproducibility / 数值验证与可复现研究材料
+
+Use the directional derivative identity for any differentiable loss:
+
+$$
+\begin{aligned}
+\phi(t)&=L(\theta+tv),\\
+\phi'(0)&=\nabla_\theta L(\theta)^Tv,\\
+\phi''(0)&=v^TH_\theta v.
+\end{aligned}
+$$
+
+By Taylor expansion around zero,
+
+$$
+\begin{aligned}
+L(\theta+\varepsilon v)&=L(\theta)+\varepsilon g^Tv+\frac{\varepsilon^2}{2}v^THv+O(\varepsilon^3),\\
+L(\theta-\varepsilon v)&=L(\theta)-\varepsilon g^Tv+\frac{\varepsilon^2}{2}v^THv+O(\varepsilon^3).
+\end{aligned}
+$$
+
+Subtract and divide:
+
+$$
+\boxed{\frac{L(\theta+\varepsilon v)-L(\theta-\varepsilon v)}{2\varepsilon}
+=g^Tv+O(\varepsilon^2)}.
+$$
+
+Analogously, a central difference on the gradient gives a Hessian-vector product in exact arithmetic up to $O(\varepsilon^2)$ truncation error for sufficiently smooth functions:
+
+$$
+\boxed{\frac{\nabla L(\theta+\varepsilon v)-\nabla L(\theta-\varepsilon v)}{2\varepsilon}
+=Hv+O(\varepsilon^2)}.
+$$
+
+These formulas also incur floating-point cancellation/rounding; arbitrarily small $\varepsilon$ is not necessarily better.
+
+**Numerical check on the Step 1 logits.** Let $v=(1,-1,0)^T$ and $\varepsilon=10^{-5}$. Compute
+
+$$
+\begin{aligned}
+g^Tv&=0.6652409558-0.2447284711=0.4205124847,\\
+L(z+\varepsilon v)&\approx2.4076101696058845,\\
+L(z-\varepsilon v)&\approx2.4076017593561900,\\
+\text{central difference}&=\frac{0.0000084102496945}{0.00002}\approx0.4205124847.
+\end{aligned}
+$$
+
+For the second-order check, central differencing the Softmax probability vectors produces
+
+$$
+\frac{p(z+\varepsilon v)-p(z-\varepsilon v)}{2\varepsilon}
+\approx(0.3854988285,-0.3476398485,-0.0378589800)^T,
+$$
+
+which matches $H_zv$ in Step 1. This is a logit-space Hessian check, not a claim that the entire Transformer parameter Hessian is PSD.
+
+For every trainable weight $W$, the existing test chooses a normalized direction $V_W$ and verifies the analytic backpropagation against
+
+$$
+D_{\mathrm{FD}}=
+\frac{L(W+\varepsilon V_W)-L(W-\varepsilon V_W)}{2\varepsilon},
+\qquad D_{\mathrm{analytic}}=\sum_{ij}(G_W)_{ij}(V_W)_{ij}
+$$
+
+(with the corresponding elementwise sum for vectors). Other parameters remain fixed during the check. These tests use FP64 on smooth finite inputs.
+
+From the research directory, reproduce the original experiment:
+
+    python -m pip install -r requirements.txt
+    OPENBLAS_NUM_THREADS=1 python study.py
+    python -m unittest -v test_study
+
+The actual stored [test log](results/tests.txt) reports seven passed tests, including the directional checks for all parameter arrays. The independent [PyTorch script](verify_torch.py) compares autograd to manual gradients and can be run after installing PyTorch; it remains unexecuted in the original NumPy-only environment.
+
+| Reproducibility output | Research evidence |
+|---|---|
+| [micro.csv](results/micro.csv) | Seed-wise finite flags aggregated by group and numerical errors |
+| [attention.csv](results/attention.csv) | Attention normalization validity and output error |
+| [training.csv](results/training.csv) | Seed, scenario, method, failure step, checkpoint test metrics |
+| [traces.csv](results/traces.csv) | Finite training steps, loss and gradient norm |
+| [summary.json](results/summary.json) | Grouped numerical results and runtime versions |
+| [stability.svg](results/stability.svg) | Visual comparison of FP16 stress and training completion |
+| [tests.txt](results/tests.txt) | Executed mathematical test report |
+
+中文解释：通过中心差分独立验证梯度和 Hessian-vector product，并将代码、随机种子、实际数值结果、失败记录和测试报告一起保存。上述手算例子的作用是理解和检查推导，而实际实验数据以保存的 CSV/JSON 为准。该扩展没有增加新的训练运行，也没有将可选 PyTorch 验证描述成已经运行。
 
 ### 5.2 Stable arithmetic pseudocode / 稳定算法
 
