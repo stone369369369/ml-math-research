@@ -2,6 +2,8 @@
 
 A study portfolio connecting calculus, scientific Python, deep learning and research methodology. Intended as preparation for graduate-level ML research, not a claim of novel research or an official UT Austin admissions qualification.
 
+**Gradient saturation and signal propagation:** [Bilingual research report, proofs, executed experiments and ablation study](research/gradient-saturation/README.md).
+
 ## Continuous-time optimization
 
 **Hessian-aware adaptive integration:** [Bilingual research manuscript](research/hessian-aware-adaptive-integration/README.md) · [Expanded 11-section research manuscript and 221 new experiments](research/hessian-aware-adaptive-integration/extension/README.md) · [Mathematical derivations and four proofs](research/hessian-aware-adaptive-integration/MATHEMATICS.md) · [Executed experiments](research/hessian-aware-adaptive-integration/results/summary.json) · [Work–accuracy figure](research/hessian-aware-adaptive-integration/results/work_accuracy.png).

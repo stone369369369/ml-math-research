@@ -1,0 +1,9 @@
+test_activation_derivatives (test_experiment.Checks.test_activation_derivatives) ... ok
+test_full_jacobian (test_experiment.Checks.test_full_jacobian) ... ok
+test_parameter_gradients (test_experiment.Checks.test_parameter_gradients) ... ok
+test_reproducibility_and_invariants (test_experiment.Checks.test_reproducibility_and_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+OK
