@@ -6,6 +6,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 **Softmax and cross-entropy numerical stability:** [Bilingual research report, detailed methodology, derivations and executed factorial ablations](research/softmax-cross-entropy-stability/README.md) · [Measured results](research/softmax-cross-entropy-stability/results/summary.json) · [Stability figure](research/softmax-cross-entropy-stability/results/stability.svg).
 
+**Experiment 1 — numerical gradient checking:** [Bilingual research report, mathematical proofs, detailed methodology and executed experiments](research/numerical-gradient-checking/README.md) · [Measured results](research/numerical-gradient-checking/results/summary.json) · [Precision and convergence figure](research/numerical-gradient-checking/results/error_curves.svg).
+
 **Experiment 2 — numerical stability of Softplus, Softmax and BCE:** [Bilingual research manuscript, detailed mathematical methodology and ablations](research/numerical-stability-experiment-2/README.md) · [Measured results](research/numerical-stability-experiment-2/results/summary.json) · [Numerical stability figure](research/numerical-stability-experiment-2/results/stability.svg).
 
 ## Continuous-time optimization
