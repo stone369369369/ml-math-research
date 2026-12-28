@@ -1,0 +1,211 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scalar_cases": 42,
+  "random_trials": 900,
+  "training_runs": 30,
+  "random_depth20": [
+    {
+      "activation": "sigmoid",
+      "init": "xavier",
+      "depth": 20,
+      "q25": 1.2717012081634185e-13,
+      "median": 1.9445995903918617e-13,
+      "q75": 2.9350827867660653e-13,
+      "zero_fraction": 0.0
+    },
+    {
+      "activation": "sigmoid",
+      "init": "he",
+      "depth": 20,
+      "q25": 4.164821475918683e-11,
+      "median": 6.787859264270529e-11,
+      "q75": 9.388730024794609e-11,
+      "zero_fraction": 0.0
+    },
+    {
+      "activation": "tanh",
+      "init": "xavier",
+      "depth": 20,
+      "q25": 0.09925456983088006,
+      "median": 0.1428611765085419,
+      "q75": 0.25196077450946874,
+      "zero_fraction": 0.0
+    },
+    {
+      "activation": "relu",
+      "init": "xavier",
+      "depth": 20,
+      "q25": 0.00023355136160675647,
+      "median": 0.0005484321421276631,
+      "q75": 0.0007350228812495547,
+      "zero_fraction": 0.0
+    },
+    {
+      "activation": "relu",
+      "init": "he",
+      "depth": 20,
+      "q25": 0.239156594285319,
+      "median": 0.5615945135387277,
+      "q75": 0.7526634303995448,
+      "zero_fraction": 0.0
+    }
+  ],
+  "random_depth50": [
+    {
+      "activation": "sigmoid",
+      "init": "xavier",
+      "depth": 50,
+      "q25": 6.415389517616592e-33,
+      "median": 1.3575215500202794e-32,
+      "q75": 2.511739407343561e-32,
+      "zero_fraction": 0.0
+    },
+    {
+      "activation": "sigmoid",
+      "init": "he",
+      "depth": 50,
+      "q25": 1.3215380851194943e-26,
+      "median": 3.212759873752238e-26,
+      "q75": 6.401476496340259e-26,
+      "zero_fraction": 0.0
+    },
+    {
+      "activation": "tanh",
+      "init": "xavier",
+      "depth": 50,
+      "q25": 0.02489844836996182,
+      "median": 0.038109943788150344,
+      "q75": 0.0960696936481917,
+      "zero_fraction": 0.0
+    },
+    {
+      "activation": "relu",
+      "init": "xavier",
+      "depth": 50,
+      "q25": 7.975515215849194e-10,
+      "median": 2.288560367787524e-09,
+      "q75": 4.375038026935208e-09,
+      "zero_fraction": 0.0
+    },
+    {
+      "activation": "relu",
+      "init": "he",
+      "depth": 50,
+      "q25": 0.026761388297517796,
+      "median": 0.07679134323882188,
+      "q75": 0.146801915972212,
+      "zero_fraction": 0.0
+    }
+  ],
+  "training_medians": [
+    {
+      "activation": "sigmoid",
+      "depth": 5,
+      "step": 0,
+      "train_bce": 0.7224562993393742,
+      "test_accuracy": 0.5,
+      "first_grad": 0.00026524075214218797,
+      "output_grad": 0.24298652465985923
+    },
+    {
+      "activation": "sigmoid",
+      "depth": 5,
+      "step": 150,
+      "train_bce": 0.6887842970553341,
+      "test_accuracy": 0.5,
+      "first_grad": 0.00023361029338809497,
+      "output_grad": 0.0001524281656887334
+    },
+    {
+      "activation": "sigmoid",
+      "depth": 20,
+      "step": 0,
+      "train_bce": 0.7232512947604883,
+      "test_accuracy": 0.53125,
+      "first_grad": 4.308679903743333e-14,
+      "output_grad": 0.28225138320120036
+    },
+    {
+      "activation": "sigmoid",
+      "depth": 20,
+      "step": 150,
+      "train_bce": 0.6887461892700216,
+      "test_accuracy": 0.5,
+      "first_grad": 4.844437578468363e-14,
+      "output_grad": 2.7345249400693732e-11
+    },
+    {
+      "activation": "tanh",
+      "depth": 5,
+      "step": 0,
+      "train_bce": 0.7166316559340324,
+      "test_accuracy": 0.5,
+      "first_grad": 0.15752650332926202,
+      "output_grad": 0.09958319856993812
+    },
+    {
+      "activation": "tanh",
+      "depth": 5,
+      "step": 150,
+      "train_bce": 0.01124874962364001,
+      "test_accuracy": 0.9375,
+      "first_grad": 0.013657040005103043,
+      "output_grad": 0.022891519864115813
+    },
+    {
+      "activation": "tanh",
+      "depth": 20,
+      "step": 0,
+      "train_bce": 0.6925610068771055,
+      "test_accuracy": 0.53125,
+      "first_grad": 0.036208144299688876,
+      "output_grad": 0.06859381613496397
+    },
+    {
+      "activation": "tanh",
+      "depth": 20,
+      "step": 150,
+      "train_bce": 0.010773979106212538,
+      "test_accuracy": 0.875,
+      "first_grad": 0.001207546316007676,
+      "output_grad": 0.022536559790557232
+    },
+    {
+      "activation": "relu",
+      "depth": 5,
+      "step": 0,
+      "train_bce": 0.7425709977382671,
+      "test_accuracy": 0.5,
+      "first_grad": 0.10589794271762039,
+      "output_grad": 0.24476217680484685
+    },
+    {
+      "activation": "relu",
+      "depth": 5,
+      "step": 150,
+      "train_bce": 0.057726785210560703,
+      "test_accuracy": 0.734375,
+      "first_grad": 0.06240933491085889,
+      "output_grad": 0.03801596255448859
+    },
+    {
+      "activation": "relu",
+      "depth": 20,
+      "step": 0,
+      "train_bce": 0.6944005320313098,
+      "test_accuracy": 0.5,
+      "first_grad": 0.03728735598472322,
+      "output_grad": 0.018101196056249547
+    },
+    {
+      "activation": "relu",
+      "depth": 20,
+      "step": 150,
+      "train_bce": 0.5454638531405382,
+      "test_accuracy": 0.578125,
+      "first_grad": 0.04735516666755274,
+      "output_grad": 0.015693882398000167
+    }
+  ]
+}

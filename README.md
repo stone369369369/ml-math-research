@@ -10,6 +10,10 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 **Experiment 2 — numerical stability of Softplus, Softmax and BCE:** [Bilingual research manuscript, detailed mathematical methodology and ablations](research/numerical-stability-experiment-2/README.md) · [Measured results](research/numerical-stability-experiment-2/results/summary.json) · [Numerical stability figure](research/numerical-stability-experiment-2/results/stability.svg).
 
+
+
+**Experiment 3 — vanishing gradients:** [Ten-standard bilingual research report, mathematical proofs, and executed experiments](research/vanishing-gradients-experiment-3/README.md) · [Results](research/vanishing-gradients-experiment-3/results/summary.json) · [PyTorch verification](research/vanishing-gradients-experiment-3/results/torch_verification.json) · [Gradient-decay figure](research/vanishing-gradients-experiment-3/results/gradient_decay.svg).
+
 ## Continuous-time optimization
 
 **Hessian-aware adaptive integration:** [Bilingual research manuscript](research/hessian-aware-adaptive-integration/README.md) · [Expanded 11-section research manuscript and 221 new experiments](research/hessian-aware-adaptive-integration/extension/README.md) · [Mathematical derivations and four proofs](research/hessian-aware-adaptive-integration/MATHEMATICS.md) · [Executed experiments](research/hessian-aware-adaptive-integration/results/summary.json) · [Work–accuracy figure](research/hessian-aware-adaptive-integration/results/work_accuracy.png).

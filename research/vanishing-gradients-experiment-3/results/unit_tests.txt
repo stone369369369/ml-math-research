@@ -1,0 +1,14 @@
+test_all_scalar_cases (test_experiment.GradientTests.test_all_scalar_cases) ... ok
+test_centered_sigmoid (test_experiment.GradientTests.test_centered_sigmoid) ... ok
+test_directional_central_difference (test_experiment.GradientTests.test_directional_central_difference) ... ok
+test_parameter_directional_difference (test_experiment.GradientTests.test_parameter_directional_difference) ... ok
+test_precision_underflow (test_experiment.GradientTests.test_precision_underflow) ... ok
+test_relu_branches (test_experiment.GradientTests.test_relu_branches) ... ok
+test_reproducible_training (test_experiment.GradientTests.test_reproducible_training) ... ok
+test_scalar_bound_and_sign (test_experiment.GradientTests.test_scalar_bound_and_sign) ... ok
+test_stable_bce (test_experiment.GradientTests.test_stable_bce) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.038s
+
+OK

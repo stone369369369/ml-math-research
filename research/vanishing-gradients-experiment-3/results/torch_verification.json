@@ -1,0 +1,13 @@
+{
+  "torch": "2.16.0+cpu",
+  "dtype": "float64",
+  "device": "cpu",
+  "scalar_checks": 42,
+  "scalar_max_relative_error": 6.018045898071075e-14,
+  "probe_checks": 60,
+  "probe_max_relative_error": 9.902034328266438e-15,
+  "bce_checks": 12,
+  "bce_gradient_max_relative_error": 1.2559285526909681e-14,
+  "bce_loss_max_absolute_error": 1.1102230246251565e-16,
+  "status": "PASS"
+}
