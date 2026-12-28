@@ -1,0 +1,11 @@
+test_all_finite_extremes (test_study.TestBCE.test_all_finite_extremes) ... ok
+test_anchor_failures (test_study.TestBCE.test_anchor_failures) ... ok
+test_equivalence_and_finite_difference (test_study.TestBCE.test_equivalence_and_finite_difference) ... ok
+test_hvp_nonzero (test_study.TestBCE.test_hvp_nonzero) ... ok
+test_small_tail (test_study.TestBCE.test_small_tail) ... ok
+test_soft_labels_counterexample (test_study.TestBCE.test_soft_labels_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.031s
+
+OK

@@ -1,0 +1,5 @@
+moderate-point assertions and signed-softplus HVP assertions passed
+fused_bce nonfinite 0 lost tails {'loss': 2, 'gradient': 0, 'curvature': 4}
+signed_logaddexp nonfinite 4 lost tails {'loss': 0, 'gradient': 0, 'curvature': 0}
+signed_softplus nonfinite 0 lost tails {'loss': 0, 'gradient': 0, 'curvature': 6}
+PyTorch version: 2.16.0+cpu

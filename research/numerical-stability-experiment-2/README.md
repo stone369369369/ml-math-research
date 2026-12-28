@@ -10,6 +10,8 @@
 
 [Measured summary](results/summary.json) · [Four benchmark cases](results/anchors.csv) · [Raw scalar results](results/scalar.csv) · [Raw vector results](results/softmax.csv) · [Training runs](results/training.csv) · [Test log](results/tests.txt)
 
+**BCE-focused extension / BCE 专项研究（2026-12-28）：** [Ten-standard bilingual report, 140,454 method evaluations, executed PyTorch first/second derivatives, HVP and precision thresholds](bce-stability/README.md) · [Summary](bce-stability/results/summary.json) · [Figure](bce-stability/results/stability.svg). This new extension has its own executed PyTorch checks; it does not change the earlier experiment's verification status.
+
 ## 1. Abstract / 研究摘要
 
 We compare direct and algebraically stabilized evaluations of Softplus, Softmax and binary cross-entropy (BCE) in FP16, FP32 and FP64. The experiment separates overflow, probability saturation, cancellation, underflow and input quantization, rather than treating all numerical problems as NaN. We execute 1,674 scalar evaluations (including BCE gradients), 675 vector evaluations and 100 paired logistic-regression training runs. Shifted Softmax and stable Softplus/BCE produce finite results on every tested input; however, some representable reference tails disappear at lower precision. Using both a stable forward loss and stable analytical gradient completes all 25 assigned training runs, whereas each of the other factorial conditions completes only five of its 25 runs. Independent Decimal and finite-difference tests check the mathematical identities. The findings describe this controlled setting, not all model architectures or devices.
