@@ -1,0 +1,48 @@
+{
+  "torch": "2.16.0+cpu",
+  "device": "cpu",
+  "dtype": "float64",
+  "checks": [
+    {
+      "case": "cubic",
+      "loss_abs_error": 0.0,
+      "manual_vs_autograd": 0.0,
+      "central_vs_autograd": 2.1183943488267687e-10,
+      "manual_pass": true,
+      "central_pass": true,
+      "torch_gradcheck": true
+    },
+    {
+      "case": "linear_regression",
+      "loss_abs_error": 0.0,
+      "manual_vs_autograd": 0.0,
+      "central_vs_autograd": 1.2408685190479218e-12,
+      "manual_pass": true,
+      "central_pass": true,
+      "torch_gradcheck": true
+    },
+    {
+      "case": "logistic_bce",
+      "loss_abs_error": 0.0,
+      "manual_vs_autograd": 0.0,
+      "central_vs_autograd": 1.7588708267624042e-12,
+      "manual_pass": true,
+      "central_pass": true,
+      "torch_gradcheck": true
+    },
+    {
+      "case": "tanh_mlp",
+      "loss_abs_error": 0.0,
+      "manual_vs_autograd": 5.551115123125783e-17,
+      "central_vs_autograd": 1.313730790819534e-10,
+      "manual_pass": true,
+      "central_pass": true,
+      "torch_gradcheck": true
+    }
+  ],
+  "relu_kink": {
+    "autograd": 0.0,
+    "central": 0.5,
+    "gradcheck": false
+  }
+}
