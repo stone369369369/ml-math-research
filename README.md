@@ -14,6 +14,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 **Experiment 3 — vanishing gradients:** [Ten-standard bilingual research report, mathematical proofs, and executed experiments](research/vanishing-gradients-experiment-3/README.md) · [Results](research/vanishing-gradients-experiment-3/results/summary.json) · [PyTorch verification](research/vanishing-gradients-experiment-3/results/torch_verification.json) · [Gradient-decay figure](research/vanishing-gradients-experiment-3/results/gradient_decay.svg).
 
+**Doctoral research program — scalable, efficient and reliable ML:** [Ten-standard bilingual manuscript, mathematical proofs, worked examples, and five-seed NumPy pilot](research/scalable-efficient-reliable-ml/README.md) · [Executed results](research/scalable-efficient-reliable-ml/results.json) · [Figure](research/scalable-efficient-reliable-ml/results.svg). PyTorch verification source is included; runtime verification remains pending.
+
 ## Continuous-time optimization
 
 **Hessian-aware adaptive integration:** [Bilingual research manuscript](research/hessian-aware-adaptive-integration/README.md) · [Expanded 11-section research manuscript and 221 new experiments](research/hessian-aware-adaptive-integration/extension/README.md) · [Mathematical derivations and four proofs](research/hessian-aware-adaptive-integration/MATHEMATICS.md) · [Executed experiments](research/hessian-aware-adaptive-integration/results/summary.json) · [Work–accuracy figure](research/hessian-aware-adaptive-integration/results/work_accuracy.png).
