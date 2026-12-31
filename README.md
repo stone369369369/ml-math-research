@@ -20,6 +20,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 **First-order Jacobian linearization accuracy:** [Ten-standard bilingual study](research/jacobian-autodiff-stability/linear-approximation/README.md) · [Detailed methodology](research/jacobian-autodiff-stability/linear-approximation/METHODOLOGY.md) · [600 measured perturbation evaluations](research/jacobian-autodiff-stability/linear-approximation/results/summary.json) · [Independent PyTorch verification](research/jacobian-autodiff-stability/linear-approximation/results/torch_verification.json).
 
+**Experiment 2 — explicit vs matrix-free Softmax JVP:** [Ten-standard bilingual research report](research/jacobian-autodiff-stability/softmax-jvp/README.md) · [Detailed methodology](research/jacobian-autodiff-stability/softmax-jvp/METHODOLOGY.md) · [Executed benchmark and PyTorch verification](research/jacobian-autodiff-stability/softmax-jvp/softmax_jvp_benchmark.py) · [Original measured CSV](research/jacobian-autodiff-stability/softmax-jvp/results/softmax_jvp_results.csv).
+
 ## Continuous-time optimization
 
 **Hessian-aware adaptive integration:** [Bilingual research manuscript](research/hessian-aware-adaptive-integration/README.md) · [Expanded 11-section research manuscript and 221 new experiments](research/hessian-aware-adaptive-integration/extension/README.md) · [Mathematical derivations and four proofs](research/hessian-aware-adaptive-integration/MATHEMATICS.md) · [Executed experiments](research/hessian-aware-adaptive-integration/results/summary.json) · [Work–accuracy figure](research/hessian-aware-adaptive-integration/results/work_accuracy.png).

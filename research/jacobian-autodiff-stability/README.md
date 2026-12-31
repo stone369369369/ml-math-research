@@ -13,6 +13,8 @@ This is part of the existing [Jacobian–Hessian stability research](../stabilit
 
 **Follow-up: [Accuracy and numerical stability of first-order Jacobian linearization](linear-approximation/README.md)** — exact quadratic proof, second-order Taylor correction, precision audit, 600 measured evaluations, and independent directional-curvature AD checks.
 
+**Experiment 2: [Explicit Jacobian vs matrix-free Softmax JVP](softmax-jvp/README.md)** — structured derivative proof, ten-standard bilingual report, [detailed methodology](softmax-jvp/METHODOLOGY.md), [executed benchmark](softmax-jvp/softmax_jvp_benchmark.py), and [original measured CSV](softmax-jvp/results/softmax_jvp_results.csv).
+
 ## Abstract / 摘要
 
 We derive local and composed Jacobians, forward-mode JVPs, reverse-mode VJPs and their adjoint identity. In 240 paired configurations of initialized tanh networks (10 seeds, two widths, three depths, two skip conditions, two branch-scale conditions), NumPy matrix-free products and PyTorch differentiation agree with explicit analytic Jacobians to about 1.7e-14 worst relative error across the reported AD checks. Median largest-singular-value estimation error falls from 13.0% after one power iteration to 0.270% after four and about 8.15e-7% after sixteen. However, the worst error after sixteen is 8.05%, so a fixed budget is not an accuracy certificate. Cancellation-free activation derivatives retain nonzero values at saturated logits when naive formulas round to zero; layerwise rescaled reverse propagation preserves the logarithm of gradient magnitude even after the direct product underflows. The conclusions concern the tested local derivatives at initialization, not trained Transformers or learning performance.
