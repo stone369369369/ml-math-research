@@ -22,6 +22,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 **Experiment 2 — explicit vs matrix-free Softmax JVP:** [Ten-standard bilingual research report](research/jacobian-autodiff-stability/softmax-jvp/README.md) · [Detailed methodology](research/jacobian-autodiff-stability/softmax-jvp/METHODOLOGY.md) · [Executed benchmark and PyTorch verification](research/jacobian-autodiff-stability/softmax-jvp/softmax_jvp_benchmark.py) · [Original measured CSV](research/jacobian-autodiff-stability/softmax-jvp/results/softmax_jvp_results.csv).
 
+**Experiment 3 — Softmax Jacobian spectral analysis:** [Ten-standard bilingual research manuscript](research/jacobian-autodiff-stability/softmax-spectrum/README.md) · [Detailed methodology](research/jacobian-autodiff-stability/softmax-spectrum/METHODOLOGY.md) · [861 NumPy evaluations](research/jacobian-autodiff-stability/softmax-spectrum/results/summary.json) · [70 independent PyTorch checks](research/jacobian-autodiff-stability/softmax-spectrum/results/torch_verification.json) · [Spectrum figure](research/jacobian-autodiff-stability/softmax-spectrum/results/spectrum.svg).
+
 ## Continuous-time optimization
 
 **Hessian-aware adaptive integration:** [Bilingual research manuscript](research/hessian-aware-adaptive-integration/README.md) · [Expanded 11-section research manuscript and 221 new experiments](research/hessian-aware-adaptive-integration/extension/README.md) · [Mathematical derivations and four proofs](research/hessian-aware-adaptive-integration/MATHEMATICS.md) · [Executed experiments](research/hessian-aware-adaptive-integration/results/summary.json) · [Work–accuracy figure](research/hessian-aware-adaptive-integration/results/work_accuracy.png).

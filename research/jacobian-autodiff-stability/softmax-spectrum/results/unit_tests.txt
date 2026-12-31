@@ -1,0 +1,12 @@
+test_anchor_values (test_study.SpectrumTests.test_anchor_values) ... ok
+test_asymmetry (test_study.SpectrumTests.test_asymmetry) ... ok
+test_explicit_eigenvectors (test_study.SpectrumTests.test_explicit_eigenvectors) ... ok
+test_general_k (test_study.SpectrumTests.test_general_k) ... ok
+test_peak_and_condition (test_study.SpectrumTests.test_peak_and_condition) ... ok
+test_shift_and_matrix_free (test_study.SpectrumTests.test_shift_and_matrix_free) ... ok
+test_variance_identity (test_study.SpectrumTests.test_variance_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.055s
+
+OK
