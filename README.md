@@ -18,6 +18,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 **Jacobian-based automatic differentiation and numerical stability:** [Ten-standard bilingual manuscript](research/jacobian-autodiff-stability/README.md) · [Detailed experimental methodology](research/jacobian-autodiff-stability/METHODOLOGY.md) · [240 executed network configurations](research/jacobian-autodiff-stability/results/summary.json) · [240 independent PyTorch checks](research/jacobian-autodiff-stability/results/torch_verification.json) · [Diagnostic figure](research/jacobian-autodiff-stability/results/diagnostics.svg).
 
+**First-order Jacobian linearization accuracy:** [Ten-standard bilingual study](research/jacobian-autodiff-stability/linear-approximation/README.md) · [Detailed methodology](research/jacobian-autodiff-stability/linear-approximation/METHODOLOGY.md) · [600 measured perturbation evaluations](research/jacobian-autodiff-stability/linear-approximation/results/summary.json) · [Independent PyTorch verification](research/jacobian-autodiff-stability/linear-approximation/results/torch_verification.json).
+
 ## Continuous-time optimization
 
 **Hessian-aware adaptive integration:** [Bilingual research manuscript](research/hessian-aware-adaptive-integration/README.md) · [Expanded 11-section research manuscript and 221 new experiments](research/hessian-aware-adaptive-integration/extension/README.md) · [Mathematical derivations and four proofs](research/hessian-aware-adaptive-integration/MATHEMATICS.md) · [Executed experiments](research/hessian-aware-adaptive-integration/results/summary.json) · [Work–accuracy figure](research/hessian-aware-adaptive-integration/results/work_accuracy.png).

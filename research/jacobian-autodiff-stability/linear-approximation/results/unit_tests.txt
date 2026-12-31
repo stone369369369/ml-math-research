@@ -1,0 +1,12 @@
+test_affine_roundoff_only (test_study.TestTaylor.test_affine_roundoff_only) ... ok
+test_cubic_and_relu (test_study.TestTaylor.test_cubic_and_relu) ... ok
+test_dtype_and_reproducibility (test_study.TestTaylor.test_dtype_and_reproducibility) ... ok
+test_quadratic_exact_vector (test_study.TestTaylor.test_quadratic_exact_vector) ... ok
+test_quadratic_order (test_study.TestTaylor.test_quadratic_order) ... ok
+test_smooth_curvature (test_study.TestTaylor.test_smooth_curvature) ... ok
+test_zero_not_logged (test_study.TestTaylor.test_zero_not_logged) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.056s
+
+OK
