@@ -1,0 +1,12 @@
+test_duality (test_study.TestJacobian.test_duality) ... ok
+test_fd (test_study.TestJacobian.test_fd) ... ok
+test_power_known (test_study.TestJacobian.test_power_known) ... ok
+test_precision (test_study.TestJacobian.test_precision) ... ok
+test_rescaled (test_study.TestJacobian.test_rescaled) ... ok
+test_two_layer_hand_example (test_study.TestJacobian.test_two_layer_hand_example) ... ok
+test_zero (test_study.TestJacobian.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.066s
+
+OK
