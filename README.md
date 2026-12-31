@@ -16,6 +16,8 @@ A study portfolio connecting calculus, scientific Python, deep learning and rese
 
 **Doctoral research program — scalable, efficient and reliable ML:** [Ten-standard bilingual manuscript, mathematical proofs, worked examples, and five-seed NumPy pilot](research/scalable-efficient-reliable-ml/README.md) · [Executed results](research/scalable-efficient-reliable-ml/results.json) · [Figure](research/scalable-efficient-reliable-ml/results.svg). PyTorch verification source is included; runtime verification remains pending.
 
+**Jacobian-based automatic differentiation and numerical stability:** [Ten-standard bilingual manuscript](research/jacobian-autodiff-stability/README.md) · [Detailed experimental methodology](research/jacobian-autodiff-stability/METHODOLOGY.md) · [240 executed network configurations](research/jacobian-autodiff-stability/results/summary.json) · [240 independent PyTorch checks](research/jacobian-autodiff-stability/results/torch_verification.json) · [Diagnostic figure](research/jacobian-autodiff-stability/results/diagnostics.svg).
+
 ## Continuous-time optimization
 
 **Hessian-aware adaptive integration:** [Bilingual research manuscript](research/hessian-aware-adaptive-integration/README.md) · [Expanded 11-section research manuscript and 221 new experiments](research/hessian-aware-adaptive-integration/extension/README.md) · [Mathematical derivations and four proofs](research/hessian-aware-adaptive-integration/MATHEMATICS.md) · [Executed experiments](research/hessian-aware-adaptive-integration/results/summary.json) · [Work–accuracy figure](research/hessian-aware-adaptive-integration/results/work_accuracy.png).
