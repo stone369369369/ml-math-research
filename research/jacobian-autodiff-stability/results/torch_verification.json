@@ -1,0 +1,90 @@
+{
+  "torch": "2.16.0+cpu",
+  "device": "cpu",
+  "dtype": "float64",
+  "configurations": 240,
+  "max_relative_errors": {
+    "jacrev": 4.351613468017334e-15,
+    "jacfwd": 4.010764675402099e-15,
+    "jvp": 5.890642653194389e-15,
+    "vjp": 1.620083061643155e-14,
+    "loss_grad": 1.620083061643155e-14
+  },
+  "softmax_absolute_error": 2.7755575615628914e-17,
+  "parameter_absolute_error": 0.0,
+  "hvp_absolute_error": 0.0,
+  "native_saturation": [
+    {
+      "dtype": "torch.float32",
+      "z": 20.0,
+      "activation": "sigmoid",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float32",
+      "z": 20.0,
+      "activation": "tanh",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float32",
+      "z": 40.0,
+      "activation": "sigmoid",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float32",
+      "z": 40.0,
+      "activation": "tanh",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float32",
+      "z": 80.0,
+      "activation": "sigmoid",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float32",
+      "z": 80.0,
+      "activation": "tanh",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float64",
+      "z": 20.0,
+      "activation": "sigmoid",
+      "gradient": 2.0611536879193953e-09
+    },
+    {
+      "dtype": "torch.float64",
+      "z": 20.0,
+      "activation": "tanh",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float64",
+      "z": 40.0,
+      "activation": "sigmoid",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float64",
+      "z": 40.0,
+      "activation": "tanh",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float64",
+      "z": 80.0,
+      "activation": "sigmoid",
+      "gradient": 0.0
+    },
+    {
+      "dtype": "torch.float64",
+      "z": 80.0,
+      "activation": "tanh",
+      "gradient": 0.0
+    }
+  ]
+}
